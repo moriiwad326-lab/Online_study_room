@@ -1,0 +1,68 @@
+train: 18802 窓 / 4738 チャンク（15 フレーム・窓 4 本） / val: 4822 窓 ['IMG_7631', 'IMG_7632', 'IMG_7643', 'IMG_7657', 'rec_20261104_230717', 'rec_20261111_223224', 'rec_20261116_181117', 'rec_20261117_220759']
+backbone=scratch_cnn seq_len=12 label_smooth=5 train_stages=2 backbone_lr=0.001 head_lr=0.001 epochs=20 batch=8 augment=True device=cuda
+学習ラベル平均=54.077 / 平均を出すだけの baseline_MAE=14.254
+学習するパラメータ: backbone 564,224 / head 539,969 / 593 step/epoch
+Epoch [0/20]（初期化直後） val_loss=10.4425 val_MAE=14.256
+Epoch [1/20] train_loss=11.3018 train_MAE=15.417 val_loss=8.6949 val_MAE=12.671 (17s) *
+Epoch [2/20] train_loss=9.5898 train_MAE=13.507 val_loss=8.1882 val_MAE=12.177 (16s) *
+Epoch [3/20] train_loss=8.9047 train_MAE=12.771 val_loss=8.5110 val_MAE=12.453 (16s)
+Epoch [4/20] train_loss=8.5736 train_MAE=12.401 val_loss=8.1996 val_MAE=12.270 (17s)
+Epoch [5/20] train_loss=8.0515 train_MAE=11.829 val_loss=8.7403 val_MAE=12.784 (17s)
+Epoch [6/20] train_loss=7.7646 train_MAE=11.483 val_loss=8.8647 val_MAE=12.982 (16s)
+Epoch [7/20] train_loss=7.4893 train_MAE=11.137 val_loss=8.7945 val_MAE=12.971 (17s)
+Epoch [8/20] train_loss=7.1385 train_MAE=10.756 val_loss=7.8073 val_MAE=11.848 (16s) *
+Epoch [9/20] train_loss=6.9358 train_MAE=10.502 val_loss=8.2508 val_MAE=12.231 (17s)
+Epoch [10/20] train_loss=6.6992 train_MAE=10.284 val_loss=8.0151 val_MAE=12.033 (17s)
+Epoch [11/20] train_loss=6.3595 train_MAE=9.860 val_loss=9.1028 val_MAE=13.223 (16s)
+Epoch [12/20] train_loss=6.2051 train_MAE=9.679 val_loss=7.9053 val_MAE=11.875 (17s)
+Epoch [13/20] train_loss=5.9626 train_MAE=9.404 val_loss=9.1444 val_MAE=13.257 (16s)
+Epoch [14/20] train_loss=5.7770 train_MAE=9.157 val_loss=7.7791 val_MAE=11.725 (17s) *
+Epoch [15/20] train_loss=5.5389 train_MAE=8.913 val_loss=8.1071 val_MAE=12.097 (16s)
+Epoch [16/20] train_loss=5.4647 train_MAE=8.803 val_loss=8.0035 val_MAE=11.989 (17s)
+Epoch [17/20] train_loss=5.3255 train_MAE=8.638 val_loss=8.2694 val_MAE=12.281 (17s)
+Epoch [18/20] train_loss=5.1280 train_MAE=8.413 val_loss=8.2465 val_MAE=12.241 (17s)
+Epoch [19/20] train_loss=5.1319 train_MAE=8.408 val_loss=8.2941 val_MAE=12.294 (17s)
+Epoch [20/20] train_loss=4.9580 train_MAE=8.197 val_loss=7.8924 val_MAE=11.871 (16s)
+best: epoch 14 val_loss=7.7791 val_MAE=11.725 baseline_MAE=14.254
+特徴を書き出しました: /home/morix/ablation_20261128/feat_scratch_s6
+
+=== test（ファインチューニング後, /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test）: 6128 サンプル ===
+MAE=17.156  RMSE=26.069  R2=-0.170  Pearson=0.461
+ACC(5クラス)=0.500  ACC±10=0.514  macro-F1=0.354
+baseline（学習平均を出すだけ）: MAE=18.649  ACC=0.300  → ○ baseline 超え
+予測平均=47.11 / 正解平均=53.67
+
+混同行列（行=正解, 列=予測）
+            0-20   20-40   40-60   60-80  80-100  recall
+    0-20     534      37     122      40       0   0.729
+   20-40     115      67     406      80       0   0.100
+   40-60     197     132    1089     420       0   0.592
+   60-80     306     127     729    1372       4   0.541
+  80-100     117       7      42     185       0   0.000
+
+動画                                      n     MAE    ACC  ACC±10  baseline
+--------------------------------------------------------------------------
+1000006458 - H M                      191  14.386  0.471   0.555    21.795
+202606091834                          221   8.895  0.579   0.633     9.571
+202606111845                          129  16.024  0.488   0.496    19.468
+202610171708                          322  14.235  0.339   0.407    13.507
+IMG_7394                              322   6.998  0.758   0.748    16.372
+IMG_7636                              926  27.924  0.392   0.402    21.869
+IMG_7655                             1201  14.405  0.613   0.598    27.308
+IMG_7656                              572  11.126  0.472   0.519    11.350
+rec_20261113_222606                   113  40.840  0.053   0.035    42.633
+rec_20261114_055345                   566  28.171  0.337   0.387    11.893
+rec_20261115_211225                   184   6.760  0.391   0.804     6.962
+rec_20261116_172036                   434  13.428  0.514   0.422    15.999
+rec_20261117_174527                   613   7.478  0.783   0.737    19.802
+rec_20261117_185715                   334  29.272  0.260   0.219    13.225
+
+test の比較              mae           rmse             r2        pearson            acc        acc_tol       macro_f1
+凍結（--init）         13.930         20.523          0.275          0.598          0.523          0.537          0.412
+ファインチューニング         17.156         26.069         -0.170          0.461          0.500          0.514          0.354
+
+在席判定器を学習し直しました（46 本）
+  test（ファインチューニング後の特徴）: acc=0.853 不在の検出率=0.834 在席→不在の誤り=0.144 (n=3075, 不在=477)
+  test（凍結特徴 + 現行の presence.pt）: acc=0.885 不在の検出率=0.887 在席→不在の誤り=0.116 (n=3075, 不在=477)
+
+checkpoint: /home/morix/ablation_20261128/ckpt/scratch_s6.pt

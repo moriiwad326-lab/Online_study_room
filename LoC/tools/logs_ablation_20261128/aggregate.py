@@ -5,6 +5,11 @@
 凍結 ConvNeXt の条件（full / no_image / no_hand / seq1）は現行の checkpoints/presence.pt を
 凍結特徴で、finetune / scratch はチェックポイントに同梱された判定器をその条件の特徴で評価する。
 
+さらに test の不確かさを見るため、動画単位のブートストラップで 95% 信頼区間を出す
+（`bootstrap`）。1回ごとに test の動画を重複ありで選び直し、同時にシードも重複ありで選び直す。
+動画とシードの選び直しは全条件で共通にするので、ΔMAE は対応のある比較になる
+（finetune は同じシードの full から初期化しているので、シードの対応にも意味がある）。
+
 出力: ablation_table.md（表）と ablation_results.json（全シードの生の値）
 
     python LoC/tools/logs_ablation_20261128/aggregate.py
@@ -30,7 +35,8 @@ from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
 from evaluate import evaluate_checkpoint
 
 WORK = Path("~/ablation_20261128").expanduser()
-SEEDS = (0, 1, 2)
+SEEDS = tuple(range(10))
+BOOTSTRAP_ITERATIONS = 10000
 CONDITIONS = [
     # (名前, 表の見出し, 区分)
     ("full", "フル構成（凍結 ConvNeXt + MediaPipe + LSTM 12枚）", "基準"),
@@ -77,8 +83,50 @@ def evaluate_run(cond: str, seed: int) -> dict:
         "baseline_mae": overall["baseline_mae"], "gain": overall["baseline_mae"] - overall["mae"],
         "worst_mae": worst["mae"], "worst_video": worst["video"],
         "per_video_mae": {row["video"]: row["mae"] for row in result["per_video"]},
+        "per_video": {row["video"]: {"n": int(row["n"]), "mae": row["mae"], "acc_tol": row["acc_tol"]}
+                      for row in result["per_video"]},
         "presence": presence_metrics(name, checkpoint),
     }
+
+
+def bootstrap(results: dict, iterations: int = BOOTSTRAP_ITERATIONS, seed: int = 0) -> dict:
+    """動画とシードを重複ありで選び直し、MAE・ACC±10 とフル構成との差の分布を返す。
+
+    戻り値: {条件: {"mae": (B,), "acc_tol": (B,), "d_mae": (B,), "d_acc_tol": (B,)}}
+    1回の値は「選んだ動画のサンプルを全部まとめた MAE」（動画ごとの MAE を窓の数で重み付け）を
+    選んだシードで平均したもの。
+    """
+    conds = list(results)
+    num_seeds = min(len(results[c]) for c in conds)  # 全条件で揃っているシードだけを使う
+    videos = sorted(results[conds[0]][0]["per_video"])
+    n = np.array([results[conds[0]][0]["per_video"][v]["n"] for v in videos], dtype=float)
+    # (条件, シード, 動画) の配列
+    mae = {c: np.array([[r["per_video"][v]["mae"] for v in videos] for r in results[c][:num_seeds]]) for c in conds}
+    tol = {c: np.array([[r["per_video"][v]["acc_tol"] for v in videos] for r in results[c][:num_seeds]]) for c in conds}
+
+    rng = np.random.default_rng(seed)
+    v_idx = rng.integers(len(videos), size=(iterations, len(videos)))
+    s_idx = rng.integers(num_seeds, size=(iterations, num_seeds))
+    weight = np.zeros((iterations, len(videos)))
+    np.add.at(weight, (np.arange(iterations)[:, None], v_idx), n[v_idx])
+    weight /= weight.sum(1, keepdims=True)  # (B, 動画) 選ばれた回数 × 窓の数
+
+    out = {}
+    for c in conds:
+        # シードを選び直して平均した動画ごとの値 (B, 動画)
+        mae_v = mae[c][s_idx].mean(1)
+        tol_v = tol[c][s_idx].mean(1)
+        out[c] = {"mae": (weight * mae_v).sum(1), "acc_tol": (weight * tol_v).sum(1)}
+    for c in conds:
+        out[c]["d_mae"] = out[c]["mae"] - out["full"]["mae"]
+        out[c]["d_acc_tol"] = out[c]["acc_tol"] - out["full"]["acc_tol"]
+    out["_meta"] = {"num_seeds": num_seeds, "num_videos": len(videos), "iterations": iterations}
+    return out
+
+
+def ci(values, digits=2) -> str:
+    lo, hi = np.percentile(values, [2.5, 97.5])
+    return f"[{lo:.{digits}f}, {hi:.{digits}f}]"
 
 
 def fmt(values, digits=2) -> str:
@@ -89,7 +137,8 @@ def fmt(values, digits=2) -> str:
 def main() -> int:
     results = {}
     for cond, _, _ in CONDITIONS:
-        runs = [evaluate_run(cond, s) for s in SEEDS if (WORK / "ckpt" / f"{cond}_s{s}.pt").exists()]
+        # 学習中もチェックポイントは途中保存されるので、run_ablation.sh が完了印を付けた回だけを使う
+        runs = [evaluate_run(cond, s) for s in SEEDS if (HERE / "runs" / f"{cond}_s{s}.done").exists()]
         if runs:
             results[cond] = runs
             print(f"{cond}: " + " / ".join(f"s{r['name'][-1]} MAE={r['mae']:.3f}" for r in runs), flush=True)
@@ -116,6 +165,26 @@ def main() -> int:
             ps = [r["presence"] for r in results[cond]]
             lines.append(f"| {title} | {fmt([p['accuracy'] for p in ps], 3)} | "
                          f"{fmt([p['absent_recall'] for p in ps], 3)} | {fmt([p['present_as_absent'] for p in ps], 3)} |")
+
+    boot = bootstrap(results)
+    meta = boot.pop("_meta")
+    lines += ["", f"動画単位ブートストラップ（test {meta['num_videos']} 本 × シード {meta['num_seeds']} 個を"
+              f"重複ありで選び直す、{meta['iterations']:,} 回）の 95% 信頼区間", "",
+              "| 条件 | test MAE | ΔMAE（対フル） | ΔMAE の符号が逆になる割合 | ACC±10 | ΔACC±10（対フル） |",
+              "|---|---|---|---|---|---|"]
+    for cond, title, _ in CONDITIONS:
+        if cond not in boot:
+            continue
+        b = boot[cond]
+        if cond == "full":
+            delta = flip = d_tol = "—"
+        else:
+            delta = ci(b["d_mae"])
+            # 平均の ΔMAE と逆向き（改善なら悪化側、悪化なら改善側）に出た割合 ≒ 片側 p 値
+            sign = np.sign(b["d_mae"].mean())
+            flip = f"{float((np.sign(b['d_mae']) != sign).mean()):.4f}"
+            d_tol = ci(b["d_acc_tol"], 3)
+        lines.append(f"| {title} | {ci(b['mae'])} | {delta} | {flip} | {ci(b['acc_tol'], 3)} | {d_tol} |")
 
     worst = ["", "最大 MAE の動画（シードごと）", ""]
     for cond in results:
