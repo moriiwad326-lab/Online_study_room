@@ -113,12 +113,20 @@ def train(
     label_smooth: int = 1,
     test_root: Optional[str | Path] = None,
     verbose: bool = True,
+    use_image: bool = True,
+    use_hand: bool = True,
+    seed: Optional[int] = None,
 ) -> Dict[str, object]:
     """1回の学習を実行し、指標の辞書を返す。
 
     checkpoint_path=None でチェックポイントを保存しない（交差検証から呼ぶとき用）。
     test_root を渡すと、学習後にベストエポックの重みで test を評価し、結果を "test" に入れる。
+    use_image / use_hand=False で ConvNeXt 特徴・手の特徴をモデルから外す（アブレーション用）。
+    seed を渡すと重みの初期化とミニバッチの順序を固定する。
     """
+    if seed is not None:
+        torch.manual_seed(seed)
+        np.random.seed(seed)
     torch_device = torch.device(device) if device else torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )
@@ -151,7 +159,7 @@ def train(
     train_loader = DataLoader(train_set, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_set, batch_size=batch_size) if val_set else None
 
-    model = build_model(dropout=dropout).to(torch_device)
+    model = build_model(dropout=dropout, use_image=use_image, use_hand=use_hand).to(torch_device)
     # Huber損失: 自動ラベルのノイズ（外れ値）に引っ張られにくくする
     criterion = nn.SmoothL1Loss(beta=HUBER_BETA)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
@@ -195,6 +203,9 @@ def train(
                         "score": score,
                         # evaluate.py が test の baseline_MAE を出すのに使う
                         "train_mean": train_mean,
+                        "use_image": use_image,
+                        "use_hand": use_hand,
+                        "seed": seed,
                     },
                     checkpoint_path,
                 )
@@ -257,6 +268,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--dropout", type=float, default=0.2)
     parser.add_argument("--checkpoint", default=str(DEFAULT_CHECKPOINT))
     parser.add_argument("--device", default=None, help="cpu / cuda（既定は自動判定）")
+    parser.add_argument("--no-image", action="store_true",
+                        help="ConvNeXt の画像特徴を使わない（アブレーション: 手の特徴だけで推定）")
+    parser.add_argument("--no-hand", action="store_true",
+                        help="MediaPipe の手の特徴を使わない（アブレーション: 画像特徴だけで推定）")
+    parser.add_argument("--seed", type=int, default=None, help="乱数シード（既定は固定しない）")
     args = parser.parse_args(argv)
 
     train(
@@ -274,6 +290,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         val_videos=[v for v in args.val_videos.split(",") if v] if args.val_videos else None,
         label_smooth=args.label_smooth,
         test_root=None if args.no_test else args.test,
+        use_image=not args.no_image,
+        use_hand=not args.no_hand,
+        seed=args.seed,
     )
     return 0
 

@@ -44,6 +44,10 @@ def extract_every_n_seconds(video_path: Path, out_base: Path, rate_s: int = 1, i
 	cap = cv2.VideoCapture(str(video_path))
 	if not cap.isOpened():
 		raise RuntimeError(f"Cannot open video: {video_path}")
+	# スマホの動画は回転メタデータ（90/180/270°）を持つ。反映するかどうかの既定値は OpenCV の
+	# 版やバックエンドで違い、過去の features.npz には横倒し・上下逆さまのまま抽出した動画が
+	# 混ざっていた。推論時のカメラ画像と同じ正立の向きにそろえるため、明示的に反映させる
+	cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
 
 	fps = cap.get(cv2.CAP_PROP_FPS) or 0.0
 	frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)

@@ -56,10 +56,18 @@ def evaluate_checkpoint(
         "cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(Path(checkpoint_path), map_location=torch_device)
     seq_len = int(checkpoint.get("seq_len", 12))
+    if "convnext_state_dict" in checkpoint:
+        # 画像特徴は ConvNeXt の重みで変わるので、datasets/ の features.npz（凍結特徴）では測れない
+        print("注意: ConvNeXt をファインチューニングしたチェックポイントです。--test には "
+              "finetune.py が --export-dir に書き出した特徴（例 <export-dir>/test）を渡してください")
     if label_smooth is None:
         label_smooth = int(checkpoint.get("label_smooth", 1))
 
-    model = build_model(dropout=float(checkpoint.get("dropout", 0.2))).to(torch_device)
+    # スクラッチ CNN（finetune.py --backbone scratch_cnn）は画像特徴が CNN の最終チャネル数になる
+    img_dim = {"img_dim": int(checkpoint["cnn_channels"][-1])} if "cnn_channels" in checkpoint else {}
+    model = build_model(dropout=float(checkpoint.get("dropout", 0.2)), **img_dim,
+                        use_image=bool(checkpoint.get("use_image", True)),
+                        use_hand=bool(checkpoint.get("use_hand", True))).to(torch_device)
     model.load_state_dict(checkpoint["model_state_dict"])
 
     # baseline 用の学習ラベル平均。古いチェックポイントには入っていないので train/ から計算する

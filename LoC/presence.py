@@ -64,8 +64,10 @@ class PresenceClassifier(nn.Module):
 class PresenceGate:
     """フレームごとの在席判定を窓で溜め、窓すべてが不在かどうかを返す。"""
 
-    def __init__(self, checkpoint_path: str | Path, window: int, device: torch.device):
-        checkpoint = torch.load(Path(checkpoint_path), map_location=device)
+    def __init__(self, checkpoint_path: str | Path | dict, window: int, device: torch.device):
+        # dict は読み込み済みのチェックポイント（finetune.py が LoC のチェックポイントに同梱したもの）
+        checkpoint = checkpoint_path if isinstance(checkpoint_path, dict) else torch.load(
+            Path(checkpoint_path), map_location=device)
         self.threshold = float(checkpoint.get("threshold", 0.5))
         self.model = PresenceClassifier()
         self.model.load_state_dict(checkpoint["model_state_dict"])

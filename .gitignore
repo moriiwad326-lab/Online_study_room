@@ -8,6 +8,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 LoC/checkpoints/
+# ConvNeXt ファインチューニング用の画像キャッシュ・出し直した特徴（tools/build_frame_cache.py, finetune.py）
+LoC/cache/
 
 # アプリのユーザーDB
 System/data/

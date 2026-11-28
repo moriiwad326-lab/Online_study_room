@@ -64,13 +64,27 @@ class LoCEngine:
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.eval().to(self.device)
 
-        self.image_extractor = ImageFeatureExtractor(device=str(self.device))
+        # finetune.py のチェックポイントは ConvNeXt の重みも持つ（無ければ ImageNet の重みのまま）
+        convnext_state = checkpoint.get("convnext_state_dict")
+        self.image_extractor = ImageFeatureExtractor(device=str(self.device), state_dict=convnext_state)
         self.inference_lock = threading.Lock()
 
+        # 在席判定器は ConvNeXt 特徴の上に載っているので、ConvNeXt を差し替えたチェックポイントでは
+        # 同梱の判定器を使う。凍結特徴で学習した presence.pt を混ぜると判定が崩れる
         self.presence: Optional[PresenceGate] = None
-        if presence_path is not None and Path(presence_path).exists():
+        if presence_path is None:
+            pass
+        elif "presence_state_dict" in checkpoint:
+            self.presence = PresenceGate(
+                {"model_state_dict": checkpoint["presence_state_dict"],
+                 "threshold": checkpoint.get("presence_threshold", 0.5)},
+                self.seq_len, self.device)
+        elif convnext_state is not None:
+            print("ファインチューニング済み ConvNeXt 用の在席判定器がチェックポイントに無いため、"
+                  "不在時の 0 固定は無効です", flush=True)
+        elif Path(presence_path).exists():
             self.presence = PresenceGate(presence_path, self.seq_len, self.device)
-        elif presence_path is not None:
+        else:
             print(f"在席判定器が見つからないため、不在時の 0 固定は無効です: {presence_path}",
                   flush=True)
 
@@ -192,6 +206,9 @@ def open_source(source: str) -> cv2.VideoCapture:
     capture = cv2.VideoCapture(int(source) if source.isdigit() else source)
     if not capture.isOpened():
         raise RuntimeError(f"映像ソースを開けませんでした: {source}")
+    if not source.isdigit():
+        # 学習データ（convert_frame_from_video.py）と同じく、動画の回転メタデータを反映して正立させる
+        capture.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
     return capture
 
 

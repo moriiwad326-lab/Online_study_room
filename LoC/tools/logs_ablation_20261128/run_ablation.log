@@ -1,0 +1,73 @@
+== full_s0  2026-11-28 13:43:54
+best score=8.1139 (epoch 2) train_MAE=7.754 val_MAE=11.997 baseline_MAE=14.254
+MAE=14.034  RMSE=19.643  R2=0.336  Pearson=0.617
+ACC(5クラス)=0.503  ACC±10=0.523  macro-F1=0.372
+== full_s1  2026-11-28 13:46:19
+best score=7.8961 (epoch 4) train_MAE=6.704 val_MAE=11.835 baseline_MAE=14.254
+MAE=14.131  RMSE=19.777  R2=0.327  Pearson=0.591
+ACC(5クラス)=0.516  ACC±10=0.523  macro-F1=0.397
+== full_s2  2026-11-28 13:48:49
+best score=7.7256 (epoch 2) train_MAE=7.800 val_MAE=11.598 baseline_MAE=14.254
+MAE=13.900  RMSE=19.722  R2=0.330  Pearson=0.637
+ACC(5クラス)=0.518  ACC±10=0.523  macro-F1=0.398
+== no_image_s0  2026-11-28 13:51:17
+best score=8.1983 (epoch 2) train_MAE=13.415 val_MAE=12.173 baseline_MAE=14.254
+MAE=16.279  RMSE=22.588  R2=0.122  Pearson=0.482
+ACC(5クラス)=0.443  ACC±10=0.446  macro-F1=0.260
+== no_image_s1  2026-11-28 13:53:29
+best score=8.0892 (epoch 3) train_MAE=12.989 val_MAE=12.087 baseline_MAE=14.254
+MAE=15.858  RMSE=21.225  R2=0.224  Pearson=0.497
+ACC(5クラス)=0.443  ACC±10=0.463  macro-F1=0.265
+== no_image_s2  2026-11-28 13:55:46
+best score=8.2741 (epoch 3) train_MAE=13.098 val_MAE=12.245 baseline_MAE=14.254
+MAE=16.341  RMSE=21.935  R2=0.172  Pearson=0.477
+ACC(5クラス)=0.441  ACC±10=0.445  macro-F1=0.259
+== no_hand_s0  2026-11-28 13:57:58
+best score=9.1590 (epoch 40) train_MAE=3.580 val_MAE=13.067 baseline_MAE=14.254
+MAE=16.314  RMSE=22.796  R2=0.105  Pearson=0.543
+ACC(5クラス)=0.481  ACC±10=0.473  macro-F1=0.367
+== no_hand_s1  2026-11-28 14:00:02
+best score=8.1972 (epoch 4) train_MAE=7.298 val_MAE=12.156 baseline_MAE=14.254
+MAE=14.804  RMSE=20.881  R2=0.249  Pearson=0.571
+ACC(5クラス)=0.500  ACC±10=0.502  macro-F1=0.380
+== no_hand_s2  2026-11-28 14:02:05
+best score=7.5584 (epoch 5) train_MAE=6.941 val_MAE=11.531 baseline_MAE=14.254
+MAE=14.554  RMSE=20.497  R2=0.277  Pearson=0.575
+ACC(5クラス)=0.505  ACC±10=0.512  macro-F1=0.392
+== seq1_s0  2026-11-28 14:04:08
+best score=9.4682 (epoch 2) train_MAE=8.565 val_MAE=13.511 baseline_MAE=14.254
+MAE=15.335  RMSE=20.769  R2=0.257  Pearson=0.522
+ACC(5クラス)=0.462  ACC±10=0.486  macro-F1=0.316
+== seq1_s1  2026-11-28 14:06:14
+best score=8.9763 (epoch 6) train_MAE=7.501 val_MAE=13.020 baseline_MAE=14.254
+MAE=15.413  RMSE=20.797  R2=0.255  Pearson=0.528
+ACC(5クラス)=0.484  ACC±10=0.464  macro-F1=0.354
+== seq1_s2  2026-11-28 14:08:16
+best score=8.9520 (epoch 27) train_MAE=5.676 val_MAE=12.888 baseline_MAE=14.254
+MAE=14.943  RMSE=20.189  R2=0.298  Pearson=0.562
+ACC(5クラス)=0.476  ACC±10=0.457  macro-F1=0.338
+== finetune_s0  2026-11-28 14:10:19
+best: epoch 4 val_loss=7.5638 val_MAE=11.502 baseline_MAE=14.254
+MAE=13.216  RMSE=18.420  R2=0.416  Pearson=0.664
+ACC(5クラス)=0.524  ACC±10=0.539  macro-F1=0.406
+== finetune_s1  2026-11-28 14:24:26
+best: epoch 2 val_loss=7.5913 val_MAE=11.518 baseline_MAE=14.254
+MAE=13.946  RMSE=19.478  R2=0.347  Pearson=0.615
+ACC(5クラス)=0.525  ACC±10=0.514  macro-F1=0.406
+== finetune_s2  2026-11-28 14:39:05
+best: epoch 3 val_loss=7.2956 val_MAE=11.149 baseline_MAE=14.254
+MAE=13.035  RMSE=18.774  R2=0.393  Pearson=0.646
+ACC(5クラス)=0.541  ACC±10=0.567  macro-F1=0.410
+== scratch_s0  2026-11-28 14:54:06
+best: epoch 11 val_loss=7.3566 val_MAE=11.314 baseline_MAE=14.254
+MAE=15.185  RMSE=22.517  R2=0.127  Pearson=0.521
+ACC(5クラス)=0.522  ACC±10=0.529  macro-F1=0.371
+== scratch_s1  2026-11-28 15:00:18
+best: epoch 11 val_loss=7.7839 val_MAE=11.801 baseline_MAE=14.254
+MAE=16.641  RMSE=24.636  R2=-0.045  Pearson=0.462
+ACC(5クラス)=0.501  ACC±10=0.505  macro-F1=0.353
+== scratch_s2  2026-11-28 15:06:32
+best: epoch 10 val_loss=7.4122 val_MAE=11.289 baseline_MAE=14.254
+MAE=16.000  RMSE=23.524  R2=0.047  Pearson=0.487
+ACC(5クラス)=0.509  ACC±10=0.501  macro-F1=0.352
+== all done 2026-11-28 15:12:45

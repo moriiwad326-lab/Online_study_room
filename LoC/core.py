@@ -62,19 +62,26 @@ class LoCModel(nn.Module):
         head_hidden: int = 64,
         num_layers: int = 1,
         dropout: float = 0.2,
+        use_image: bool = True,
+        use_hand: bool = True,
     ):
         super().__init__()
+        # use_image / use_hand: アブレーション用。False の側は射影MLPごと外し、入力も読まない
+        if not (use_image or use_hand):
+            raise ValueError("use_image と use_hand の少なくとも一方は True にしてください")
+        self.use_image = use_image
+        self.use_hand = use_hand
 
         # ③ 画像側 射影MLP: 768 -> 128（ImageNet向け特徴空間をLoC向けへ適応させる）
-        self.img_proj = ProjectionMLP(img_dim, [], d_img, dropout=dropout)
+        self.img_proj = ProjectionMLP(img_dim, [], d_img, dropout=dropout) if use_image else None
         # ④ 手側 射影MLP: 162 -> 128 -> 64（指の開き具合など非線形な関係を抽象化）
-        self.hand_proj = ProjectionMLP(hand_dim, [128], d_hand, dropout=0.0)
+        self.hand_proj = ProjectionMLP(hand_dim, [128], d_hand, dropout=0.0) if use_hand else None
 
         # ⑥ LSTM（単方向・最終タイムステップのみ使用）と ⑦ ヘッド前半 (hidden -> head_hidden)。
         # SimpleLSTM は `out[:, -1, :]` を全結合に通す実装なので、そのまま ⑥+Linear として使える。
         # リアルタイム推論では未来フレームを参照できないため bidirectional にはしない。
         self.lstm = SimpleLSTM(
-            input_size=d_img + d_hand,  # ⑤ concat: 128 + 64 = 192
+            input_size=(d_img if use_image else 0) + (d_hand if use_hand else 0),  # ⑤ concat: 128 + 64 = 192
             hidden_size=hidden,
             num_layers=num_layers,
             output_size=head_hidden,
@@ -84,7 +91,12 @@ class LoCModel(nn.Module):
 
     def forward(self, img_feat: torch.Tensor, hand_feat: torch.Tensor) -> torch.Tensor:
         """img_feat: (B, T, img_dim), hand_feat: (B, T, hand_dim) -> (B, 1) の LoC 値。"""
-        z = torch.cat([self.img_proj(img_feat), self.hand_proj(hand_feat)], dim=-1)
+        parts = []
+        if self.img_proj is not None:
+            parts.append(self.img_proj(img_feat))
+        if self.hand_proj is not None:
+            parts.append(self.hand_proj(hand_feat))
+        z = torch.cat(parts, dim=-1)
         last = self.lstm(z)  # (B, head_hidden) 最終タイムステップのみ
         raw = self.head(last)  # (B, 1)
         # ⑧ sigmoid で [0,1] に潰してから [0,100] へ写す
