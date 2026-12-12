@@ -147,6 +147,11 @@ export const getUser = () => currentUser;
 export const isAuthAvailable = () => authAvailable;
 export const isAdmin = () => Boolean(currentUser?.isAdmin);
 
+/** デモ用アカウントに ID とパスワードでログインする（Cookie はサーバーが付ける） */
+export async function loginWithPassword(loginId, password) {
+  await api("POST", "/api/auth/demo-login", { loginId, password });
+}
+
 export async function logout() {
   try {
     await api("POST", "/api/auth/logout", {});

@@ -1,7 +1,9 @@
 """Onsta のアカウントとログインセッションを SQLite で管理する。
 
 - 本人確認は Google に任せ（`google_oauth.py`）、ここには Google アカウントの ID（sub）だけを持つ。
-  パスワードは一切扱わない
+  例外はデモ用アカウント（審査・発表で見せる共有アカウント）で、これだけは ID とパスワードで入れる。
+  デモ用アカウントは `admin.py create-demo` でしか作れず、パスワードはそこで1度だけ表示し、
+  DB には scrypt したものだけを保存する。Web から ID/パスワードのアカウントを作る方法は無い
 - 新規登録は招待制。invitations にあるメールアドレスの Google アカウントだけが登録でき、
   招待は登録に使うと消える。招待は `admin.py`（サーバー上の CLI）で直接作るか、
   招待申請（`invites.py`）を管理者（is_admin）が Web で承認すると作られる
@@ -81,6 +83,12 @@ CREATE TABLE IF NOT EXISTS invitations (
     user_id    INTEGER REFERENCES users(id) ON DELETE CASCADE,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS demo_logins (
+    login_id      TEXT    PRIMARY KEY,
+    user_id       INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    password_hash TEXT    NOT NULL,
+    created_at    TEXT    NOT NULL
+);
 CREATE TABLE IF NOT EXISTS avatars (
     user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     data       BLOB    NOT NULL,
@@ -104,6 +112,35 @@ class NotInvitedError(AuthError):
 
     def __init__(self):
         super().__init__(403, "このアカウントは登録を許可されていません")
+
+
+DEMO_LOGIN_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{2,31}$")
+DEMO_PASSWORD_CHARS = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # 見間違えやすい字を除く
+DEMO_PASSWORD_LEN = 16
+MAX_PASSWORD_LEN = 128
+SCRYPT_N, SCRYPT_R, SCRYPT_P = 2 ** 14, 8, 1
+LOGIN_FAILED = "ID またはパスワードが正しくありません"
+
+
+def hash_password(password: str) -> str:
+    salt = secrets.token_bytes(16)
+    digest = hashlib.scrypt(password.encode("utf-8"), salt=salt, n=SCRYPT_N, r=SCRYPT_R, p=SCRYPT_P)
+    return f"scrypt${SCRYPT_N}${SCRYPT_R}${SCRYPT_P}${salt.hex()}${digest.hex()}"
+
+
+def verify_password(password: str, stored: str) -> bool:
+    _, n, r, p, salt, digest = stored.split("$")
+    actual = hashlib.scrypt(password.encode("utf-8"), salt=bytes.fromhex(salt),
+                            n=int(n), r=int(r), p=int(p))
+    return secrets.compare_digest(actual, bytes.fromhex(digest))
+
+
+# ID が無いときも同じだけ時間をかけて、ID があるかどうかを応答時間から分からないようにする
+_DUMMY_HASH = hash_password(secrets.token_urlsafe(16))
+
+
+def generate_demo_password() -> str:
+    return "".join(secrets.choice(DEMO_PASSWORD_CHARS) for _ in range(DEMO_PASSWORD_LEN))
 
 
 def _hash_token(token: str) -> str:
@@ -279,6 +316,69 @@ class AuthStore:
                 conn.execute("DELETE FROM invitations WHERE email = ?", (email,))
         return self.get_user(user_id)
 
+    # ---- デモ用アカウント（ID とパスワードで入る共有アカウント） ----
+
+    def login_with_password(self, login_id: Any, password: Any) -> Dict[str, Any]:
+        if not isinstance(login_id, str) or not isinstance(password, str) or len(password) > MAX_PASSWORD_LEN:
+            raise AuthError(400, LOGIN_FAILED)
+        with closing(self._connect()) as conn:
+            row = conn.execute("SELECT user_id, password_hash FROM demo_logins WHERE login_id = ?",
+                               (login_id.strip().lower(),)).fetchone()
+        ok = verify_password(password, row["password_hash"] if row else _DUMMY_HASH)
+        if not row or not ok:
+            raise AuthError(401, LOGIN_FAILED)
+        return self.get_user(row["user_id"])
+
+    def create_demo_account(self, login_id: Any, nickname: str) -> Tuple[Dict[str, Any], str]:
+        """デモ用アカウントを作る。(ユーザー, パスワード) を返す。パスワードは保存しないので、ここでしか分からない。"""
+        login_id = self._normalize_login_id(login_id)
+        profile = normalize_profile({"nickname": nickname})
+        password = generate_demo_password()
+        with closing(self._connect()) as conn, conn:
+            conn.execute("BEGIN IMMEDIATE")
+            if conn.execute("SELECT 1 FROM demo_logins WHERE login_id = ?", (login_id,)).fetchone():
+                raise AuthError(409, f"ID {login_id} はすでに使われています")
+            now = datetime.now(timezone.utc).isoformat()
+            user_id = conn.execute(
+                "INSERT INTO users (profile, profile_completed, created_at) VALUES (?, 1, ?)",
+                (json.dumps(profile, ensure_ascii=False), now),
+            ).lastrowid
+            conn.execute(
+                "INSERT INTO demo_logins (login_id, user_id, password_hash, created_at) VALUES (?, ?, ?, ?)",
+                (login_id, user_id, hash_password(password), now),
+            )
+        return self.get_user(user_id), password
+
+    def reset_demo_password(self, login_id: Any) -> str:
+        """新しいパスワードにして、ログイン中のセッションもすべて切る。"""
+        login_id = self._normalize_login_id(login_id)
+        password = generate_demo_password()
+        with closing(self._connect()) as conn, conn:
+            row = conn.execute("SELECT user_id FROM demo_logins WHERE login_id = ?", (login_id,)).fetchone()
+            if not row:
+                raise AuthError(404, f"ID {login_id} のデモ用アカウントはありません")
+            conn.execute("UPDATE demo_logins SET password_hash = ? WHERE login_id = ?",
+                         (hash_password(password), login_id))
+            conn.execute("DELETE FROM sessions WHERE user_id = ?", (row["user_id"],))
+        return password
+
+    def disable_demo_login(self, login_id: Any) -> None:
+        """ID とパスワードで入れないようにし、セッションもすべて切る。アカウントのデータは残す。"""
+        login_id = self._normalize_login_id(login_id)
+        with closing(self._connect()) as conn, conn:
+            row = conn.execute("SELECT user_id FROM demo_logins WHERE login_id = ?", (login_id,)).fetchone()
+            if not row:
+                raise AuthError(404, f"ID {login_id} のデモ用アカウントはありません")
+            conn.execute("DELETE FROM demo_logins WHERE login_id = ?", (login_id,))
+            conn.execute("DELETE FROM sessions WHERE user_id = ?", (row["user_id"],))
+
+    @staticmethod
+    def _normalize_login_id(login_id: Any) -> str:
+        login_id = login_id.strip().lower() if isinstance(login_id, str) else ""
+        if not DEMO_LOGIN_ID_RE.match(login_id):
+            raise AuthError(400, "ID は英小文字・数字・_・- の3〜32文字にしてください")
+        return login_id
+
     def get_user(self, user_id: int) -> Dict[str, Any]:
         with closing(self._connect()) as conn:
             row = conn.execute(
@@ -372,6 +472,8 @@ class AuthStore:
                     raise AuthError(404, f"ユーザー {user_id} が見つかりません")
                 if target["google_sub"] is not None:
                     raise AuthError(409, f"ユーザー {user_id} はすでに Google アカウントと結び付いています")
+                if conn.execute("SELECT 1 FROM demo_logins WHERE user_id = ?", (user_id,)).fetchone():
+                    raise AuthError(409, f"ユーザー {user_id} はデモ用アカウントです")
                 # 1つのアカウントへの招待は最後の1つだけ有効にする
                 conn.execute("DELETE FROM invitations WHERE user_id = ?", (user_id,))
             conn.execute(
@@ -396,11 +498,13 @@ class AuthStore:
         with closing(self._connect()) as conn:
             rows = conn.execute(
                 "SELECT id, email, legacy_login_id, google_sub IS NOT NULL AS linked, profile,"
-                " created_at, is_admin FROM users ORDER BY id").fetchall()
+                " created_at, is_admin, (SELECT login_id FROM demo_logins WHERE user_id = users.id)"
+                " AS demo_login_id FROM users ORDER BY id").fetchall()
         return [{
             "id": row["id"],
             "email": row["email"],
             "legacyLoginId": row["legacy_login_id"],
+            "demoLoginId": row["demo_login_id"],
             "linked": bool(row["linked"]),
             "isAdmin": bool(row["is_admin"]),
             "nickname": json.loads(row["profile"]).get("nickname", ""),

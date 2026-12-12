@@ -10,6 +10,12 @@ Web で承認できる管理者を決めるのはここだけ（grant-admin / re
     python -m System.admin list                              # 招待とユーザーの一覧
     python -m System.admin grant-admin 1                     # ユーザー 1 を管理者にする（Web で招待申請を承認できる）
     python -m System.admin revoke-admin 1                    # 管理者から外す
+    python -m System.admin create-demo onsta-demo            # デモ用アカウントを作り、パスワードを表示する
+    python -m System.admin reset-demo-password onsta-demo    # デモ用アカウントのパスワードを作り直す
+    python -m System.admin disable-demo onsta-demo           # デモ用アカウントに ID/パスワードで入れなくする
+
+デモ用アカウントは審査・発表などで見せる共有アカウントで、ID とパスワードを知っていれば誰でも入れる。
+パスワードは表示したときにしか分からない（DB には scrypt したものだけを保存する）。
 """
 
 from __future__ import annotations
@@ -38,7 +44,9 @@ def _print_list(store: AuthStore) -> None:
         print("  （なし）")
     for user in users:
         name = user["nickname"] or "（ニックネーム未設定）"
-        if user["linked"]:
+        if user["demoLoginId"]:
+            print(f"  {user['id']}: [デモ用] ID={user['demoLoginId']} / {name}")
+        elif user["linked"]:
             admin = " [管理者]" if user["isAdmin"] else ""
             print(f"  {user['id']}: {user['email']} / {name}{admin}")
         else:
@@ -63,6 +71,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     grant.add_argument("user_id", type=int)
     revoke = commands.add_parser("revoke-admin", help="ユーザーを管理者から外す")
     revoke.add_argument("user_id", type=int)
+    demo = commands.add_parser("create-demo", help="ID とパスワードで入れるデモ用アカウントを作る")
+    demo.add_argument("login_id")
+    demo.add_argument("--nickname", default="デモ用アカウント")
+    reset = commands.add_parser("reset-demo-password", help="デモ用アカウントのパスワードを作り直す")
+    reset.add_argument("login_id")
+    disable = commands.add_parser("disable-demo", help="デモ用アカウントに ID/パスワードで入れなくする（データは残す）")
+    disable.add_argument("login_id")
     args = parser.parse_args(argv)
 
     # 出力をファイルにリダイレクトしても、絵文字入りのニックネームなどで止まらないように
@@ -84,6 +99,18 @@ def main(argv: Optional[List[str]] = None) -> int:
             granted = args.command == "grant-admin"
             store.set_admin(args.user_id, granted)
             print(f"ユーザー {args.user_id} を管理者{'にしました' if granted else 'から外しました'}")
+        elif args.command == "create-demo":
+            user, password = store.create_demo_account(args.login_id, args.nickname)
+            print(f"デモ用アカウント（ユーザー {user['id']}）を作りました")
+            print(f"  ID:         {args.login_id.strip().lower()}")
+            print(f"  パスワード: {password}")
+            print("パスワードは今しか表示されません")
+        elif args.command == "reset-demo-password":
+            password = store.reset_demo_password(args.login_id)
+            print(f"新しいパスワード: {password}（ログイン中の人はログアウトされました）")
+        elif args.command == "disable-demo":
+            store.disable_demo_login(args.login_id)
+            print(f"{args.login_id} では入れなくしました（ログイン中の人もログアウトされました）")
         else:
             _print_list(store)
     except AuthError as err:

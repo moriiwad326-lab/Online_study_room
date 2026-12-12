@@ -6,6 +6,7 @@ API（リクエスト・レスポンスとも JSON。エラーは {"error": メ�
     GET    /api/auth/google/start    Google の同意画面へリダイレクトする（JSON ではない）
     GET    /api/auth/google/callback Google からの戻り先。セッションを発行して / へリダイレクトする。
                                      失敗したら /#/login?error=<コード> へ（JSON ではない）
+    POST   /api/auth/demo-login      {loginId, password} デモ用アカウントにログインする {user}
     POST   /api/auth/logout
     PUT    /api/me/profile           プロフィールを保存（初回設定・編集の両方）
     PUT    /api/me/avatar            {image(data URL)} プロフィール画像を変える {user}
@@ -147,6 +148,7 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         ("GET", r"/api/auth/me", "_me"),
         ("GET", r"/api/auth/google/start", "_google_start"),
         ("GET", r"/api/auth/google/callback", "_google_callback"),
+        ("POST", r"/api/auth/demo-login", "_demo_login"),
         ("POST", r"/api/auth/logout", "_logout"),
         ("PUT", r"/api/me/profile", "_update_profile"),
         ("PUT", r"/api/me/avatar", "_set_avatar"),
@@ -280,6 +282,18 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         self.store.delete_session(self._session_token())
         session = self.store.create_session(user["id"])
         self._redirect("/", [clear_state, self._session_cookie_header(session)])
+
+    def _demo_login(self) -> None:
+        # JSON でしか受け付けないので、他のサイトのフォームからデモ用アカウントに入らせることはできない
+        body = self._read_json()
+        try:
+            user = self.store.login_with_password(body.get("loginId"), body.get("password"))
+        except AuthError:
+            self.log_message("デモ用アカウントのログインに失敗しました")
+            raise
+        # ログイン前のセッションを引き継がない（セッション固定を防ぐ）
+        self.store.delete_session(self._session_token())
+        self._send_json(200, {"user": user}, session=self.store.create_session(user["id"]))
 
     def _logout(self) -> None:
         self._read_json()

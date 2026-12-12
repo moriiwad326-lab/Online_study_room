@@ -1,7 +1,8 @@
 /**
  * pages/login.js : ログイン（#/login）
  *
- *  Google アカウントでログインする。ログイン方法はこれだけで、パスワードは扱わない。
+ *  Google アカウントでログインする。例外として、審査・発表用のデモ用アカウントだけは
+ *  ID とパスワードで入れる（「デモ用アカウントでログイン」を開くと欄が出る）。
  *  招待されたメールアドレスなら、はじめてのログインでアカウントが作られる。
  *  ボタンはサーバーの /api/auth/google/start へ移動するだけで、以降はサーバーと Google がやりとりする。
  *  戻ってきたあとの行き先（タイムライン or 初回設定）は app.js のガードに任せる。
@@ -75,6 +76,22 @@ export async function render({ query }) {
 
       <a class="btn-google" href="/api/auth/google/start">${GOOGLE_LOGO}Google でログイン</a>
 
+      <details class="demo-login">
+        <summary>デモ用アカウントでログイン</summary>
+        <form class="demo-login__form" data-demo-form>
+          <div class="field">
+            <label class="field__label" for="demo-id">ID</label>
+            <input class="input" id="demo-id" autocomplete="username" autocapitalize="off" maxlength="32" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="demo-password">パスワード</label>
+            <input class="input" id="demo-password" type="password" autocomplete="current-password" maxlength="128" required>
+          </div>
+          <div data-demo-error></div>
+          <button class="btn btn--wide" type="submit">ログイン</button>
+        </form>
+      </details>
+
       <div data-apply></div>
 
       <p class="auth__switch">
@@ -84,7 +101,26 @@ export async function render({ query }) {
   `);
 
   renderApplication(node.querySelector("[data-apply]"));
+  bindDemoLogin(node.querySelector("[data-demo-form]"));
   return { node };
+}
+
+/** デモ用アカウントの ID/パスワードのフォーム。入れたら Google ログインの戻りと同じく / を開き直す */
+function bindDemoLogin(form) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      await store.loginWithPassword(form.querySelector("#demo-id").value.trim(),
+        form.querySelector("#demo-password").value);
+      location.replace("/");
+    } catch (err) {
+      form.querySelector("[data-demo-error]").innerHTML =
+        `<div class="notice notice--error" role="alert">${esc(err.message)}</div>`;
+      button.disabled = false;
+    }
+  });
 }
 
 /** 招待されていない Google アカウントで戻ってきたときの、参加申請のフォーム */

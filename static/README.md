@@ -73,6 +73,17 @@ python -m System.admin revoke-admin 1             # 管理者から外す
 Gmail のドットの有無は別のアドレスとして扱います）。一度登録した人は、招待が消えたあとも
 Google アカウントの ID（sub）で本人確認してログインできます。
 
+### デモ用アカウント（審査・発表用）
+
+Google アカウントを招待できない人に見せるための共有アカウントです。ID とパスワードを知っていれば誰でも入れ、
+普通のユーザーと同じことができます（管理者にはなりません）。ログイン画面の「デモ用アカウントでログイン」から入ります。
+
+```powershell
+python -m System.admin create-demo onsta-demo           # 作る。パスワードはこのときだけ表示される
+python -m System.admin reset-demo-password onsta-demo   # パスワードを作り直す（ログイン中の人はログアウト）
+python -m System.admin disable-demo onsta-demo          # ID/パスワードで入れなくする（データは残る）
+```
+
 ### パスワード認証だった頃のアカウント
 
 以前のログインID＋パスワードは廃止しました。古い DB は次の起動時（`main.py` か `System.admin` の実行時）に

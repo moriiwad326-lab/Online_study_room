@@ -873,3 +873,104 @@ def test_api_errors(app):
 def test_static_files_are_served(app):
     with urllib.request.urlopen(app.base + "/index.html") as res:
         assert b"ok" in res.read()
+
+
+# ============ デモ用アカウント（ID とパスワード） ============
+
+def test_demo_account_logs_in_with_password(store):
+    user, password = store.create_demo_account("Onsta-Demo", "デモ")
+    assert user["profileCompleted"] is True and user["email"] is None and user["isAdmin"] is False
+    assert len(password) == 16
+    assert store.login_with_password("onsta-demo", password)["id"] == user["id"]
+    assert store.login_with_password(" ONSTA-DEMO ", password)["id"] == user["id"]
+
+
+@pytest.mark.parametrize("login_id,password", [
+    ("onsta-demo", "wrong"), ("nobody", "x"), ("onsta-demo", ""), (None, "x"), ("onsta-demo", 123),
+    ("onsta-demo", "x" * 1000),
+])
+def test_demo_login_rejects_bad_credentials(store, login_id, password):
+    store.create_demo_account("onsta-demo", "デモ")
+    with pytest.raises(AuthError) as err:
+        store.login_with_password(login_id, password)
+    assert err.value.message == "ID またはパスワードが正しくありません"
+
+
+def test_demo_password_is_not_stored_in_plain_text(tmp_path):
+    store = AuthStore(tmp_path / "t.db")
+    _, password = store.create_demo_account("onsta-demo", "デモ")
+    assert password.encode() not in (tmp_path / "t.db").read_bytes()
+
+
+def test_demo_login_id_is_unique_and_validated(store):
+    store.create_demo_account("onsta-demo", "デモ")
+    with pytest.raises(AuthError):
+        store.create_demo_account("onsta-demo", "デモ2")
+    for bad in ("ab", "日本語", "a b", "x" * 40):
+        with pytest.raises(AuthError):
+            store.create_demo_account(bad, "デモ")
+
+
+def test_reset_and_disable_demo_end_sessions(store):
+    user, old = store.create_demo_account("onsta-demo", "デモ")
+    session = store.create_session(user["id"])
+    new = store.reset_demo_password("onsta-demo")
+    assert store.user_for_session(session) is None
+    with pytest.raises(AuthError):
+        store.login_with_password("onsta-demo", old)
+    session = store.create_session(store.login_with_password("onsta-demo", new)["id"])
+
+    store.disable_demo_login("onsta-demo")
+    assert store.user_for_session(session) is None
+    with pytest.raises(AuthError):
+        store.login_with_password("onsta-demo", new)
+    assert store.get_user(user["id"])["profile"]["nickname"] == "デモ"  # データは残る
+
+
+def test_demo_account_cannot_be_linked_to_google(store):
+    user, _ = store.create_demo_account("onsta-demo", "デモ")
+    with pytest.raises(AuthError):
+        store.invite("someone@example.com", user["id"])
+
+
+def test_admin_cli_demo_commands(tmp_path, capsys):
+    db = str(tmp_path / "t.db")
+    assert admin.main(["--db", db, "create-demo", "onsta-demo"]) == 0
+    password = capsys.readouterr().out.split("パスワード: ")[1].split()[0]
+    assert AuthStore(tmp_path / "t.db").login_with_password("onsta-demo", password)
+    assert admin.main(["--db", db, "list"]) == 0
+    assert "[デモ用] ID=onsta-demo" in capsys.readouterr().out
+    assert admin.main(["--db", db, "reset-demo-password", "onsta-demo"]) == 0
+    assert admin.main(["--db", db, "disable-demo", "onsta-demo"]) == 0
+    assert admin.main(["--db", db, "disable-demo", "onsta-demo"]) == 1
+
+
+def test_demo_login_api(app):
+    user, password = app.store.create_demo_account("onsta-demo", "デモ")
+    browser = Browser(app)
+    res = browser.call("POST", "/api/auth/demo-login", {"loginId": "onsta-demo", "password": "nope"})
+    assert res.status == 401 and browser.cookie_names() == set()
+
+    res = browser.call("POST", "/api/auth/demo-login", {"loginId": "onsta-demo", "password": password})
+    assert res.status == 200 and res.json["user"]["id"] == user["id"]
+    assert browser.call("GET", "/api/auth/me").json["user"]["id"] == user["id"]
+    # 普通のユーザーと同じく書き込める
+    assert browser.call("PUT", "/api/me/profile", {"profile": {"nickname": "デモ2"}}).status == 200
+
+
+def test_demo_login_api_needs_json(app):
+    _, password = app.store.create_demo_account("onsta-demo", "デモ")
+    res = Browser(app).call("POST", "/api/auth/demo-login", {"loginId": "onsta-demo", "password": password},
+                            content_type="text/plain")
+    assert res.status == 415
+
+
+def test_demo_login_rotates_session(app):
+    _, password = app.store.create_demo_account("onsta-demo", "デモ")
+    browser = Browser(app)
+    browser.call("POST", "/api/auth/demo-login", {"loginId": "onsta-demo", "password": password})
+    first = next(c.value for c in browser.jar)
+    browser.call("POST", "/api/auth/demo-login", {"loginId": "onsta-demo", "password": password})
+    second = next(c.value for c in browser.jar)
+    assert first != second
+    assert app.store.user_for_session(first) is None

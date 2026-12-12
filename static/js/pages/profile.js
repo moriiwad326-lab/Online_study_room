@@ -93,7 +93,7 @@ export async function render({ param, navigate }) {
       <section class="card">
         <h2 class="card__title">基本情報</h2>
         <div class="info-list">
-          ${infoRow("Google アカウント", me.email)}
+          ${infoRow("Google アカウント", me.email || "（デモ用アカウント）")}
           ${infoRow("性別", me.gender)}
           ${infoRow("生まれた年", me.birthYear && `${me.birthYear}年（${thisYear - me.birthYear}歳ごろ）`)}
           ${infoRow("都道府県", me.prefecture)}

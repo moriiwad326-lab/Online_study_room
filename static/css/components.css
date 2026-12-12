@@ -694,6 +694,17 @@
   transition: background .15s;
 }
 .btn-google:hover { background: #f2f2f2; }
+/* デモ用アカウントの ID/パスワード（ふだんは閉じておく） */
+.demo-login { margin-top: 14px; text-align: left; }
+.demo-login > summary {
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+  color: var(--c-text-sub);
+}
+.demo-login__form .field { margin-top: 12px; }
+.demo-login__form .notice--error { margin-bottom: 10px; }
+.demo-login__form .btn { margin-top: 4px; }
 
 /* ---------------- プロフィールの入力フォーム ---------------- */
 .profile-form .notice--error { margin-top: 12px; }
