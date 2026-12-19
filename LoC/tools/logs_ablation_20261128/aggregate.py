@@ -45,14 +45,38 @@ CONDITIONS = [
     ("seq1", "LSTM 前画像 0 枚（seq_len=1）", "対照"),
     ("finetune", "ConvNeXt をファインチューニング（stage 3・4）", "追加"),
     ("scratch", "ConvNeXt → 小型 CNN・スクラッチ学習", "追加"),
+    ("vit_frozen", "凍結 ConvNeXt → 凍結 ViT（DeiT-Small）", "置換"),
+    ("vit_finetune", "ViT（DeiT-Small）をファインチューニング（後半 6/12 ブロック）", "置換"),
 ]
+# 凍結 DeiT 特徴（export_vit_features.py の書き出し先）
+VIT_FROZEN_FEATURES = WORK / "feat_vit_frozen"
+# ブートストラップで対応のある差を出す組（比べる条件, 基準の条件）。フル構成との差は全条件で出す
+PAIRS = [("vit_frozen", "full"), ("vit_finetune", "finetune"), ("vit_finetune", "vit_frozen"),
+         ("finetune", "full")]
 METRICS = [("mae", "test MAE ↓"), ("gain", "baseline との差 ↑"), ("acc_tol", "ACC±10 ↑"),
            ("macro_f1", "macro-F1 ↑"), ("worst_mae", "動画ごとの最大 MAE ↓"),
            ("rmse", "RMSE ↓"), ("pearson", "Pearson ↑")]
 
 
+_vit_frozen_presence = None
+
+
+def vit_frozen_presence():
+    """凍結 DeiT 特徴の在席判定器。現行の presence.pt は凍結 ConvNeXt（768次元）用で使えないので、
+    finetune.py と同じく train/ の特徴で学習し直す（特徴はシードによらないので1度だけ）。"""
+    global _vit_frozen_presence
+    if _vit_frozen_presence is None:
+        videos = presence.load_samples([VIT_FROZEN_FEATURES / "train"])
+        model = presence.fit(np.concatenate([v[1] for v in videos]), np.concatenate([v[2] for v in videos]))
+        _vit_frozen_presence = model.state_dict()
+    return _vit_frozen_presence
+
+
 def presence_metrics(name: str, checkpoint: dict) -> dict:
-    if "presence_state_dict" in checkpoint:
+    if name.startswith("vit_frozen"):
+        state, threshold = vit_frozen_presence(), 0.5
+        root = VIT_FROZEN_FEATURES / "test"
+    elif "presence_state_dict" in checkpoint:
         state, threshold = checkpoint["presence_state_dict"], float(checkpoint.get("presence_threshold", 0.5))
         root = WORK / f"feat_{name}" / "test"
     else:
@@ -70,8 +94,11 @@ def evaluate_run(cond: str, seed: int) -> dict:
     name = f"{cond}_s{seed}"
     path = WORK / "ckpt" / f"{name}.pt"
     checkpoint = torch.load(path, map_location="cpu")
-    fine_tuned = "convnext_state_dict" in checkpoint or "cnn_state_dict" in checkpoint
-    test_root = WORK / f"feat_{name}" / "test" if fine_tuned else DEFAULT_TEST_DIR
+    fine_tuned = any(k in checkpoint for k in ("convnext_state_dict", "cnn_state_dict", "vit_state_dict"))
+    if cond == "vit_frozen":
+        test_root = VIT_FROZEN_FEATURES / "test"
+    else:
+        test_root = WORK / f"feat_{name}" / "test" if fine_tuned else DEFAULT_TEST_DIR
     with contextlib.redirect_stdout(io.StringIO()):
         result = evaluate_checkpoint(path, test_root=test_root, train_root=DEFAULT_TRAIN_DIR)
     overall = result["overall"]
@@ -120,6 +147,8 @@ def bootstrap(results: dict, iterations: int = BOOTSTRAP_ITERATIONS, seed: int =
     for c in conds:
         out[c]["d_mae"] = out[c]["mae"] - out["full"]["mae"]
         out[c]["d_acc_tol"] = out[c]["acc_tol"] - out["full"]["acc_tol"]
+    out["_pairs"] = {(a, b): {"d_mae": out[a]["mae"] - out[b]["mae"], "d_acc_tol": out[a]["acc_tol"] - out[b]["acc_tol"]}
+                     for a, b in PAIRS if a in out and b in out}
     out["_meta"] = {"num_seeds": num_seeds, "num_videos": len(videos), "iterations": iterations}
     return out
 
@@ -160,7 +189,8 @@ def main() -> int:
     lines += ["", "在席判定器（presence）の test 成績（画像特徴ごと）", "",
               "| 画像特徴 | accuracy | 不在の検出率 ↑ | 在席→不在の誤り ↓ |", "|---|---|---|---|"]
     for cond, title in (("full", "凍結 ConvNeXt（現行 presence.pt）"), ("finetune", "ファインチューニング後の ConvNeXt"),
-                        ("scratch", "スクラッチ小型 CNN")):
+                        ("scratch", "スクラッチ小型 CNN"), ("vit_frozen", "凍結 DeiT-Small（train で学習し直し）"),
+                        ("vit_finetune", "ファインチューニング後の DeiT-Small")):
         if cond in results:
             ps = [r["presence"] for r in results[cond]]
             lines.append(f"| {title} | {fmt([p['accuracy'] for p in ps], 3)} | "
@@ -168,6 +198,7 @@ def main() -> int:
 
     boot = bootstrap(results)
     meta = boot.pop("_meta")
+    pairs = boot.pop("_pairs")
     lines += ["", f"動画単位ブートストラップ（test {meta['num_videos']} 本 × シード {meta['num_seeds']} 個を"
               f"重複ありで選び直す、{meta['iterations']:,} 回）の 95% 信頼区間", "",
               "| 条件 | test MAE | ΔMAE（対フル） | ΔMAE の符号が逆になる割合 | ACC±10 | ΔACC±10（対フル） |",
@@ -185,6 +216,17 @@ def main() -> int:
             flip = f"{float((np.sign(b['d_mae']) != sign).mean()):.4f}"
             d_tol = ci(b["d_acc_tol"], 3)
         lines.append(f"| {title} | {ci(b['mae'])} | {delta} | {flip} | {ci(b['acc_tol'], 3)} | {d_tol} |")
+
+    if pairs:
+        titles = {c: t for c, t, _ in CONDITIONS}
+        lines += ["", "対応のある比較（同じブートストラップ標本で 比べる条件 − 基準の条件）", "",
+                  "| 比べる条件 | 基準の条件 | 平均 ΔMAE | ΔMAE 95% CI | 符号が逆になる割合 | ΔACC±10 95% CI |",
+                  "|---|---|---|---|---|---|"]
+        for (a, b), d in pairs.items():
+            sign = np.sign(d["d_mae"].mean())
+            flip = float((np.sign(d["d_mae"]) != sign).mean())
+            lines.append(f"| {titles[a]} | {titles[b]} | {d['d_mae'].mean():+.2f} | {ci(d['d_mae'])} | "
+                         f"{flip:.4f} | {ci(d['d_acc_tol'], 3)} |")
 
     worst = ["", "最大 MAE の動画（シードごと）", ""]
     for cond in results:

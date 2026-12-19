@@ -159,7 +159,10 @@ def train(
     train_loader = DataLoader(train_set, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_set, batch_size=batch_size) if val_set else None
 
-    model = build_model(dropout=dropout, use_image=use_image, use_hand=use_hand).to(torch_device)
+    # 画像特徴の次元は features.npz から決める（ConvNeXt は 768、アブレーションの DeiT-Small は 384）
+    img_dim = int(train_set._image[0].shape[1])
+    model = build_model(dropout=dropout, img_dim=img_dim,
+                        use_image=use_image, use_hand=use_hand).to(torch_device)
     # Huber損失: 自動ラベルのノイズ（外れ値）に引っ張られにくくする
     criterion = nn.SmoothL1Loss(beta=HUBER_BETA)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate, weight_decay=weight_decay)
@@ -205,6 +208,7 @@ def train(
                         "train_mean": train_mean,
                         "use_image": use_image,
                         "use_hand": use_hand,
+                        "img_dim": img_dim,
                         "seed": seed,
                     },
                     checkpoint_path,

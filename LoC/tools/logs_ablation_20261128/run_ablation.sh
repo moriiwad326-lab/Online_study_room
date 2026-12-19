@@ -7,6 +7,10 @@
 #   seq1      : LSTM に過去フレームを入れない（seq_len=1、現在の1フレームのみ）
 #   finetune  : ConvNeXt の stage 3・4 をファインチューニング（同じシードの full から初期化）
 #   scratch   : ConvNeXt を小型 CNN（約56万パラメータ）に置き換えてスクラッチ学習
+#   vit_frozen   : 凍結 ConvNeXt-Tiny を凍結 DeiT-Small（ViT・約22M・ImageNet-1k、CLS 384次元）に置き換える
+#                  （export_vit_features.py で特徴を書き出し、full と同じ train.py の設定で学習）
+#   vit_finetune : DeiT-Small の後半 6/12 ブロックをファインチューニング（同じシードの vit_frozen から初期化、
+#                  学習率・エポック・拡張は finetune と同じ）
 #
 # どの条件も test（datasets/test、14本・6128窓）と検証動画（VAL）は同じ。窓とラベルは
 # seq_len=1 と 12 で完全に一致することを check_windows.py で確認済み。
@@ -45,6 +49,18 @@ for cond in $CONDS; do
       seq1)     run $name $PY -u train.py $COMMON --seed $seed --checkpoint $ckpt --seq-len 1 ;;
       finetune) run $name $PY -u finetune.py --cache-dir $CACHE --export-dir $WORK/feat_$name \
                   --init $WORK/ckpt/full_s${seed}.pt --checkpoint $ckpt --val-videos $VAL --seed $seed ;;
+      vit_frozen)
+                if [ ! -f $WORK/feat_vit_frozen/.done ]; then
+                  echo "== export DeiT-Small features  $(date '+%F %T')"
+                  $PY -u $OUT/export_vit_features.py --cache-dir $CACHE --export-dir $WORK/feat_vit_frozen \
+                    2>&1 | grep -v -E "$FILTER" > $OUT/runs/vit_frozen_export.log
+                  touch $WORK/feat_vit_frozen/.done
+                fi
+                run $name $PY -u train.py $WORK/feat_vit_frozen/train --test $WORK/feat_vit_frozen/test \
+                  $COMMON --seed $seed --checkpoint $ckpt ;;
+      vit_finetune) run $name $PY -u finetune.py --backbone vit --train-stages 6 --cache-dir $CACHE \
+                  --export-dir $WORK/feat_$name --init $WORK/ckpt/vit_frozen_s${seed}.pt \
+                  --init-features $WORK/feat_vit_frozen --checkpoint $ckpt --val-videos $VAL --seed $seed ;;
       scratch)  run $name $PY -u finetune.py --backbone scratch_cnn --cache-dir $CACHE \
                   --export-dir $WORK/feat_$name --init $WORK/ckpt/full_s${seed}.pt --checkpoint $ckpt \
                   --val-videos $VAL --seed $seed --epochs 20 --backbone-lr 1e-3 --head-lr 1e-3 \

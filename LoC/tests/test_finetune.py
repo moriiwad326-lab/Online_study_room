@@ -18,7 +18,7 @@ transformers = pytest.importorskip("transformers")
 from ConvNeXT.image_feature_extractor import ConvNextBackbone, normalize_pixels
 from core import LoCModel
 from dataset import LoCSequenceDataset
-from finetune import ChunkDataset, LoCFinetuneModel, with_image_features
+from finetune import ChunkDataset, LoCFinetuneModel, ViTBackbone, with_image_features
 from metrics import predict
 from presence import PresenceClassifier, PresenceGate
 
@@ -73,6 +73,42 @@ def test_backbone_matches_convnext_pooler_output():
         expected = convnext(pixel_values=normalized).pooler_output
         actual = backbone(normalized)
 
+    assert torch.allclose(actual, expected, atol=1e-5)
+
+
+def tiny_vit():
+    config = transformers.ViTConfig(hidden_size=TINY_DIM, num_hidden_layers=4, num_attention_heads=2,
+                                    intermediate_size=64, image_size=64, patch_size=16)
+    return transformers.ViTModel(config, add_pooling_layer=False)
+
+
+def test_vit_backbone_trains_only_the_last_blocks():
+    backbone = ViTBackbone(tiny_vit(), train_blocks=2)
+    model = backbone.model
+
+    assert not any(p.requires_grad for p in model.embeddings.parameters())
+    for layer in backbone.layers[:2]:
+        assert not any(p.requires_grad for p in layer.parameters())
+    for layer in backbone.layers[2:]:
+        assert all(p.requires_grad for p in layer.parameters())
+    assert all(p.requires_grad for p in model.layernorm.parameters())
+    assert backbone.out_dim == TINY_DIM
+
+    backbone.train()
+    assert not backbone.layers[0].training
+    assert backbone.layers[3].training
+
+
+def test_vit_backbone_matches_vit_cls_output():
+    vit = tiny_vit().eval()
+    backbone = ViTBackbone(vit, train_blocks=2).eval()
+    normalized = normalize_pixels(torch.randint(0, 256, (2, 3, 64, 64), dtype=torch.uint8))
+
+    with torch.no_grad():
+        expected = vit(pixel_values=normalized).last_hidden_state[:, 0]
+        actual = backbone(normalized)
+
+    assert actual.shape == (2, TINY_DIM)
     assert torch.allclose(actual, expected, atol=1e-5)
 
 

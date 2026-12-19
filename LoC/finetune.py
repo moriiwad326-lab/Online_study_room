@@ -115,6 +115,73 @@ class SmallCNN(nn.Module):
         return self.dropout(self.features(pixel_values).mean([-2, -1]))
 
 
+VIT_MODEL_NAME = "facebook/deit-small-patch16-224"
+
+
+class ViTBackbone(nn.Module):
+    """アブレーション用の ViT（DeiT-Small・ImageNet-1k、約22M）。正規化済み画素 → CLS の 384 次元。
+
+    ConvNeXt-Tiny（約28M・ImageNet-1k・224px）と同規模・同じ事前学習データの素の ViT として選んだ。
+    後半 `train_blocks` ブロック（と最後の LayerNorm）だけ学習し、前半は `no_grad` で通す
+    （ConvNextBackbone と同じ考え方）。train_blocks=0 で完全に凍結した特徴抽出器になる。
+
+    前処理は DeiT の学習時と同じ「256 に縮めて中央 224 を切り出し・ImageNet 平均/分散」で、
+    ConvNeXt 用の画像キャッシュ + normalize_pixels とそのまま一致する
+    （HF の preprocessor 設定は既定値の 0.5 正規化になっているので使わない）。
+    HF の ViT には drop path（stochastic depth）が無いので、ConvNeXt の drop_path 0.1 に当たる
+    正則化は入らない。
+    """
+
+    def __init__(self, model=None, train_blocks: int = 6, model_name: str = VIT_MODEL_NAME):
+        super().__init__()
+        if model is None:
+            from transformers import ViTModel
+
+            model = ViTModel.from_pretrained(model_name, add_pooling_layer=False)
+        self.model = model
+        layers = self.layers
+        if not 0 <= train_blocks <= len(layers):
+            raise ValueError(f"train_blocks は 0〜{len(layers)}: {train_blocks}")
+        self.first_trainable = len(layers) - train_blocks
+        self.out_dim = int(self.model.config.hidden_size)
+        for param in self.model.parameters():
+            param.requires_grad_(False)
+        for layer in layers[self.first_trainable:]:
+            for param in layer.parameters():
+                param.requires_grad_(True)
+        if train_blocks > 0:
+            for param in self.model.layernorm.parameters():
+                param.requires_grad_(True)
+
+    @property
+    def layers(self) -> nn.ModuleList:
+        # transformers 5 は ViTModel.layers、4 系は ViTModel.encoder.layer
+        return self.model.layers if hasattr(self.model, "layers") else self.model.encoder.layer
+
+    def train(self, mode: bool = True):
+        super().train(mode)
+        self.model.embeddings.eval()
+        for layer in self.layers[: self.first_trainable]:
+            layer.eval()
+        return self
+
+    @staticmethod
+    def _run(layer: nn.Module, x: torch.Tensor) -> torch.Tensor:
+        out = layer(x)
+        return out[0] if isinstance(out, tuple) else out
+
+    def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+        layers = self.layers
+        with torch.no_grad():
+            x = self.model.embeddings(pixel_values)
+            for layer in layers[: self.first_trainable]:
+                x = self._run(layer, x)
+        for layer in layers[self.first_trainable:]:
+            x = self._run(layer, x)
+        # ViTModel.forward と同じ: 最後の LayerNorm → CLS トークン
+        return self.model.layernorm(x)[:, 0]
+
+
 class LoCFinetuneModel(nn.Module):
     """画素列 → ConvNeXt（後半ステージを学習）→ LoCModel。"""
 
@@ -322,14 +389,21 @@ def finetune(
     seed: int = 0,
     device: Optional[str] = None,
     backbone_kind: str = "convnext",
+    init_features_root: Optional[Path] = None,
 ) -> Dict[str, object]:
     """backbone_kind="convnext": init のヘッドから ConvNeXt の後半を学習する（既定）。
     "scratch_cnn": ConvNeXt の代わりに SmallCNN を使い、CNN もヘッドもランダム初期化から学習する
     （アブレーション用。init からは seq_len などの設定だけを読む）。
+    "vit": ConvNeXt の代わりに DeiT-Small（ViTBackbone）の後半 train_stages ブロックを学習する
+    （アブレーション用）。init は凍結 DeiT 特徴で train.py が学習したヘッド。
+
+    init_features_root: init のヘッドが学習に使った凍結特徴の書き出し先（<root>/test を持つ）。
+    test で凍結モデルと比べるときに使う。None なら datasets/ の凍結 ConvNeXt 特徴。
     """
-    if backbone_kind not in ("convnext", "scratch_cnn"):
-        raise ValueError(f"backbone_kind は convnext / scratch_cnn: {backbone_kind!r}")
+    if backbone_kind not in ("convnext", "scratch_cnn", "vit"):
+        raise ValueError(f"backbone_kind は convnext / scratch_cnn / vit: {backbone_kind!r}")
     scratch = backbone_kind == "scratch_cnn"
+    vit = backbone_kind == "vit"
     torch.manual_seed(seed)
     np.random.seed(seed)
     torch_device = torch.device(device) if device else torch.device(
@@ -341,6 +415,7 @@ def finetune(
     seq_len = int(init.get("seq_len", 12))
     label_smooth = int(init.get("label_smooth", 1))
     dropout = float(init.get("dropout", 0.2))
+    init_img_dim = int(init.get("img_dim", IMAGE_FEATURE_DIM))
 
     common = dict(seq_len=seq_len, split="video", val_videos=list(val_videos), label_smooth=label_smooth)
     train_set = LoCSequenceDataset(data_root, subset="train", **common)
@@ -361,6 +436,13 @@ def finetune(
     if scratch:
         backbone = SmallCNN()
         head = build_model(dropout=dropout, img_dim=backbone.out_dim)
+    elif vit:
+        backbone = ViTBackbone(train_blocks=train_stages)
+        if init_img_dim != backbone.out_dim:
+            raise ValueError(f"--init のヘッドは {init_img_dim} 次元の画像特徴で学習されています"
+                             f"（DeiT は {backbone.out_dim} 次元）。凍結 DeiT 特徴で学習したものを渡してください")
+        head = build_model(dropout=dropout, img_dim=init_img_dim)
+        head.load_state_dict(init["model_state_dict"])
     else:
         head = build_model(dropout=dropout)
         head.load_state_dict(init["model_state_dict"])
@@ -460,8 +542,9 @@ def finetune(
 
     # 2) test を1度だけ評価する（凍結モデルの成績も同じ窓・ラベルで並べる）
     if export_test is not None:
-        frozen_test = LoCSequenceDataset(test_root, seq_len=seq_len, subset="all", label_smooth=label_smooth)
-        frozen_head = build_model(dropout=dropout).to(torch_device)
+        frozen_root = Path(init_features_root) / Path(test_root).name if init_features_root else test_root
+        frozen_test = LoCSequenceDataset(frozen_root, seq_len=seq_len, subset="all", label_smooth=label_smooth)
+        frozen_head = build_model(dropout=dropout, img_dim=init_img_dim).to(torch_device)
         frozen_head.load_state_dict(init["model_state_dict"])
         frozen_result = predict(frozen_head.eval(), frozen_test, torch_device)
         frozen_metrics = compute_metrics(frozen_result["pred"], frozen_result["true"], train_mean)
@@ -496,7 +579,7 @@ def finetune(
                 print(f"  test（ファインチューニング後の特徴）: "
                       f"{summarize_presence(presence_model, presence_test, threshold)}")
                 old_path = presence.DEFAULT_PRESENCE_CHECKPOINT
-                if old_path.exists():
+                if old_path.exists() and not vit:  # 現行の presence.pt は凍結 ConvNeXt 特徴（768次元）用
                     old = torch.load(old_path, map_location="cpu")
                     old_model = presence.PresenceClassifier()
                     old_model.load_state_dict(old["model_state_dict"])
@@ -524,6 +607,11 @@ def finetune(
         # infer.py は ConvNeXt 前提なので、このチェックポイントは評価（アブレーション）専用
         payload["cnn_state_dict"] = model.backbone.state_dict()
         payload["cnn_channels"] = list(SCRATCH_CNN_CHANNELS)
+    elif vit:
+        # infer.py は ConvNeXt 前提なので、このチェックポイントも評価（アブレーション）専用
+        payload["vit_state_dict"] = model.backbone.model.state_dict()
+        payload["vit_model_name"] = VIT_MODEL_NAME
+        payload["img_dim"] = model.backbone.out_dim
     else:
         payload["convnext_state_dict"] = model.backbone.model.state_dict()
         payload["convnext_model_name"] = MODEL_NAME
@@ -561,8 +649,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default=None)
-    parser.add_argument("--backbone", choices=("convnext", "scratch_cnn"), default="convnext",
-                        help="scratch_cnn: ConvNeXt を小型 CNN に置き換えてスクラッチ学習する（アブレーション用）")
+    parser.add_argument("--backbone", choices=("convnext", "scratch_cnn", "vit"), default="convnext",
+                        help="scratch_cnn: ConvNeXt を小型 CNN に置き換えてスクラッチ学習する / "
+                             "vit: DeiT-Small の後半 --train-stages ブロックを学習する（どちらもアブレーション用）")
+    parser.add_argument("--init-features", default=None,
+                        help="--init が学習に使った凍結特徴の書き出し先（test の凍結モデル比較に使う。vit で指定）")
     args = parser.parse_args(argv)
 
     finetune(
@@ -587,6 +678,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         seed=args.seed,
         device=args.device,
         backbone_kind=args.backbone,
+        init_features_root=Path(args.init_features).expanduser().resolve() if args.init_features else None,
     )
     return 0
 
