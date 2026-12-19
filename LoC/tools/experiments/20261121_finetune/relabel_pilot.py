@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-LOC = Path(__file__).resolve().parents[2]
+LOC = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(LOC / "tools"))
 import qwen3_5 as qwen
 from loc_rubric import compose_loc

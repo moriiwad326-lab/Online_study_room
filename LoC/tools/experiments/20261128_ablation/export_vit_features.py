@@ -4,7 +4,7 @@
 （tools/build_frame_cache.py）を使うので、入力の切り出しは両者で完全に同じになる。
 手の特徴・labels.csv・attributes.jsonl は元の datasets/ からそのまま写す（finetune.export_features）。
 
-    python LoC/tools/logs_ablation_20261128/export_vit_features.py --cache-dir ~/loc_cache/frames \
+    python LoC/tools/experiments/20261128_ablation/export_vit_features.py --cache-dir ~/loc_cache/frames \
         --export-dir ~/ablation_20261128/feat_vit_frozen
 """
 
@@ -14,7 +14,7 @@ import argparse
 import sys
 from pathlib import Path
 
-LOC = Path(__file__).resolve().parents[2]
+LOC = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(LOC))
 
 import torch

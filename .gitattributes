@@ -1,0 +1,2 @@
+# WSL で実行するので、Windows でも LF のまま取り出す
+*.sh text eol=lf

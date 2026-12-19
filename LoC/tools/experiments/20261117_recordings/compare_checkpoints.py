@@ -1,12 +1,12 @@
 """複数のチェックポイントを test の「旧8本」「新規録画(rec_*)」「全体」に分けて評価する。
 
 使い方（LoC/ で実行）:
-    python tools/logs_recordings_20261117/compare_checkpoints.py checkpoints/a.pt checkpoints/b.pt
+    python tools/experiments/20261117_recordings/compare_checkpoints.py checkpoints/a.pt checkpoints/b.pt
 """
 import sys
 from pathlib import Path
 
-LOC = Path(__file__).resolve().parents[2]
+LOC = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(LOC))
 
 import numpy as np

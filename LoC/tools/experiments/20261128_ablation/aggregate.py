@@ -12,7 +12,7 @@
 
 出力: ablation_table.md（表）と ablation_results.json（全シードの生の値）
 
-    python LoC/tools/logs_ablation_20261128/aggregate.py
+    python LoC/tools/experiments/20261128_ablation/aggregate.py
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LOC = HERE.parents[1]
+LOC = HERE.parents[2]
 sys.path.insert(0, str(LOC))
 
 import numpy as np

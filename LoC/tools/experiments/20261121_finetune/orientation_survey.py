@@ -7,7 +7,7 @@ import cv2
 sys.path.insert(0, "tools")
 from build_frame_cache import find_video_file, list_video_dirs
 
-upright = {line.strip() for line in open("tools/logs_finetune_20261121/rotate_videos.txt", encoding="utf-8") if line.strip()}
+upright = {line.strip() for line in open("tools/experiments/20261121_finetune/rotate_videos.txt", encoding="utf-8") if line.strip()}
 for d in list_video_dirs(["datasets/train", "datasets/test"]):
     video = find_video_file(d)
     key = f"{d.parent.name}/{d.name}"

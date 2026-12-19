@@ -8,7 +8,7 @@ import csv
 import sys
 from pathlib import Path
 
-LOC = Path(__file__).resolve().parents[2]
+LOC = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(LOC / "tools"))
 
 import numpy as np

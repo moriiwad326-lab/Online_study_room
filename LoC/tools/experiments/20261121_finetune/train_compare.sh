@@ -4,7 +4,7 @@
 set -eo pipefail
 LOC=/mnt/c/Users/morii/develop/Online_Study_Room/LoC
 PY=~/develop/Online_Study_Room/.venv/bin/python
-OUT=$LOC/tools/logs_finetune_20261121/train_compare
+OUT=$LOC/tools/experiments/20261121_finetune/train_compare
 FILTER='HF_TOKEN|use_fast|Loading weights|LOAD REPORT|classifier\.|^Key|^-+\+|^Notes|UNEXPECTED'
 VAL=IMG_7631,IMG_7632,IMG_7643,IMG_7657,rec_20261104_230717,rec_20261111_223224,rec_20261116_181117,rec_20261117_220759
 cd $LOC

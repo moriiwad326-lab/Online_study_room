@@ -1,5 +1,5 @@
 #!/bin/bash
-# finetune.py --backbone scratch_cnn が最後まで通るかを小さなデータで確かめる（tools/logs_finetune_20261121/smoke.sh と同じ構成）
+# finetune.py --backbone scratch_cnn が最後まで通るかを小さなデータで確かめる（tools/experiments/20261121_finetune/smoke.sh と同じ構成）
 set -e
 D=/mnt/c/Users/morii/develop/Online_Study_Room/LoC
 S=~/ft_smoke_scratch; rm -rf $S; mkdir -p $S/train $S/test

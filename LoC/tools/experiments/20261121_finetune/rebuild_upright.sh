@@ -10,7 +10,7 @@ PY=~/develop/Online_Study_Room/.venv/bin/python
 WORK=~/loc_upright
 FILTER='HF_TOKEN|use_fast|Loading weights|LOAD REPORT|classifier\.|^Key|^-+\+|^Notes|UNEXPECTED|hevc|h264|NULL @|mov,mp4|UserWarning|from_numpy|libEGL|gl_context|W0000|I0000|inference_feedback|landmark_projection'
 cd $LOC
-mapfile -t V < <(tr -d '\r' < tools/logs_finetune_20261121/rotate_fix_videos.txt)
+mapfile -t V < <(tr -d '\r' < tools/experiments/20261121_finetune/rotate_fix_videos.txt)
 rm -rf $WORK
 echo "== 1) 正立で切り出し"
 for v in "${V[@]}"; do

@@ -12,5 +12,5 @@ c = torch.load(sys.argv[1], map_location="cpu")
 print({k: v for k, v in c.items() if not k.endswith("state_dict")})
 print("keys:", sorted(k for k in c if k.endswith("state_dict")))
 PYEOF
-$PY tools/logs_finetune_20261121/check_infer.py $CKPT datasets/train/$V ${FEAT:-~/loc_cache/features_ft}/train/$V 2>&1 \
+$PY tools/experiments/20261121_finetune/check_infer.py $CKPT datasets/train/$V ${FEAT:-~/loc_cache/features_ft}/train/$V 2>&1 \
   | grep -v -E 'HF_TOKEN|use_fast|Loading weights|LOAD REPORT|classifier\.|^Key|^-+\+|^Notes|UNEXPECTED'

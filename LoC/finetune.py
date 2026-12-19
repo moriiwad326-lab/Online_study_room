@@ -74,7 +74,7 @@ from train import DEFAULT_CHECKPOINT, HUBER_BETA
 DEFAULT_FT_CHECKPOINT = PACKAGE_ROOT / "checkpoints" / "loc_model_ft.pt"
 DEFAULT_EXPORT_DIR = PACKAGE_ROOT / "cache" / "features_ft"
 
-# 2026-11-18 の学習（tools/logs_recordings_20261117/05_train_mixedval.log）で使った検証動画。
+# 2026-11-18 の学習（tools/experiments/20261117_recordings/05_train_mixedval.log）で使った検証動画。
 # train.py の既定（名前順で末尾の動画）だと rec_* ばかりになるので、撮影条件を混ぜて選んである。
 # 同じ動画で検証すると凍結モデルとの比較がそのままできる
 DEFAULT_VAL_VIDEOS = (

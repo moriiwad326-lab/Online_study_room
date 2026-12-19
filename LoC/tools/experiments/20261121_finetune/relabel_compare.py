@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-LOC = Path(__file__).resolve().parents[2]
+LOC = Path(__file__).resolve().parents[3]
 pilot = [json.loads(l) for l in open(Path(sys.argv[1]) / "pilot.jsonl", encoding="utf-8")]
 splits = {"IMG_7636": "test", "IMG_7631": "train"}
 for name, split in splits.items():

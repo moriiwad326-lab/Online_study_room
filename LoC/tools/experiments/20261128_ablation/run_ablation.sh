@@ -17,7 +17,7 @@
 set -eo pipefail
 LOC=/mnt/c/Users/morii/develop/Online_Study_Room/LoC
 PY=~/develop/Online_Study_Room/.venv/bin/python
-OUT=$LOC/tools/logs_ablation_20261128
+OUT=$LOC/tools/experiments/20261128_ablation
 WORK=~/ablation_20261128          # チェックポイントと書き出した特徴（大きいので WSL 側に置く）
 CACHE=~/loc_cache/frames
 FILTER='HF_TOKEN|use_fast|Loading weights|LOAD REPORT|classifier\.|^Key|^-+\+|^Notes|UNEXPECTED'

@@ -5,8 +5,8 @@
 
 各列の最良値は太字にする（その表に載っている条件の中で）。
 
-    python LoC/tools/logs_ablation_20261128/tables/make_tables.py
-    cd LoC/tools/logs_ablation_20261128/tables && xelatex ablation_convnext.tex && xelatex ablation_with_vit.tex
+    python LoC/tools/experiments/20261128_ablation/tables/make_tables.py
+    cd LoC/tools/experiments/20261128_ablation/tables && xelatex ablation_convnext.tex && xelatex ablation_with_vit.tex
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ WORK=~/ablation_20261128
 FILTER='HF_TOKEN|use_fast|Loading weights|LOAD REPORT|classifier\.|^Key|^-+\+|^Notes|UNEXPECTED'
 cd $D
 if [ ! -f $WORK/feat_vit_frozen/.done ]; then
-  $PY -u tools/logs_ablation_20261128/export_vit_features.py --cache-dir ~/loc_cache/frames \
+  $PY -u tools/experiments/20261128_ablation/export_vit_features.py --cache-dir ~/loc_cache/frames \
     --export-dir $WORK/feat_vit_frozen 2>&1 | grep -v -E "$FILTER"
   touch $WORK/feat_vit_frozen/.done
 fi
