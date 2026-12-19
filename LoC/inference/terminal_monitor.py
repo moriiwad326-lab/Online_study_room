@@ -11,9 +11,9 @@
 それより速く更新する。最初の LoC が出るまで seq_len × interval 秒（既定 12 × 5 = 60 秒）かかる。
 
 使い方:
-    python LoC/terminal_monitor.py
-    python LoC/terminal_monitor.py --source 1 --checkpoint LoC/checkpoints/first_train/model.pt
-    python LoC/terminal_monitor.py --no-preview      # ゲージと推移だけ
+    python LoC/inference/terminal_monitor.py
+    python LoC/inference/terminal_monitor.py --source 1 --checkpoint LoC/checkpoints/first_train/model.pt
+    python LoC/inference/terminal_monitor.py --no-preview      # ゲージと推移だけ
 
 終了は q / Esc / Ctrl+C。
 """
@@ -29,16 +29,16 @@ from collections import deque
 from pathlib import Path
 from typing import List, Optional
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
 import cv2
 import numpy as np
 
-from MediaPipe_Hands.hand_feature_extractor import FLAG_OFFSET, HAND_BLOCK_DIM
-from core import LOC_MAX, LOC_MIN
-from infer import LoCPredictor, open_source
+from models.MediaPipe_Hands.hand_feature_extractor import FLAG_OFFSET, HAND_BLOCK_DIM
+from models.core import LOC_MAX, LOC_MIN
+from inference.infer import LoCPredictor, open_source
 from paths import DEFAULT_CHECKPOINT
 
 try:  # Windows でのキー入力（q / Esc で終了）

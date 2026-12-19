@@ -1,7 +1,7 @@
 /**
  * pages/help.js : 「？」ページ（#/help?tab=loc|updates）
  *
- *  loc     … LoC（集中度）とは何か、どう測っているか、推定する AI の仕組み（LoC/core.py の LoCModel）
+ *  loc     … LoC（集中度）とは何か、どう測っているか、推定する AI の仕組み（LoC/models/core.py の LoCModel）
  *  updates … Onsta の更新情報（version.js の RELEASES）。更新のお知らせの通知からここへ来る
  *
  *  AI の説明の数字（768次元・12枚など）は LoC/README の設計に合わせている。モデルを変えたらここも直す。

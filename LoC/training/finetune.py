@@ -27,7 +27,7 @@
 
 使い方（WSL の CUDA 環境で）:
     python LoC/tools/build_frame_cache.py --cache-dir ~/loc_cache/frames --workers 8 --verify
-    python LoC/finetune.py --cache-dir ~/loc_cache/frames --export-dir ~/loc_cache/features_ft
+    python LoC/training/finetune.py --cache-dir ~/loc_cache/frames --export-dir ~/loc_cache/features_ft
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 for _path in (str(PACKAGE_ROOT), str(PACKAGE_ROOT / "tools")):
     if _path not in sys.path:
         sys.path.insert(0, _path)
@@ -51,16 +51,16 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset
 
-import presence
-from ConvNeXT.image_feature_extractor import (
+from models import presence
+from models.ConvNeXT.image_feature_extractor import (
     IMAGE_FEATURE_DIM,
     MODEL_NAME,
     ConvNextBackbone,
     normalize_pixels,
 )
 from build_frame_cache import DEFAULT_CACHE_DIR, FRAMES_FILENAME, PIXELS_FILENAME, cache_dir_for
-from core import LoCModel, build_model
-from dataset import (
+from models.core import LoCModel, build_model
+from training.dataset import (
     DEFAULT_TEST_DIR,
     DEFAULT_TRAIN_DIR,
     FEATURES_FILENAME,
@@ -68,9 +68,9 @@ from dataset import (
     LoCSequenceDataset,
     find_dataset_dirs,
 )
-from metrics import compute_metrics, format_report, per_video_metrics, predict
+from training.metrics import compute_metrics, format_report, per_video_metrics, predict
 from paths import DEFAULT_CHECKPOINT, DEFAULT_EXPORT_DIR, DEFAULT_FT_CHECKPOINT
-from train import HUBER_BETA
+from training.train import HUBER_BETA
 
 # 2026-11-18 の学習（tools/experiments/20261117_recordings/05_train_mixedval.log）で使った検証動画。
 # train.py の既定（名前順で末尾の動画）だと rec_* ばかりになるので、撮影条件を混ぜて選んである。

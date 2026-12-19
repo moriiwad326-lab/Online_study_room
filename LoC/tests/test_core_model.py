@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 torch = pytest.importorskip("torch")
 
-from core import HAND_FEATURE_DIM, IMAGE_FEATURE_DIM, LOC_MAX, LOC_MIN, LoCModel
+from models.core import HAND_FEATURE_DIM, IMAGE_FEATURE_DIM, LOC_MAX, LOC_MIN, LoCModel
 
 
 @pytest.fixture()

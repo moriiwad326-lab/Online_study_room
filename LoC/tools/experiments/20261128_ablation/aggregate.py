@@ -30,9 +30,9 @@ sys.path.insert(0, str(LOC))
 import numpy as np
 import torch
 
-import presence
-from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
-from evaluate import evaluate_checkpoint
+from models import presence
+from training.dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
+from training.evaluate import evaluate_checkpoint
 
 WORK = Path("~/ablation_20261128").expanduser()
 SEEDS = tuple(range(10))

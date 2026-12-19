@@ -1,9 +1,9 @@
-# データ作成 / 特徴抽出（tools/, MediaPipe_Hands/）
+# データ作成 / 特徴抽出（tools/, models/MediaPipe_Hands/）
 opencv-python>=4.5.5
 mediapipe>=0.10.21
 numpy
 
-# モデル本体（core.py, train.py, infer.py）と ConvNeXt 特徴抽出
+# モデル本体（models/, training/, inference/）と ConvNeXt 特徴抽出
 torch>=2.0
 torchvision  # transformers v5 の AutoImageProcessor(use_fast=True) に必須
 transformers>=4.40

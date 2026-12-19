@@ -15,12 +15,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 
-from ConvNeXT.image_feature_extractor import ConvNextBackbone, normalize_pixels
-from core import LoCModel
-from dataset import LoCSequenceDataset
-from finetune import ChunkDataset, LoCFinetuneModel, ViTBackbone, with_image_features
-from metrics import predict
-from presence import PresenceClassifier, PresenceGate
+from models.ConvNeXT.image_feature_extractor import ConvNextBackbone, normalize_pixels
+from models.core import LoCModel
+from training.dataset import LoCSequenceDataset
+from training.finetune import ChunkDataset, LoCFinetuneModel, ViTBackbone, with_image_features
+from training.metrics import predict
+from models.presence import PresenceClassifier, PresenceGate
 
 HAND_DIM = 162
 TINY_DIM = 32

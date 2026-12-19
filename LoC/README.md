@@ -27,28 +27,29 @@
 
 ```
 LoC/
-├── core.py                     # LoCModel（①〜⑧を結線したモデル本体）
-├── dataset.py                  # features.npz + labels.csv → 時系列窓データセット（分割方式・ラベル平滑化）
-├── train.py                    # 学習（凍結 ConvNeXt の特徴で。datasets/train で学習 → datasets/test で評価）
-├── finetune.py                 # ConvNeXt の後半ステージまで含めたファインチューニング（実験中）
-├── evaluate.py                 # チェックポイントを datasets/test で評価。--cv で train 内の交差検証
-├── metrics.py                  # 評価指標（MAE / RMSE / R² / ACC / ACC±10 / macro-F1 / 混同行列）
-├── presence.py                 # 在席判定器（不在が60秒続いたら LoC = 0）
-├── infer.py                    # LoCEngine / LoCSession / LoCPredictor（リアルタイム推論）
-├── server.py                   # Onsta 用の推論サーバー（WebSocket。複数接続を同時に計測）
-├── recorder.py                 # 計測中の映像と推定値を recordings/ に保存
-├── terminal_monitor.py         # ターミナルでのライブ表示（ASCII プレビュー + ゲージ）
+├── server.py                   # Onsta 用の推論サーバー（WebSocket。複数接続を同時に計測）。本番の systemd がこのパスで起動する
 ├── paths.py                    # checkpoints/・datasets/・recordings/ などの置き場所
 ├── requirements.txt
 │
-├── ConvNeXT/
-│   └── image_feature_extractor.py # ImageFeatureExtractor（分類ヘッドなし・768次元）、ファインチューニング用の backbone
-├── MediaPipe_Hands/
-│   └── hand_feature_extractor.py # HandFeatureExtractor（162次元の手特徴）
-├── LSTM/
-│   └── LSTM.py                 # SimpleLSTM（core.py が使う）。サイン波PoCは make_sine_dataset() に隔離
-├── MLP/
-│   └── projection.py           # ProjectionMLP（Linear+LayerNorm+GELU+Dropout。③④）
+├── models/                     # モデルの定義
+│   ├── core.py                 # LoCModel（①〜⑧を結線したモデル本体）
+│   ├── presence.py             # 在席判定器（不在が60秒続いたら LoC = 0）
+│   ├── ConvNeXT/image_feature_extractor.py # ImageFeatureExtractor（分類ヘッドなし・768次元）、ファインチューニング用の backbone
+│   ├── MediaPipe_Hands/hand_feature_extractor.py # HandFeatureExtractor（162次元の手特徴）
+│   ├── LSTM/LSTM.py            # SimpleLSTM（core.py が使う）。サイン波PoCは make_sine_dataset() に隔離
+│   └── MLP/projection.py       # ProjectionMLP（Linear+LayerNorm+GELU+Dropout。③④）
+│
+├── training/                   # 学習・評価
+│   ├── dataset.py              # features.npz + labels.csv → 時系列窓データセット（分割方式・ラベル平滑化）
+│   ├── train.py                # 学習（凍結 ConvNeXt の特徴で。datasets/train で学習 → datasets/test で評価）
+│   ├── finetune.py             # ConvNeXt の後半ステージまで含めたファインチューニング（実験中）
+│   ├── evaluate.py             # チェックポイントを datasets/test で評価。--cv で train 内の交差検証
+│   └── metrics.py              # 評価指標（MAE / RMSE / R² / ACC / ACC±10 / macro-F1 / 混同行列）
+│
+├── inference/                  # リアルタイム推論
+│   ├── infer.py                # LoCEngine / LoCSession / LoCPredictor
+│   ├── recorder.py             # 計測中の映像と推定値を recordings/ に保存
+│   └── terminal_monitor.py     # ターミナルでのライブ表示（ASCII プレビュー + ゲージ）
 │
 ├── poc/                        # 旧PoC（LoC 本体からは使わない）
 │   ├── MediaPipe_Hands.sample.py # MediaPipe Hands の Webカメラ手検出デモ
@@ -105,14 +106,14 @@ flowchart LR
 
 | # | コンポーネント | 役割 | 次元 | 実装 |
 |---|---|---|---|---|
-| ① | ConvNeXt-Tiny | 画像の意味ベクトル（分類ヘッドを外し `pooler_output` を使う）。既定は freeze して特徴を事前キャッシュ | →768 | `ConvNeXT/image_feature_extractor.py`, `tools/build_features.py` |
-| ② | MediaPipe Hands | 手指21関節点から形・位置・動きの特徴 | →162 | `MediaPipe_Hands/hand_feature_extractor.py` |
-| ③ | 画像側 射影MLP | 768次元を LoC 向けの空間へ適応させ、②との次元不均衡を是正 | 768→128 | `MLP/projection.py`, `core.py` |
+| ① | ConvNeXt-Tiny | 画像の意味ベクトル（分類ヘッドを外し `pooler_output` を使う）。既定は freeze して特徴を事前キャッシュ | →768 | `models/ConvNeXT/image_feature_extractor.py`, `tools/build_features.py` |
+| ② | MediaPipe Hands | 手指21関節点から形・位置・動きの特徴 | →162 | `models/MediaPipe_Hands/hand_feature_extractor.py` |
+| ③ | 画像側 射影MLP | 768次元を LoC 向けの空間へ適応させ、②との次元不均衡を是正 | 768→128 | `models/MLP/projection.py`, `models/core.py` |
 | ④ | 手側 射影MLP | 指の開き具合・相対配置など非線形な関係を抽象化 | 162→128→64 | 同上 |
-| ⑤ | Concat | ③④を結合 | 192 | `core.py` |
-| ⑥ | LSTM | 時系列の集約。**単方向**・最終タイムステップのみ | 192→256 | `LSTM/LSTM.py`（`SimpleLSTM`） |
+| ⑤ | Concat | ③④を結合 | 192 | `models/core.py` |
+| ⑥ | LSTM | 時系列の集約。**単方向**・最終タイムステップのみ | 192→256 | `models/LSTM/LSTM.py`（`SimpleLSTM`） |
 | ⑦ | MLP回帰ヘッド | 隠れ状態をスカラーへ | 256→64→1 | `SimpleLSTM.fc`（256→64）+ `LoCModel.head`（64→1） |
-| ⑧ | 出力レンジ制約 | `sigmoid(x) * 100` で 0〜100 に収める | 1 | `core.py`（`LOC_MIN` / `LOC_MAX`） |
+| ⑧ | 出力レンジ制約 | `sigmoid(x) * 100` で 0〜100 に収める | 1 | `models/core.py`（`LOC_MIN` / `LOC_MAX`） |
 
 学習対象は射影MLP + LSTM + ヘッドの約60万パラメータです。アブレーション用に `LoCModel(use_image=False)` / `use_hand=False` で片方の枝を外せます（`train.py --no-image` / `--no-hand`）。
 
@@ -367,7 +368,7 @@ test の14本は `split_dataset.TEST_VIDEOS` で固定しています（手元�
 ### 5. 学習する
 
 ```bash
-python LoC/train.py --split video --label-smooth 5 --seq-len 12 --epochs 50 \
+python LoC/training/train.py --split video --label-smooth 5 --seq-len 12 --epochs 50 \
     --val-videos IMG_7631,IMG_7632,IMG_7643,IMG_7657,rec_20261104_230717,rec_20261111_223224,rec_20261116_181117,rec_20261117_220759
 ```
 
@@ -381,7 +382,7 @@ python LoC/train.py --split video --label-smooth 5 --seq-len 12 --epochs 50 \
 ### 6. 在席判定器を学習する
 
 ```bash
-python LoC/presence.py   # datasets/train で学習し、datasets/test で accuracy・不在の検出率を表示
+python LoC/models/presence.py   # datasets/train で学習し、datasets/test で accuracy・不在の検出率を表示
 ```
 
 `attributes.jsonl` の `person_visible` を教師に、ConvNeXt 特徴へロジスティック回帰を載せて `LoC/checkpoints/presence.pt` に保存します。このファイルが無いと、推論時の 0 固定は無効になります。
@@ -389,9 +390,9 @@ python LoC/presence.py   # datasets/train で学習し、datasets/test で accur
 ### 7. test で評価する
 
 ```bash
-python LoC/evaluate.py                                           # checkpoints/loc_model.pt を datasets/test で
-python LoC/evaluate.py --json LoC/checkpoints/test_metrics.json  # JSON でも保存
-python LoC/evaluate.py --cv --label-smooth 5 --epochs 20         # train 内の leave-one-video-out
+python LoC/training/evaluate.py                                           # checkpoints/loc_model.pt を datasets/test で
+python LoC/training/evaluate.py --json LoC/checkpoints/test_metrics.json  # JSON でも保存
+python LoC/training/evaluate.py --cv --label-smooth 5 --epochs 20         # train 内の leave-one-video-out
 ```
 
 | 指標 | 意味 |
@@ -411,7 +412,7 @@ python LoC/evaluate.py --cv --label-smooth 5 --epochs 20         # train 内の 
 # 推論と同じ前処理まで済ませた 224px の uint8 画像キャッシュを作る（--verify で features.npz と突き合わせ）
 python LoC/tools/build_frame_cache.py --cache-dir ~/loc_cache/frames --workers 8 --verify
 # 凍結モデル（checkpoints/loc_model.pt）から始めて、ConvNeXt の stage 3・4 にも勾配を流す
-python LoC/finetune.py --cache-dir ~/loc_cache/frames --export-dir ~/loc_cache/features_ft
+python LoC/training/finetune.py --cache-dir ~/loc_cache/frames --export-dir ~/loc_cache/features_ft
 ```
 
 - ヘッドは `--init`（既定 `loc_model.pt`）から初期化し、backbone の学習率はヘッドより2桁小さくします（`--backbone-lr 2e-5` / `--head-lr 2e-4`）。
@@ -437,9 +438,9 @@ python LoC/server.py                # フロントも http://localhost:8000/ で
 **手元で試す**
 
 ```bash
-python LoC/infer.py --source 0 --interval 5            # Webカメラ
-python LoC/infer.py --source video.mp4 --no-display    # 動画ファイル
-python LoC/terminal_monitor.py                         # ターミナルにASCIIプレビュー・ゲージ・推移
+python LoC/inference/infer.py --source 0 --interval 5            # Webカメラ
+python LoC/inference/infer.py --source video.mp4 --no-display    # 動画ファイル
+python LoC/inference/terminal_monitor.py                         # ターミナルにASCIIプレビュー・ゲージ・推移
 python LoC/tools/try_forward.py --frames LoC/datasets/test/<動画名> --checkpoint LoC/checkpoints/loc_model.pt
 ```
 
@@ -448,8 +449,8 @@ python LoC/tools/try_forward.py --frames LoC/datasets/test/<動画名> --checkpo
 ### 部品ごとの CLI
 
 ```bash
-python LoC/ConvNeXT/image_feature_extractor.py <画像> --output feature.npy        # 768次元
-python LoC/MediaPipe_Hands/hand_feature_extractor.py <画像> --output features.npy  # 162次元（単一画像では速度は0）
+python LoC/models/ConvNeXT/image_feature_extractor.py <画像> --output feature.npy        # 768次元
+python LoC/models/MediaPipe_Hands/hand_feature_extractor.py <画像> --output features.npy  # 162次元（単一画像では速度は0）
 python LoC/poc/MediaPipe_Hands.sample.py                                           # 手検出デモ（q / Esc で終了）
 ```
 

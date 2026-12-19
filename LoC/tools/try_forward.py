@@ -30,7 +30,7 @@ if str(PACKAGE_ROOT) not in sys.path:
 import numpy as np
 import torch
 
-from core import HAND_FEATURE_DIM, IMAGE_FEATURE_DIM, LOC_MAX, LOC_MIN, build_model
+from models.core import HAND_FEATURE_DIM, IMAGE_FEATURE_DIM, LOC_MAX, LOC_MIN, build_model
 
 DEFAULT_SEQ_LEN = 12
 IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png")
@@ -69,8 +69,8 @@ def features_from_frames(
     """フレーム画像から、学習時（build_features.py）と同じ前処理で特徴列を作る。"""
     import cv2
 
-    from ConvNeXT.image_feature_extractor import ImageFeatureExtractor
-    from MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
+    from models.ConvNeXT.image_feature_extractor import ImageFeatureExtractor
+    from models.MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
 
     paths = sorted_frame_paths(frame_dir, seq_len, tail)
     print(f"フレーム: {paths[0].name} ... {paths[-1].name}（{len(paths)}枚）")

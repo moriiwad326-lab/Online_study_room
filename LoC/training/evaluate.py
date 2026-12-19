@@ -14,9 +14,9 @@
 （ハイパーパラメータ選びに使う。test/ は混ぜない）。各 fold の val でも ACC を出す。
 
 使い方:
-    python LoC/evaluate.py                                    # checkpoints/loc_model.pt を test/ で評価
-    python LoC/evaluate.py --checkpoint path/to/model.pt --json result.json
-    python LoC/evaluate.py --cv --label-smooth 5 --epochs 20  # train/ の中で交差検証
+    python LoC/training/evaluate.py                                    # checkpoints/loc_model.pt を test/ で評価
+    python LoC/training/evaluate.py --checkpoint path/to/model.pt --json result.json
+    python LoC/training/evaluate.py --cv --label-smooth 5 --epochs 20  # train/ の中で交差検証
 """
 
 from __future__ import annotations
@@ -27,18 +27,18 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
 import numpy as np
 import torch
 
-from core import build_model
-from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset, find_dataset_dirs
-from metrics import compute_metrics, format_report, per_video_metrics, predict, to_jsonable
+from models.core import build_model
+from training.dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset, find_dataset_dirs
+from training.metrics import compute_metrics, format_report, per_video_metrics, predict, to_jsonable
 from paths import DEFAULT_CHECKPOINT
-from train import train
+from training.train import train
 
 
 def evaluate_checkpoint(

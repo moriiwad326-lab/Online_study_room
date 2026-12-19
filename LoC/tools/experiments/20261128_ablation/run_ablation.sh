@@ -43,11 +43,11 @@ for cond in $CONDS; do
     name=${cond}_s${seed}
     ckpt=$WORK/ckpt/$name.pt
     case $cond in
-      full)     run $name $PY -u train.py $COMMON --seed $seed --checkpoint $ckpt ;;
-      no_image) run $name $PY -u train.py $COMMON --seed $seed --checkpoint $ckpt --no-image ;;
-      no_hand)  run $name $PY -u train.py $COMMON --seed $seed --checkpoint $ckpt --no-hand ;;
-      seq1)     run $name $PY -u train.py $COMMON --seed $seed --checkpoint $ckpt --seq-len 1 ;;
-      finetune) run $name $PY -u finetune.py --cache-dir $CACHE --export-dir $WORK/feat_$name \
+      full)     run $name $PY -u training/train.py $COMMON --seed $seed --checkpoint $ckpt ;;
+      no_image) run $name $PY -u training/train.py $COMMON --seed $seed --checkpoint $ckpt --no-image ;;
+      no_hand)  run $name $PY -u training/train.py $COMMON --seed $seed --checkpoint $ckpt --no-hand ;;
+      seq1)     run $name $PY -u training/train.py $COMMON --seed $seed --checkpoint $ckpt --seq-len 1 ;;
+      finetune) run $name $PY -u training/finetune.py --cache-dir $CACHE --export-dir $WORK/feat_$name \
                   --init $WORK/ckpt/full_s${seed}.pt --checkpoint $ckpt --val-videos $VAL --seed $seed ;;
       vit_frozen)
                 if [ ! -f $WORK/feat_vit_frozen/.done ]; then
@@ -56,12 +56,12 @@ for cond in $CONDS; do
                     2>&1 | grep -v -E "$FILTER" > $OUT/runs/vit_frozen_export.log
                   touch $WORK/feat_vit_frozen/.done
                 fi
-                run $name $PY -u train.py $WORK/feat_vit_frozen/train --test $WORK/feat_vit_frozen/test \
+                run $name $PY -u training/train.py $WORK/feat_vit_frozen/train --test $WORK/feat_vit_frozen/test \
                   $COMMON --seed $seed --checkpoint $ckpt ;;
-      vit_finetune) run $name $PY -u finetune.py --backbone vit --train-stages 6 --cache-dir $CACHE \
+      vit_finetune) run $name $PY -u training/finetune.py --backbone vit --train-stages 6 --cache-dir $CACHE \
                   --export-dir $WORK/feat_$name --init $WORK/ckpt/vit_frozen_s${seed}.pt \
                   --init-features $WORK/feat_vit_frozen --checkpoint $ckpt --val-videos $VAL --seed $seed ;;
-      scratch)  run $name $PY -u finetune.py --backbone scratch_cnn --cache-dir $CACHE \
+      scratch)  run $name $PY -u training/finetune.py --backbone scratch_cnn --cache-dir $CACHE \
                   --export-dir $WORK/feat_$name --init $WORK/ckpt/full_s${seed}.pt --checkpoint $ckpt \
                   --val-videos $VAL --seed $seed --epochs 20 --backbone-lr 1e-3 --head-lr 1e-3 \
                   --backbone-weight-decay 0.01 ;;

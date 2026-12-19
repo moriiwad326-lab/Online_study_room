@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 cv2 = pytest.importorskip("cv2")
 np = pytest.importorskip("numpy")
 
-from recorder import SessionRecorder  # noqa: E402
+from inference.recorder import SessionRecorder  # noqa: E402
 
 STARTED = datetime(2026, 11, 3, 14, 5, 9)
 

@@ -39,9 +39,9 @@ for path in (str(SCRIPT_DIR), str(PACKAGE_ROOT)):
 
 from convert_LoC_from_frame import extract_frame_number, list_image_files
 
-from ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM, ImageFeatureExtractor
-from MediaPipe_Hands.hand_feature_extractor import FEATURE_DIM as HAND_FEATURE_DIM
-from MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
+from models.ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM, ImageFeatureExtractor
+from models.MediaPipe_Hands.hand_feature_extractor import FEATURE_DIM as HAND_FEATURE_DIM
+from models.MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
 
 FEATURES_FILENAME = "features.npz"
 DATASETS_ROOT = PACKAGE_ROOT / "datasets"

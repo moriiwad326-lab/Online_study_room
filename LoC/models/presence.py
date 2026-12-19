@@ -12,8 +12,8 @@ MediaPipe Hands の検出フラグを使わないのは、真上からの画角�
 `datasets/test/` で accuracy / 不在の検出率 / 在席→不在の誤りを測る。
 
 学習:
-    python LoC/presence.py                       # datasets/train で学習、datasets/test で評価
-    python LoC/presence.py LoC/datasets/train --test LoC/datasets/test
+    python LoC/models/presence.py                       # datasets/train で学習、datasets/test で評価
+    python LoC/models/presence.py LoC/datasets/train --test LoC/datasets/test
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from collections import deque
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
@@ -34,7 +34,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM
+from models.ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM
 from paths import DEFAULT_PRESENCE_CHECKPOINT, DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
 
 # tools/loc_rubric.SCHEMA_VERSION のうち person_visible を持つ最初の版

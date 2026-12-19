@@ -9,7 +9,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from presence import PresenceGate, evaluate, fit, load_presence_labels
+from models.presence import PresenceGate, evaluate, fit, load_presence_labels
 
 
 def separable(n=200, dim=768, seed=0):

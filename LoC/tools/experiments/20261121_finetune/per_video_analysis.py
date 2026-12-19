@@ -7,9 +7,9 @@ import torch
 
 LOC = Path("/mnt/c/Users/morii/develop/Online_Study_Room/LoC")
 sys.path.insert(0, str(LOC))
-from core import build_model
-from dataset import LoCSequenceDataset
-from metrics import predict
+from models.core import build_model
+from training.dataset import LoCSequenceDataset
+from training.metrics import predict
 
 VAL = ["IMG_7631", "IMG_7632", "IMG_7643", "IMG_7657", "rec_20261104_230717", "rec_20261111_223224",
        "rec_20261116_181117", "rec_20261117_220759"]

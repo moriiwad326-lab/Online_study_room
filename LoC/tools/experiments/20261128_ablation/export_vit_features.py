@@ -19,9 +19,9 @@ sys.path.insert(0, str(LOC))
 
 import torch
 
-from core import build_model
-from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
-from finetune import LoCFinetuneModel, ViTBackbone, export_features
+from models.core import build_model
+from training.dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
+from training.finetune import LoCFinetuneModel, ViTBackbone, export_features
 
 
 def main() -> int:

@@ -7,7 +7,7 @@ cd $REPO/LoC
 $PY - <<'PYEOF' 2>&1 | grep -v -E 'HF_TOKEN|use_fast|Loading weights|LOAD REPORT|classifier\.|^Key|^-+\+|^Notes|UNEXPECTED|EGL|gl_context'
 import sys, numpy as np, cv2
 sys.path.insert(0, ".")
-from infer import LoCEngine
+from inference.infer import LoCEngine
 engine = LoCEngine()
 print("device:", engine.device, "/ ConvNeXt fine-tuned:", engine.image_extractor is not None,
       "/ presence:", "同梱" if engine.presence is not None else "なし")

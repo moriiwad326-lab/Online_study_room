@@ -27,10 +27,10 @@ pytest.importorskip("websockets")
 from websockets.asyncio.client import connect  # noqa: E402
 from websockets.asyncio.server import serve  # noqa: E402
 
-import infer  # noqa: E402
-from MediaPipe_Hands.hand_feature_extractor import _filter_native_stderr  # noqa: E402
-from presence import PresenceClassifier, PresenceGate  # noqa: E402
-from recorder import SessionRecorder  # noqa: E402
+from inference import infer  # noqa: E402
+from models.MediaPipe_Hands.hand_feature_extractor import _filter_native_stderr  # noqa: E402
+from models.presence import PresenceClassifier, PresenceGate  # noqa: E402
+from inference.recorder import SessionRecorder  # noqa: E402
 from server import LoCServer  # noqa: E402
 
 SEQ_LEN = 3

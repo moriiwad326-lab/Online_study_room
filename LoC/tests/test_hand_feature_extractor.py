@@ -5,7 +5,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from MediaPipe_Hands.hand_feature_extractor import (
+from models.MediaPipe_Hands.hand_feature_extractor import (
     FEATURE_DIM,
     FLAG_OFFSET,
     HAND_BLOCK_DIM,

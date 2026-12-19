@@ -25,8 +25,8 @@ MAE（baseline_MAE）を併記する。val_MAE がこれを下回っていなけ
 できていないのと同じ。
 
 使い方:
-    python LoC/train.py --split video --label-smooth 5 --epochs 50
-    python LoC/train.py LoC/datasets/train --test LoC/datasets/test   # 置き場所を明示する場合
+    python LoC/training/train.py --split video --label-smooth 5 --epochs 50
+    python LoC/training/train.py LoC/datasets/train --test LoC/datasets/test   # 置き場所を明示する場合
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
@@ -46,9 +46,9 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from core import build_model
-from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset, build_datasets
-from metrics import compute_metrics, format_report, per_video_metrics, predict
+from models.core import build_model
+from training.dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset, build_datasets
+from training.metrics import compute_metrics, format_report, per_video_metrics, predict
 from paths import DEFAULT_CHECKPOINT
 
 # Huber損失で二乗→線形に切り替わる誤差（LoC の点数単位、0〜100）。既定の 1.0 のままだと

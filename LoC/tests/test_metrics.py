@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 pytest.importorskip("torch")
 
-from metrics import compute_metrics, format_report, to_classes  # noqa: E402
+from training.metrics import compute_metrics, format_report, to_classes  # noqa: E402
 from test_loc_dataset import make_dataset_dir  # noqa: E402
 
 
@@ -62,7 +62,7 @@ def _make_split(tmp_path):
 
 
 def test_train_evaluates_best_weights_on_test(tmp_path):
-    from train import train
+    from training.train import train
 
     train_root, test_root = _make_split(tmp_path)
     checkpoint = tmp_path / "model.pt"
@@ -75,8 +75,8 @@ def test_train_evaluates_best_weights_on_test(tmp_path):
 
 
 def test_evaluate_checkpoint_on_test(tmp_path):
-    from evaluate import evaluate_checkpoint
-    from train import train
+    from training.evaluate import evaluate_checkpoint
+    from training.train import train
 
     train_root, test_root = _make_split(tmp_path)
     checkpoint = tmp_path / "model.pt"

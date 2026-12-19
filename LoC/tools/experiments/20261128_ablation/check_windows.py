@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset
+from training.dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset
 
 for root in (DEFAULT_TRAIN_DIR, DEFAULT_TEST_DIR):
     a = LoCSequenceDataset(root, seq_len=12, label_smooth=5)

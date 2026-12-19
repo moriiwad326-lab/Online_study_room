@@ -113,7 +113,7 @@ def build_one(video_dir: Path, cache_root: Path, overwrite: bool = False,
     """1動画ぶんのキャッシュを作る。(動画名, 結果の説明) を返す。"""
     import torch
 
-    from ConvNeXT.image_feature_extractor import load_processor, preprocess_uint8
+    from models.ConvNeXT.image_feature_extractor import load_processor, preprocess_uint8
 
     # 動画ごとにプロセスを分けて並列化するので、1プロセス内のスレッドは絞る
     torch.set_num_threads(2)
@@ -168,7 +168,7 @@ def verify(video_dirs: List[Path], cache_root: Path, device: Optional[str] = Non
     """キャッシュから凍結 ConvNeXt で特徴を出し、features.npz の image と比べる。"""
     import torch
 
-    from ConvNeXT.image_feature_extractor import ConvNextBackbone, ImageFeatureExtractor, normalize_pixels
+    from models.ConvNeXT.image_feature_extractor import ConvNextBackbone, ImageFeatureExtractor, normalize_pixels
 
     extractor = ImageFeatureExtractor(device=device)
     backbone = ConvNextBackbone(extractor.model, train_stages=0).to(extractor.device).eval()

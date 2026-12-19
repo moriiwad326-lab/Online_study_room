@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, "/mnt/c/Users/morii/develop/Online_Study_Room/LoC")
-from infer import LoCEngine
+from inference.infer import LoCEngine
 
 checkpoint, frame_dir, export_dir = sys.argv[1:4]
 engine = LoCEngine(checkpoint)

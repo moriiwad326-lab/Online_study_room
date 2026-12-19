@@ -27,13 +27,13 @@ for split in train test; do
 done
 
 echo "== 現行の loc_model.pt を正立の test で評価"
-$PY evaluate.py --checkpoint checkpoints/loc_model.pt 2>&1 | grep -v -E "$FILTER" > $OUT/eval_current_on_upright.log
+$PY training/evaluate.py --checkpoint checkpoints/loc_model.pt 2>&1 | grep -v -E "$FILTER" > $OUT/eval_current_on_upright.log
 
 for run in 1 2 3; do
   for cond in old upright; do
     if [ $cond = old ]; then data=$OLD/train; test=$OLD/test; else data=datasets/train; test=datasets/test; fi
     echo "== $cond run $run"
-    $PY train.py $data --test $test --split video --label-smooth 5 --epochs 50 --val-videos $VAL \
+    $PY training/train.py $data --test $test --split video --label-smooth 5 --epochs 50 --val-videos $VAL \
       --checkpoint checkpoints/compare_${cond}_${run}.pt 2>&1 | grep -v -E "$FILTER" > $OUT/${cond}_${run}.log
     grep -E "^best|^MAE=|^ACC" $OUT/${cond}_${run}.log
   done

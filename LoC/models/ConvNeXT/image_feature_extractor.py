@@ -11,7 +11,7 @@ LoC 向けにファインチューニングした重み（`finetune.py` が保�
 `normalize_pixels` の順に分けて行う（切り出しは事前キャッシュ、正規化は GPU 上）。
 
 CLI:
-    python LoC/ConvNeXT/image_feature_extractor.py <画像パス> --output feature.npy
+    python LoC/models/ConvNeXT/image_feature_extractor.py <画像パス> --output feature.npy
 """
 
 from __future__ import annotations

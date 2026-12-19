@@ -49,10 +49,10 @@ import cv2
 import numpy as np
 from websockets.asyncio.server import ServerConnection, serve
 
-from core import LOC_MAX, LOC_MIN
-from infer import LoCEngine, LoCSession
+from models.core import LOC_MAX, LOC_MIN
+from inference.infer import LoCEngine, LoCSession
 from paths import DEFAULT_CHECKPOINT, DEFAULT_RECORD_ROOT, DEFAULT_STATIC_DIR
-from recorder import SessionRecorder
+from inference.recorder import SessionRecorder
 
 # 一時停止などでフレームが途切れたとき、この倍数以上 interval が空いたら手の速度を
 # 計算し直す（離れたフレーム同士の差分を「速度」として使わない）

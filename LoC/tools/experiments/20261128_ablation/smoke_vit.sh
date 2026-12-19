@@ -23,9 +23,9 @@ S=~/ft_smoke_vit; rm -rf $S; mkdir -p $S/train $S/test
 for v in IMG_7411 rec_20261117_220759 202606141116; do ln -s "$D/datasets/train/$v" $S/train/$v; done
 ln -s "$D/datasets/test/rec_20261115_211225" $S/test/rec_20261115_211225
 VAL=IMG_7631,IMG_7632,IMG_7643,IMG_7657,rec_20261104_230717,rec_20261111_223224,rec_20261116_181117,rec_20261117_220759
-$PY -u train.py $WORK/feat_vit_frozen/train --test $WORK/feat_vit_frozen/test --split video --label-smooth 5 \
+$PY -u training/train.py $WORK/feat_vit_frozen/train --test $WORK/feat_vit_frozen/test --split video --label-smooth 5 \
   --epochs 1 --val-videos $VAL --seed 0 --checkpoint $S/vit_frozen.pt 2>&1 | grep -v -E "$FILTER" | head -8
-$PY -u finetune.py $S/train --test $S/test --cache-dir ~/loc_cache/frames --backbone vit --train-stages 6 \
+$PY -u training/finetune.py $S/train --test $S/test --cache-dir ~/loc_cache/frames --backbone vit --train-stages 6 \
   --export-dir $S/export --init $S/vit_frozen.pt --init-features $WORK/feat_vit_frozen \
   --checkpoint $S/vit_ft.pt --val-videos rec_20261117_220759 --epochs 1 2>&1 | grep -v -E "$FILTER"
-$PY evaluate.py --checkpoint $S/vit_ft.pt --test $S/export/test --train $S/train 2>&1 | head -4
+$PY training/evaluate.py --checkpoint $S/vit_ft.pt --test $S/export/test --train $S/train 2>&1 | head -4

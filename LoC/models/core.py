@@ -20,19 +20,19 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
 import torch
 import torch.nn as nn
 
-from ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM
-from LSTM.LSTM import SimpleLSTM
-from MLP.projection import ProjectionMLP
+from models.ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM
+from models.LSTM.LSTM import SimpleLSTM
+from models.MLP.projection import ProjectionMLP
 
 try:
-    from MediaPipe_Hands.hand_feature_extractor import FEATURE_DIM as HAND_FEATURE_DIM
+    from models.MediaPipe_Hands.hand_feature_extractor import FEATURE_DIM as HAND_FEATURE_DIM
 except ImportError:  # mediapipe 未インストールの学習環境でもモデル定義は使えるようにする
     HAND_FEATURE_DIM = 162  # MediaPipe_Hands.hand_feature_extractor.FEATURE_DIM と一致させること
 

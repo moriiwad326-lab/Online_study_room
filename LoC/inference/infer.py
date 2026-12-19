@@ -12,8 +12,8 @@ LoC を 0 にする（`presence.py` の在席判定器。チェックポイン�
 スケールが変わり、そのまま精度に効く。`--interval` で秒間隔を指定する。
 
 使い方:
-    python LoC/infer.py --source 0 --checkpoint LoC/checkpoints/loc_model.pt --interval 5
-    python LoC/infer.py --source video.mp4 --no-display
+    python LoC/inference/infer.py --source 0 --checkpoint LoC/checkpoints/loc_model.pt --interval 5
+    python LoC/inference/infer.py --source video.mp4 --no-display
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from collections import deque
 from pathlib import Path
 from typing import List, Optional
 
-PACKAGE_ROOT = Path(__file__).resolve().parent
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # LoC/
 if str(PACKAGE_ROOT) not in sys.path:
     sys.path.insert(0, str(PACKAGE_ROOT))
 
@@ -34,11 +34,11 @@ import cv2
 import numpy as np
 import torch
 
-from ConvNeXT.image_feature_extractor import ImageFeatureExtractor
-from MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
-from core import LOC_MIN, build_model
+from models.ConvNeXT.image_feature_extractor import ImageFeatureExtractor
+from models.MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
+from models.core import LOC_MIN, build_model
 from paths import DEFAULT_CHECKPOINT, DEFAULT_PRESENCE_CHECKPOINT
-from presence import PresenceGate
+from models.presence import PresenceGate
 
 
 class LoCEngine:

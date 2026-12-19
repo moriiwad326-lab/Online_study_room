@@ -1,6 +1,6 @@
 # Facts (source of every on-figure string)
 
-Sources: `LoC/README.md` (モデルのアーキテクチャ), `LoC/infer.py` (LoCSession.push), `LoC/presence.py`.
+Sources: `LoC/README.md` (モデルのアーキテクチャ), `LoC/inference/infer.py` (LoCSession.push), `LoC/models/presence.py`.
 
 | On-figure string | Source |
 |---|---|

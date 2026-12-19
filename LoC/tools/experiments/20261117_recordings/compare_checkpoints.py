@@ -12,9 +12,9 @@ sys.path.insert(0, str(LOC))
 import numpy as np
 import torch
 
-from core import build_model
-from dataset import DEFAULT_TEST_DIR, LoCSequenceDataset
-from metrics import compute_metrics, predict
+from models.core import build_model
+from training.dataset import DEFAULT_TEST_DIR, LoCSequenceDataset
+from training.metrics import compute_metrics, predict
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"{'checkpoint':<44} {'subset':<6} {'n':>5} {'MAE':>6} {'RMSE':>6} {'R2':>6} {'r':>6} {'ACC':>6} {'±10':>6} {'base':>6} ep")
