@@ -24,7 +24,7 @@ from typing import Optional
 import cv2
 import numpy as np
 
-DEFAULT_RECORD_ROOT = Path(__file__).resolve().parent / "recordings"
+from paths import DEFAULT_RECORD_ROOT
 
 _OPEN_LOCK = threading.Lock()
 

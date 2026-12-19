@@ -35,10 +35,7 @@ import torch
 import torch.nn as nn
 
 from ConvNeXT.image_feature_extractor import IMAGE_FEATURE_DIM
-
-DEFAULT_PRESENCE_CHECKPOINT = PACKAGE_ROOT / "checkpoints" / "presence.pt"
-DEFAULT_TRAIN_DIR = PACKAGE_ROOT / "datasets" / "train"
-DEFAULT_TEST_DIR = PACKAGE_ROOT / "datasets" / "test"
+from paths import DEFAULT_PRESENCE_CHECKPOINT, DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
 
 # tools/loc_rubric.SCHEMA_VERSION のうち person_visible を持つ最初の版
 PRESENCE_SCHEMA_VERSION = 3

@@ -69,10 +69,8 @@ from dataset import (
     find_dataset_dirs,
 )
 from metrics import compute_metrics, format_report, per_video_metrics, predict
-from train import DEFAULT_CHECKPOINT, HUBER_BETA
-
-DEFAULT_FT_CHECKPOINT = PACKAGE_ROOT / "checkpoints" / "loc_model_ft.pt"
-DEFAULT_EXPORT_DIR = PACKAGE_ROOT / "cache" / "features_ft"
+from paths import DEFAULT_CHECKPOINT, DEFAULT_EXPORT_DIR, DEFAULT_FT_CHECKPOINT
+from train import HUBER_BETA
 
 # 2026-11-18 の学習（tools/experiments/20261117_recordings/05_train_mixedval.log）で使った検証動画。
 # train.py の既定（名前順で末尾の動画）だと rec_* ばかりになるので、撮影条件を混ぜて選んである。

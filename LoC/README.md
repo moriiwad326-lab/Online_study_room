@@ -38,6 +38,7 @@ LoC/
 ├── server.py                   # Onsta 用の推論サーバー（WebSocket。複数接続を同時に計測）
 ├── recorder.py                 # 計測中の映像と推定値を recordings/ に保存
 ├── terminal_monitor.py         # ターミナルでのライブ表示（ASCII プレビュー + ゲージ）
+├── paths.py                    # checkpoints/・datasets/・recordings/ などの置き場所
 ├── requirements.txt
 │
 ├── ConvNeXT/

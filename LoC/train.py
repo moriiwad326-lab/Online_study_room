@@ -49,8 +49,7 @@ from torch.utils.data import DataLoader
 from core import build_model
 from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset, build_datasets
 from metrics import compute_metrics, format_report, per_video_metrics, predict
-
-DEFAULT_CHECKPOINT = PACKAGE_ROOT / "checkpoints" / "loc_model.pt"
+from paths import DEFAULT_CHECKPOINT
 
 # Huber損失で二乗→線形に切り替わる誤差（LoC の点数単位、0〜100）。既定の 1.0 のままだと
 # 0〜100 のスケールではほぼ L1 になる。qwen の段階の取り違え（25点以上の跳び）は外れ値として

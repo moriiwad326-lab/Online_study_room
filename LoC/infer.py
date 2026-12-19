@@ -37,8 +37,8 @@ import torch
 from ConvNeXT.image_feature_extractor import ImageFeatureExtractor
 from MediaPipe_Hands.hand_feature_extractor import HandFeatureExtractor
 from core import LOC_MIN, build_model
-from presence import DEFAULT_PRESENCE_CHECKPOINT, PresenceGate
-from train import DEFAULT_CHECKPOINT
+from paths import DEFAULT_CHECKPOINT, DEFAULT_PRESENCE_CHECKPOINT
+from presence import PresenceGate
 
 
 class LoCEngine:

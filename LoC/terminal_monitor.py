@@ -39,7 +39,7 @@ import numpy as np
 from MediaPipe_Hands.hand_feature_extractor import FLAG_OFFSET, HAND_BLOCK_DIM
 from core import LOC_MAX, LOC_MIN
 from infer import LoCPredictor, open_source
-from train import DEFAULT_CHECKPOINT
+from paths import DEFAULT_CHECKPOINT
 
 try:  # Windows でのキー入力（q / Esc で終了）
     import msvcrt

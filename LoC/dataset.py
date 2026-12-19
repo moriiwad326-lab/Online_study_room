@@ -41,16 +41,15 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
+from paths import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR
+
 FEATURES_FILENAME = "features.npz"
 LABELS_FILENAME = "labels.csv"
 INVALID_LOC = -1
 
 # 学習・評価に使うデータの置き場所（動画ごとに `<動画名>/features.npz・labels.csv・attributes.jsonl`）。
 # データ作成ツールは既定で train/ に書き出し、`tools/split_dataset.py` が TEST_VIDEOS を test/ へ移す。
-# train/ は学習（とその中での検証）にだけ使い、test/ は最終評価にだけ使う
-DATASETS_ROOT = Path(__file__).resolve().parent / "datasets"
-DEFAULT_TRAIN_DIR = DATASETS_ROOT / "train"
-DEFAULT_TEST_DIR = DATASETS_ROOT / "test"
+# 既定の場所は paths.py の DEFAULT_TRAIN_DIR / DEFAULT_TEST_DIR
 
 
 def load_labels(labels_path: str | Path) -> Dict[int, float]:

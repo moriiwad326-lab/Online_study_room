@@ -37,7 +37,8 @@ import torch
 from core import build_model
 from dataset import DEFAULT_TEST_DIR, DEFAULT_TRAIN_DIR, LoCSequenceDataset, find_dataset_dirs
 from metrics import compute_metrics, format_report, per_video_metrics, predict, to_jsonable
-from train import DEFAULT_CHECKPOINT, train
+from paths import DEFAULT_CHECKPOINT
+from train import train
 
 
 def evaluate_checkpoint(
