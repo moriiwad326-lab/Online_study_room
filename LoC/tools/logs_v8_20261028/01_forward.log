@@ -1,0 +1,932 @@
+2026-10-28 23:02:52,409 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-28 23:02:52,409 WARNING: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-10-28 23:02:52,587 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-28 23:02:52,606 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+2026-10-28 23:02:52,784 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-10-28 23:02:52,958 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-28 23:02:52,975 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-10-28 23:02:53,157 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-28 23:02:53,174 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fconfig.json=&etag=%2267c1cd1b4a631348c9832b598647796857a49dac%22 "HTTP/1.1 200 OK"
+2026-10-28 23:02:53,363 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-10-28 23:02:53,534 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-10-28 23:02:53,715 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+2026-10-28 23:02:53,891 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/180 [00:00<?, ?it/s]Loading weights: 100%|██████████| 180/180 [00:00<00:00, 59311.39it/s]
+[transformers] [1mConvNextModel LOAD REPORT[0m from: facebook/convnext-tiny-224
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.weight | UNEXPECTED |  | 
+classifier.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026-10-28 23:02:54,074 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224 "HTTP/1.1 200 OK"
+ConvNeXt device: cuda
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\1000006458 - H M
+  0/203 フレーム
+2026-10-28 23:02:54,258 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/main "HTTP/1.1 200 OK"
+  10/203 フレーム
+2026-10-28 23:02:54,456 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/discussions?p=0 "HTTP/1.1 200 OK"
+2026-10-28 23:02:54,661 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/refs%2Fpr%2F4 "HTTP/1.1 200 OK"
+2026-10-28 23:02:54,841 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-10-28 23:02:55,023 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors "HTTP/1.1 302 Found"
+  20/203 フレーム
+  30/203 フレーム
+  40/203 フレーム
+  50/203 フレーム
+  60/203 フレーム
+  70/203 フレーム
+  80/203 フレーム
+  90/203 フレーム
+  100/203 フレーム
+  110/203 フレーム
+  120/203 フレーム
+  130/203 フレーム
+  140/203 フレーム
+  150/203 フレーム
+  160/203 フレーム
+  170/203 フレーム
+  180/203 フレーム
+  190/203 フレーム
+  200/203 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\1000006458 - H M\features.npz (frames=203, image=(203, 768), hand=(203, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\1000006459 - H M
+  0/675 フレーム
+  33/675 フレーム
+  66/675 フレーム
+  99/675 フレーム
+  132/675 フレーム
+  165/675 フレーム
+  198/675 フレーム
+  231/675 フレーム
+  264/675 フレーム
+  297/675 フレーム
+  330/675 フレーム
+  363/675 フレーム
+  396/675 フレーム
+  429/675 フレーム
+  462/675 フレーム
+  495/675 フレーム
+  528/675 フレーム
+  561/675 フレーム
+  594/675 フレーム
+  627/675 フレーム
+  660/675 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\1000006459 - H M\features.npz (frames=675, image=(675, 768), hand=(675, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\1000006467 - H M
+  0/807 フレーム
+  40/807 フレーム
+  80/807 フレーム
+  120/807 フレーム
+  160/807 フレーム
+  200/807 フレーム
+  240/807 フレーム
+  280/807 フレーム
+  320/807 フレーム
+  360/807 フレーム
+  400/807 フレーム
+  440/807 フレーム
+  480/807 フレーム
+  520/807 フレーム
+  560/807 フレーム
+  600/807 フレーム
+  640/807 フレーム
+  680/807 フレーム
+  720/807 フレーム
+  760/807 フレーム
+  800/807 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\1000006467 - H M\features.npz (frames=807, image=(807, 768), hand=(807, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606091834
+  0/233 フレーム
+  11/233 フレーム
+  22/233 フレーム
+  33/233 フレーム
+  44/233 フレーム
+  55/233 フレーム
+  66/233 フレーム
+  77/233 フレーム
+  88/233 フレーム
+  99/233 フレーム
+  110/233 フレーム
+  121/233 フレーム
+  132/233 フレーム
+  143/233 フレーム
+  154/233 フレーム
+  165/233 フレーム
+  176/233 フレーム
+  187/233 フレーム
+  198/233 フレーム
+  209/233 フレーム
+  220/233 フレーム
+  231/233 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606091834\features.npz (frames=233, image=(233, 768), hand=(233, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606092321
+  0/58 フレーム
+  2/58 フレーム
+  4/58 フレーム
+  6/58 フレーム
+  8/58 フレーム
+  10/58 フレーム
+  12/58 フレーム
+  14/58 フレーム
+  16/58 フレーム
+  18/58 フレーム
+  20/58 フレーム
+  22/58 フレーム
+  24/58 フレーム
+  26/58 フレーム
+  28/58 フレーム
+  30/58 フレーム
+  32/58 フレーム
+  34/58 フレーム
+  36/58 フレーム
+  38/58 フレーム
+  40/58 フレーム
+  42/58 フレーム
+  44/58 フレーム
+  46/58 フレーム
+  48/58 フレーム
+  50/58 フレーム
+  52/58 フレーム
+  54/58 フレーム
+  56/58 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606092321\features.npz (frames=58, image=(58, 768), hand=(58, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606111845
+  0/141 フレーム
+  7/141 フレーム
+  14/141 フレーム
+  21/141 フレーム
+  28/141 フレーム
+  35/141 フレーム
+  42/141 フレーム
+  49/141 フレーム
+  56/141 フレーム
+  63/141 フレーム
+  70/141 フレーム
+  77/141 フレーム
+  84/141 フレーム
+  91/141 フレーム
+  98/141 フレーム
+  105/141 フレーム
+  112/141 フレーム
+  119/141 フレーム
+  126/141 フレーム
+  133/141 フレーム
+  140/141 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606111845\features.npz (frames=141, image=(141, 768), hand=(141, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606130958
+  0/724 フレーム
+  36/724 フレーム
+  72/724 フレーム
+  108/724 フレーム
+  144/724 フレーム
+  180/724 フレーム
+  216/724 フレーム
+  252/724 フレーム
+  288/724 フレーム
+  324/724 フレーム
+  360/724 フレーム
+  396/724 フレーム
+  432/724 フレーム
+  468/724 フレーム
+  504/724 フレーム
+  540/724 フレーム
+  576/724 フレーム
+  612/724 フレーム
+  648/724 フレーム
+  684/724 フレーム
+  720/724 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606130958\features.npz (frames=724, image=(724, 768), hand=(724, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606132125
+  0/650 フレーム
+  32/650 フレーム
+  64/650 フレーム
+  96/650 フレーム
+  128/650 フレーム
+  160/650 フレーム
+  192/650 フレーム
+  224/650 フレーム
+  256/650 フレーム
+  288/650 フレーム
+  320/650 フレーム
+  352/650 フレーム
+  384/650 フレーム
+  416/650 フレーム
+  448/650 フレーム
+  480/650 フレーム
+  512/650 フレーム
+  544/650 フレーム
+  576/650 フレーム
+  608/650 フレーム
+  640/650 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606132125\features.npz (frames=650, image=(650, 768), hand=(650, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606141116
+  0/144 フレーム
+  7/144 フレーム
+  14/144 フレーム
+  21/144 フレーム
+  28/144 フレーム
+  35/144 フレーム
+  42/144 フレーム
+  49/144 フレーム
+  56/144 フレーム
+  63/144 フレーム
+  70/144 フレーム
+  77/144 フレーム
+  84/144 フレーム
+  91/144 フレーム
+  98/144 フレーム
+  105/144 フレーム
+  112/144 フレーム
+  119/144 フレーム
+  126/144 フレーム
+  133/144 フレーム
+  140/144 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606141116\features.npz (frames=144, image=(144, 768), hand=(144, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606172229
+  0/81 フレーム
+  4/81 フレーム
+  8/81 フレーム
+  12/81 フレーム
+  16/81 フレーム
+  20/81 フレーム
+  24/81 フレーム
+  28/81 フレーム
+  32/81 フレーム
+  36/81 フレーム
+  40/81 フレーム
+  44/81 フレーム
+  48/81 フレーム
+  52/81 フレーム
+  56/81 フレーム
+  60/81 フレーム
+  64/81 フレーム
+  68/81 フレーム
+  72/81 フレーム
+  76/81 フレーム
+  80/81 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606172229\features.npz (frames=81, image=(81, 768), hand=(81, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606172311
+  0/296 フレーム
+  14/296 フレーム
+  28/296 フレーム
+  42/296 フレーム
+  56/296 フレーム
+  70/296 フレーム
+  84/296 フレーム
+  98/296 フレーム
+  112/296 フレーム
+  126/296 フレーム
+  140/296 フレーム
+  154/296 フレーム
+  168/296 フレーム
+  182/296 フレーム
+  196/296 フレーム
+  210/296 フレーム
+  224/296 フレーム
+  238/296 フレーム
+  252/296 フレーム
+  266/296 フレーム
+  280/296 フレーム
+  294/296 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606172311\features.npz (frames=296, image=(296, 768), hand=(296, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\2026061810
+  0/34 フレーム
+  1/34 フレーム
+  2/34 フレーム
+  3/34 フレーム
+  4/34 フレーム
+  5/34 フレーム
+  6/34 フレーム
+  7/34 フレーム
+  8/34 フレーム
+  9/34 フレーム
+  10/34 フレーム
+  11/34 フレーム
+  12/34 フレーム
+  13/34 フレーム
+  14/34 フレーム
+  15/34 フレーム
+  16/34 フレーム
+  17/34 フレーム
+  18/34 フレーム
+  19/34 フレーム
+  20/34 フレーム
+  21/34 フレーム
+  22/34 フレーム
+  23/34 フレーム
+  24/34 フレーム
+  25/34 フレーム
+  26/34 フレーム
+  27/34 フレーム
+  28/34 フレーム
+  29/34 フレーム
+  30/34 フレーム
+  31/34 フレーム
+  32/34 フレーム
+  33/34 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\2026061810\features.npz (frames=34, image=(34, 768), hand=(34, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606181712
+  0/678 フレーム
+  33/678 フレーム
+  66/678 フレーム
+  99/678 フレーム
+  132/678 フレーム
+  165/678 フレーム
+  198/678 フレーム
+  231/678 フレーム
+  264/678 フレーム
+  297/678 フレーム
+  330/678 フレーム
+  363/678 フレーム
+  396/678 フレーム
+  429/678 フレーム
+  462/678 フレーム
+  495/678 フレーム
+  528/678 フレーム
+  561/678 フレーム
+  594/678 フレーム
+  627/678 フレーム
+  660/678 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606181712\features.npz (frames=678, image=(678, 768), hand=(678, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606202018
+  0/666 フレーム
+  33/666 フレーム
+  66/666 フレーム
+  99/666 フレーム
+  132/666 フレーム
+  165/666 フレーム
+  198/666 フレーム
+  231/666 フレーム
+  264/666 フレーム
+  297/666 フレーム
+  330/666 フレーム
+  363/666 フレーム
+  396/666 フレーム
+  429/666 フレーム
+  462/666 フレーム
+  495/666 フレーム
+  528/666 フレーム
+  561/666 フレーム
+  594/666 フレーム
+  627/666 フレーム
+  660/666 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606202018\features.npz (frames=666, image=(666, 768), hand=(666, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606211058
+  0/837 フレーム
+  41/837 フレーム
+  82/837 フレーム
+  123/837 フレーム
+  164/837 フレーム
+  205/837 フレーム
+  246/837 フレーム
+  287/837 フレーム
+  328/837 フレーム
+  369/837 フレーム
+  410/837 フレーム
+  451/837 フレーム
+  492/837 フレーム
+  533/837 フレーム
+  574/837 フレーム
+  615/837 フレーム
+  656/837 フレーム
+  697/837 フレーム
+  738/837 フレーム
+  779/837 フレーム
+  820/837 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202606211058\features.npz (frames=837, image=(837, 768), hand=(837, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202607120134
+  0/675 フレーム
+  33/675 フレーム
+  66/675 フレーム
+  99/675 フレーム
+  132/675 フレーム
+  165/675 フレーム
+  198/675 フレーム
+  231/675 フレーム
+  264/675 フレーム
+  297/675 フレーム
+  330/675 フレーム
+  363/675 フレーム
+  396/675 フレーム
+  429/675 フレーム
+  462/675 フレーム
+  495/675 フレーム
+  528/675 フレーム
+  561/675 フレーム
+  594/675 フレーム
+  627/675 フレーム
+  660/675 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202607120134\features.npz (frames=675, image=(675, 768), hand=(675, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202610142135
+  0/701 フレーム
+  35/701 フレーム
+  70/701 フレーム
+  105/701 フレーム
+  140/701 フレーム
+  175/701 フレーム
+  210/701 フレーム
+  245/701 フレーム
+  280/701 フレーム
+  315/701 フレーム
+  350/701 フレーム
+  385/701 フレーム
+  420/701 フレーム
+  455/701 フレーム
+  490/701 フレーム
+  525/701 フレーム
+  560/701 フレーム
+  595/701 フレーム
+  630/701 フレーム
+  665/701 フレーム
+  700/701 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202610142135\features.npz (frames=701, image=(701, 768), hand=(701, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202610171708
+  0/334 フレーム
+  16/334 フレーム
+  32/334 フレーム
+  48/334 フレーム
+  64/334 フレーム
+  80/334 フレーム
+  96/334 フレーム
+  112/334 フレーム
+  128/334 フレーム
+  144/334 フレーム
+  160/334 フレーム
+  176/334 フレーム
+  192/334 フレーム
+  208/334 フレーム
+  224/334 フレーム
+  240/334 フレーム
+  256/334 フレーム
+  272/334 フレーム
+  288/334 フレーム
+  304/334 フレーム
+  320/334 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202610171708\features.npz (frames=334, image=(334, 768), hand=(334, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202610181123
+  0/991 フレーム
+  49/991 フレーム
+  98/991 フレーム
+  147/991 フレーム
+  196/991 フレーム
+  245/991 フレーム
+  294/991 フレーム
+  343/991 フレーム
+  392/991 フレーム
+  441/991 フレーム
+  490/991 フレーム
+  539/991 フレーム
+  588/991 フレーム
+  637/991 フレーム
+  686/991 フレーム
+  735/991 フレーム
+  784/991 フレーム
+  833/991 フレーム
+  882/991 フレーム
+  931/991 フレーム
+  980/991 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\202610181123\features.npz (frames=991, image=(991, 768), hand=(991, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\46e224a7-17ae-44b3-9711-faba002c2aec-1_all_10938 - H M
+  0/204 フレーム
+  10/204 フレーム
+  20/204 フレーム
+  30/204 フレーム
+  40/204 フレーム
+  50/204 フレーム
+  60/204 フレーム
+  70/204 フレーム
+  80/204 フレーム
+  90/204 フレーム
+  100/204 フレーム
+  110/204 フレーム
+  120/204 フレーム
+  130/204 フレーム
+  140/204 フレーム
+  150/204 フレーム
+  160/204 フレーム
+  170/204 フレーム
+  180/204 フレーム
+  190/204 フレーム
+  200/204 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\46e224a7-17ae-44b3-9711-faba002c2aec-1_all_10938 - H M\features.npz (frames=204, image=(204, 768), hand=(204, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7256
+  0/171 フレーム
+  8/171 フレーム
+  16/171 フレーム
+  24/171 フレーム
+  32/171 フレーム
+  40/171 フレーム
+  48/171 フレーム
+  56/171 フレーム
+  64/171 フレーム
+  72/171 フレーム
+  80/171 フレーム
+  88/171 フレーム
+  96/171 フレーム
+  104/171 フレーム
+  112/171 フレーム
+  120/171 フレーム
+  128/171 フレーム
+  136/171 フレーム
+  144/171 フレーム
+  152/171 フレーム
+  160/171 フレーム
+  168/171 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7256\features.npz (frames=171, image=(171, 768), hand=(171, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7296
+  0/140 フレーム
+  7/140 フレーム
+  14/140 フレーム
+  21/140 フレーム
+  28/140 フレーム
+  35/140 フレーム
+  42/140 フレーム
+  49/140 フレーム
+  56/140 フレーム
+  63/140 フレーム
+  70/140 フレーム
+  77/140 フレーム
+  84/140 フレーム
+  91/140 フレーム
+  98/140 フレーム
+  105/140 フレーム
+  112/140 フレーム
+  119/140 フレーム
+  126/140 フレーム
+  133/140 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7296\features.npz (frames=140, image=(140, 768), hand=(140, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7377
+  0/177 フレーム
+  8/177 フレーム
+  16/177 フレーム
+  24/177 フレーム
+  32/177 フレーム
+  40/177 フレーム
+  48/177 フレーム
+  56/177 フレーム
+  64/177 フレーム
+  72/177 フレーム
+  80/177 フレーム
+  88/177 フレーム
+  96/177 フレーム
+  104/177 フレーム
+  112/177 フレーム
+  120/177 フレーム
+  128/177 フレーム
+  136/177 フレーム
+  144/177 フレーム
+  152/177 フレーム
+  160/177 フレーム
+  168/177 フレーム
+  176/177 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7377\features.npz (frames=177, image=(177, 768), hand=(177, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7393
+  0/292 フレーム
+  14/292 フレーム
+  28/292 フレーム
+  42/292 フレーム
+  56/292 フレーム
+  70/292 フレーム
+  84/292 フレーム
+  98/292 フレーム
+  112/292 フレーム
+  126/292 フレーム
+  140/292 フレーム
+  154/292 フレーム
+  168/292 フレーム
+  182/292 フレーム
+  196/292 フレーム
+  210/292 フレーム
+  224/292 フレーム
+  238/292 フレーム
+  252/292 フレーム
+  266/292 フレーム
+  280/292 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7393\features.npz (frames=292, image=(292, 768), hand=(292, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7394
+  0/334 フレーム
+  16/334 フレーム
+  32/334 フレーム
+  48/334 フレーム
+  64/334 フレーム
+  80/334 フレーム
+  96/334 フレーム
+  112/334 フレーム
+  128/334 フレーム
+  144/334 フレーム
+  160/334 フレーム
+  176/334 フレーム
+  192/334 フレーム
+  208/334 フレーム
+  224/334 フレーム
+  240/334 フレーム
+  256/334 フレーム
+  272/334 フレーム
+  288/334 フレーム
+  304/334 フレーム
+  320/334 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7394\features.npz (frames=334, image=(334, 768), hand=(334, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7398
+  0/388 フレーム
+  19/388 フレーム
+  38/388 フレーム
+  57/388 フレーム
+  76/388 フレーム
+  95/388 フレーム
+  114/388 フレーム
+  133/388 フレーム
+  152/388 フレーム
+  171/388 フレーム
+  190/388 フレーム
+  209/388 フレーム
+  228/388 フレーム
+  247/388 フレーム
+  266/388 フレーム
+  285/388 フレーム
+  304/388 フレーム
+  323/388 フレーム
+  342/388 フレーム
+  361/388 フレーム
+  380/388 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7398\features.npz (frames=388, image=(388, 768), hand=(388, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7407
+  0/324 フレーム
+  16/324 フレーム
+  32/324 フレーム
+  48/324 フレーム
+  64/324 フレーム
+  80/324 フレーム
+  96/324 フレーム
+  112/324 フレーム
+  128/324 フレーム
+  144/324 フレーム
+  160/324 フレーム
+  176/324 フレーム
+  192/324 フレーム
+  208/324 フレーム
+  224/324 フレーム
+  240/324 フレーム
+  256/324 フレーム
+  272/324 フレーム
+  288/324 フレーム
+  304/324 フレーム
+  320/324 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7407\features.npz (frames=324, image=(324, 768), hand=(324, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7411
+  0/255 フレーム
+  12/255 フレーム
+  24/255 フレーム
+  36/255 フレーム
+  48/255 フレーム
+  60/255 フレーム
+  72/255 フレーム
+  84/255 フレーム
+  96/255 フレーム
+  108/255 フレーム
+  120/255 フレーム
+  132/255 フレーム
+  144/255 フレーム
+  156/255 フレーム
+  168/255 フレーム
+  180/255 フレーム
+  192/255 フレーム
+  204/255 フレーム
+  216/255 フレーム
+  228/255 フレーム
+  240/255 フレーム
+  252/255 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7411\features.npz (frames=255, image=(255, 768), hand=(255, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7601
+  0/1415 フレーム
+  70/1415 フレーム
+  140/1415 フレーム
+  210/1415 フレーム
+  280/1415 フレーム
+  350/1415 フレーム
+  420/1415 フレーム
+  490/1415 フレーム
+  560/1415 フレーム
+  630/1415 フレーム
+  700/1415 フレーム
+  770/1415 フレーム
+  840/1415 フレーム
+  910/1415 フレーム
+  980/1415 フレーム
+  1050/1415 フレーム
+  1120/1415 フレーム
+  1190/1415 フレーム
+  1260/1415 フレーム
+  1330/1415 フレーム
+  1400/1415 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7601\features.npz (frames=1415, image=(1415, 768), hand=(1415, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7630
+  0/1872 フレーム
+  93/1872 フレーム
+  186/1872 フレーム
+  279/1872 フレーム
+  372/1872 フレーム
+  465/1872 フレーム
+  558/1872 フレーム
+  651/1872 フレーム
+  744/1872 フレーム
+  837/1872 フレーム
+  930/1872 フレーム
+  1023/1872 フレーム
+  1116/1872 フレーム
+  1209/1872 フレーム
+  1302/1872 フレーム
+  1395/1872 フレーム
+  1488/1872 フレーム
+  1581/1872 フレーム
+  1674/1872 フレーム
+  1767/1872 フレーム
+  1860/1872 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7630\features.npz (frames=1872, image=(1872, 768), hand=(1872, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7631
+  0/1324 フレーム
+  66/1324 フレーム
+  132/1324 フレーム
+  198/1324 フレーム
+  264/1324 フレーム
+  330/1324 フレーム
+  396/1324 フレーム
+  462/1324 フレーム
+  528/1324 フレーム
+  594/1324 フレーム
+  660/1324 フレーム
+  726/1324 フレーム
+  792/1324 フレーム
+  858/1324 フレーム
+  924/1324 フレーム
+  990/1324 フレーム
+  1056/1324 フレーム
+  1122/1324 フレーム
+  1188/1324 フレーム
+  1254/1324 フレーム
+  1320/1324 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7631\features.npz (frames=1324, image=(1324, 768), hand=(1324, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7632
+  0/497 フレーム
+  24/497 フレーム
+  48/497 フレーム
+  72/497 フレーム
+  96/497 フレーム
+  120/497 フレーム
+  144/497 フレーム
+  168/497 フレーム
+  192/497 フレーム
+  216/497 フレーム
+  240/497 フレーム
+  264/497 フレーム
+  288/497 フレーム
+  312/497 フレーム
+  336/497 フレーム
+  360/497 フレーム
+  384/497 フレーム
+  408/497 フレーム
+  432/497 フレーム
+  456/497 フレーム
+  480/497 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7632\features.npz (frames=497, image=(497, 768), hand=(497, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7636
+  0/938 フレーム
+  46/938 フレーム
+  92/938 フレーム
+  138/938 フレーム
+  184/938 フレーム
+  230/938 フレーム
+  276/938 フレーム
+  322/938 フレーム
+  368/938 フレーム
+  414/938 フレーム
+  460/938 フレーム
+  506/938 フレーム
+  552/938 フレーム
+  598/938 フレーム
+  644/938 フレーム
+  690/938 フレーム
+  736/938 フレーム
+  782/938 フレーム
+  828/938 フレーム
+  874/938 フレーム
+  920/938 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7636\features.npz (frames=938, image=(938, 768), hand=(938, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7641
+  0/1333 フレーム
+  66/1333 フレーム
+  132/1333 フレーム
+  198/1333 フレーム
+  264/1333 フレーム
+  330/1333 フレーム
+  396/1333 フレーム
+  462/1333 フレーム
+  528/1333 フレーム
+  594/1333 フレーム
+  660/1333 フレーム
+  726/1333 フレーム
+  792/1333 フレーム
+  858/1333 フレーム
+  924/1333 フレーム
+  990/1333 フレーム
+  1056/1333 フレーム
+  1122/1333 フレーム
+  1188/1333 フレーム
+  1254/1333 フレーム
+  1320/1333 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7641\features.npz (frames=1333, image=(1333, 768), hand=(1333, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7643
+  0/451 フレーム
+  22/451 フレーム
+  44/451 フレーム
+  66/451 フレーム
+  88/451 フレーム
+  110/451 フレーム
+  132/451 フレーム
+  154/451 フレーム
+  176/451 フレーム
+  198/451 フレーム
+  220/451 フレーム
+  242/451 フレーム
+  264/451 フレーム
+  286/451 フレーム
+  308/451 フレーム
+  330/451 フレーム
+  352/451 フレーム
+  374/451 フレーム
+  396/451 フレーム
+  418/451 フレーム
+  440/451 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7643\features.npz (frames=451, image=(451, 768), hand=(451, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7655
+  0/1213 フレーム
+  60/1213 フレーム
+  120/1213 フレーム
+  180/1213 フレーム
+  240/1213 フレーム
+  300/1213 フレーム
+  360/1213 フレーム
+  420/1213 フレーム
+  480/1213 フレーム
+  540/1213 フレーム
+  600/1213 フレーム
+  660/1213 フレーム
+  720/1213 フレーム
+  780/1213 フレーム
+  840/1213 フレーム
+  900/1213 フレーム
+  960/1213 フレーム
+  1020/1213 フレーム
+  1080/1213 フレーム
+  1140/1213 フレーム
+  1200/1213 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7655\features.npz (frames=1213, image=(1213, 768), hand=(1213, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7656
+  0/584 フレーム
+  29/584 フレーム
+  58/584 フレーム
+  87/584 フレーム
+  116/584 フレーム
+  145/584 フレーム
+  174/584 フレーム
+  203/584 フレーム
+  232/584 フレーム
+  261/584 フレーム
+  290/584 フレーム
+  319/584 フレーム
+  348/584 フレーム
+  377/584 フレーム
+  406/584 フレーム
+  435/584 フレーム
+  464/584 フレーム
+  493/584 フレーム
+  522/584 フレーム
+  551/584 フレーム
+  580/584 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7656\features.npz (frames=584, image=(584, 768), hand=(584, 162))
+特徴抽出: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7657
+  0/853 フレーム
+  42/853 フレーム
+  84/853 フレーム
+  126/853 フレーム
+  168/853 フレーム
+  210/853 フレーム
+  252/853 フレーム
+  294/853 フレーム
+  336/853 フレーム
+  378/853 フレーム
+  420/853 フレーム
+  462/853 フレーム
+  504/853 フレーム
+  546/853 フレーム
+  588/853 フレーム
+  630/853 フレーム
+  672/853 フレーム
+  714/853 フレーム
+  756/853 フレーム
+  798/853 フレーム
+  840/853 フレーム
+  保存: C:\Users\morii\develop\Online_Study_Room\LoC\tools\output\IMG_7657\features.npz (frames=853, image=(853, 768), hand=(853, 162))
+38 件の features.npz を書き出しました (image_dim=768, hand_dim=162)

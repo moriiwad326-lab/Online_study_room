@@ -1,0 +1,6 @@
+旧 test {'accuracy': 0.9, 'absent_recall': 0.885, 'present_as_absent': 0.097, 'n': 3075, 'n_absent': 477}
+    IMG_7394 {'accuracy': 0.981, 'absent_recall': 1.0, 'present_as_absent': 0.019, 'n': 162, 'n_absent': 4}
+    IMG_7636 {'accuracy': 0.834, 'absent_recall': 0.961, 'present_as_absent': 0.214, 'n': 464, 'n_absent': 128}
+正立 test {'accuracy': 0.885, 'absent_recall': 0.887, 'present_as_absent': 0.116, 'n': 3075, 'n_absent': 477}
+    IMG_7394 {'accuracy': 0.92, 'absent_recall': 1.0, 'present_as_absent': 0.082, 'n': 162, 'n_absent': 4}
+    IMG_7636 {'accuracy': 0.75, 'absent_recall': 0.969, 'present_as_absent': 0.333, 'n': 464, 'n_absent': 128}

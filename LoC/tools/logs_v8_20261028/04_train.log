@@ -1,0 +1,55 @@
+train: 16863 サンプル / val: 4374 サンプル (seq_len=12, split=video, label_smooth=5, device=cuda)
+  学習に使う動画: 33本 / 検証に回す動画: ['IMG_7641', 'IMG_7643', 'IMG_7655', 'IMG_7656', 'IMG_7657']
+  学習ラベル平均=56.264 / 平均を出すだけの baseline_MAE=25.231
+Epoch [1/50] train_loss=6.3818 train_MAE=9.915 val_loss=21.6390 val_MAE=25.866
+Epoch [2/50] train_loss=4.8453 train_MAE=8.100 val_loss=15.1466 val_MAE=19.184
+Epoch [3/50] train_loss=4.3833 train_MAE=7.527 val_loss=16.5209 val_MAE=20.692
+Epoch [4/50] train_loss=4.0817 train_MAE=7.156 val_loss=16.9401 val_MAE=21.020
+Epoch [5/50] train_loss=3.7774 train_MAE=6.780 val_loss=14.5734 val_MAE=18.594
+Epoch [6/50] train_loss=3.6689 train_MAE=6.646 val_loss=17.2826 val_MAE=21.378
+Epoch [7/50] train_loss=3.3332 train_MAE=6.200 val_loss=16.4316 val_MAE=20.447
+Epoch [8/50] train_loss=3.1285 train_MAE=5.955 val_loss=14.5451 val_MAE=18.522
+Epoch [9/50] train_loss=2.9182 train_MAE=5.686 val_loss=17.3658 val_MAE=21.403
+Epoch [10/50] train_loss=2.9201 train_MAE=5.658 val_loss=11.8071 val_MAE=15.569
+Epoch [11/50] train_loss=2.6993 train_MAE=5.380 val_loss=13.9831 val_MAE=17.915
+Epoch [12/50] train_loss=2.4393 train_MAE=5.040 val_loss=13.1916 val_MAE=16.884
+Epoch [13/50] train_loss=2.4601 train_MAE=5.045 val_loss=12.3978 val_MAE=16.248
+Epoch [14/50] train_loss=2.3577 train_MAE=4.886 val_loss=16.5018 val_MAE=20.751
+Epoch [15/50] train_loss=2.3345 train_MAE=4.836 val_loss=11.6129 val_MAE=15.452
+Epoch [16/50] train_loss=2.0668 train_MAE=4.489 val_loss=13.5196 val_MAE=17.312
+Epoch [17/50] train_loss=1.9843 train_MAE=4.365 val_loss=15.7224 val_MAE=19.615
+Epoch [18/50] train_loss=1.8171 train_MAE=4.115 val_loss=12.8029 val_MAE=16.523
+Epoch [19/50] train_loss=1.8989 train_MAE=4.213 val_loss=15.9579 val_MAE=19.933
+Epoch [20/50] train_loss=1.7839 train_MAE=4.056 val_loss=12.7238 val_MAE=16.482
+Epoch [21/50] train_loss=1.6384 train_MAE=3.836 val_loss=13.6713 val_MAE=17.442
+Epoch [22/50] train_loss=1.5749 train_MAE=3.744 val_loss=15.3602 val_MAE=19.239
+Epoch [23/50] train_loss=1.5736 train_MAE=3.730 val_loss=12.9628 val_MAE=16.704
+Epoch [24/50] train_loss=1.4629 train_MAE=3.555 val_loss=11.4432 val_MAE=15.125
+Epoch [25/50] train_loss=1.4413 train_MAE=3.518 val_loss=15.6931 val_MAE=19.616
+Epoch [26/50] train_loss=1.3841 train_MAE=3.425 val_loss=13.6775 val_MAE=17.431
+Epoch [27/50] train_loss=1.3831 train_MAE=3.394 val_loss=10.8358 val_MAE=14.401
+Epoch [28/50] train_loss=1.4348 train_MAE=3.476 val_loss=14.0697 val_MAE=17.885
+Epoch [29/50] train_loss=1.2888 train_MAE=3.259 val_loss=14.7628 val_MAE=18.810
+Epoch [30/50] train_loss=1.2587 train_MAE=3.186 val_loss=14.0341 val_MAE=18.014
+Epoch [31/50] train_loss=1.2768 train_MAE=3.209 val_loss=14.6296 val_MAE=18.448
+Epoch [32/50] train_loss=1.3112 train_MAE=3.252 val_loss=14.2562 val_MAE=18.103
+Epoch [33/50] train_loss=1.1541 train_MAE=3.018 val_loss=15.5624 val_MAE=19.570
+Epoch [34/50] train_loss=1.1491 train_MAE=3.004 val_loss=14.6544 val_MAE=18.474
+Epoch [35/50] train_loss=1.1372 train_MAE=2.986 val_loss=15.2266 val_MAE=19.201
+Epoch [36/50] train_loss=1.1327 train_MAE=2.964 val_loss=14.9412 val_MAE=18.846
+Epoch [37/50] train_loss=1.1204 train_MAE=2.947 val_loss=15.5432 val_MAE=19.601
+Epoch [38/50] train_loss=1.0909 train_MAE=2.874 val_loss=13.6536 val_MAE=17.637
+Epoch [39/50] train_loss=1.0618 train_MAE=2.816 val_loss=14.1910 val_MAE=18.080
+Epoch [40/50] train_loss=1.0629 train_MAE=2.817 val_loss=14.4575 val_MAE=18.296
+Epoch [41/50] train_loss=1.0495 train_MAE=2.795 val_loss=14.5181 val_MAE=18.482
+Epoch [42/50] train_loss=1.0639 train_MAE=2.826 val_loss=14.6332 val_MAE=18.616
+Epoch [43/50] train_loss=1.0072 train_MAE=2.735 val_loss=15.1165 val_MAE=18.967
+Epoch [44/50] train_loss=0.9552 train_MAE=2.616 val_loss=13.6916 val_MAE=17.575
+Epoch [45/50] train_loss=0.9879 train_MAE=2.676 val_loss=13.8254 val_MAE=17.632
+Epoch [46/50] train_loss=1.0087 train_MAE=2.723 val_loss=14.9659 val_MAE=19.036
+Epoch [47/50] train_loss=0.9418 train_MAE=2.597 val_loss=14.1400 val_MAE=18.016
+Epoch [48/50] train_loss=1.0723 train_MAE=2.794 val_loss=15.1082 val_MAE=18.936
+Epoch [49/50] train_loss=0.8899 train_MAE=2.502 val_loss=14.6792 val_MAE=18.548
+Epoch [50/50] train_loss=0.8623 train_MAE=2.461 val_loss=14.1936 val_MAE=18.028
+best score=10.8358 (epoch 27) train_MAE=3.394 val_MAE=14.401 baseline_MAE=25.231
+checkpoint: C:\Users\morii\develop\Online_Study_Room\LoC\checkpoints\loc_model.pt

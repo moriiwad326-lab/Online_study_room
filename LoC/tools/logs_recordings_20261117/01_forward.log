@@ -1,0 +1,650 @@
+2026-11-18 05:10:02,613 INFO: HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-11-18 05:10:02,795 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-18 05:10:02,796 WARNING: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-18 05:10:02,972 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-18 05:10:02,989 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+2026-11-18 05:10:03,173 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-18 05:10:03,350 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-18 05:10:03,366 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-18 05:10:03,544 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-18 05:10:03,560 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fconfig.json=&etag=%2267c1cd1b4a631348c9832b598647796857a49dac%22 "HTTP/1.1 200 OK"
+2026-11-18 05:10:03,758 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-18 05:10:03,938 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-18 05:10:04,120 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+2026-11-18 05:10:04,294 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/180 [00:00<?, ?it/s]Loading weights: 100%|██████████| 180/180 [00:00<00:00, 14021.00it/s]
+[transformers] [1mConvNextModel LOAD REPORT[0m from: facebook/convnext-tiny-224
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+2026-11-18 05:10:04,472 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224 "HTTP/1.1 200 OK"
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+I0000 00:00:1794946204.782277   22654 gl_context_egl.cc:85] Successfully initialized EGL. Major : 1 Minor: 5
+I0000 00:00:1794946204.830626   22755 gl_context.cc:369] GL version: 3.2 (OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3), renderer: llvmpipe (LLVM 21.1.8, 256 bits)
+2026-11-18 05:10:04,831 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/main "HTTP/1.1 200 OK"
+ConvNeXt device: cuda
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261104_054501
+2026-11-18 05:10:05,028 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/discussions?p=0 "HTTP/1.1 200 OK"
+2026-11-18 05:10:05,221 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/refs%2Fpr%2F4 "HTTP/1.1 200 OK"
+2026-11-18 05:10:05,398 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-18 05:10:05,588 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors "HTTP/1.1 302 Found"
+  0/704 フレーム
+  35/704 フレーム
+  70/704 フレーム
+  105/704 フレーム
+  140/704 フレーム
+  175/704 フレーム
+  210/704 フレーム
+  245/704 フレーム
+  280/704 フレーム
+  315/704 フレーム
+  350/704 フレーム
+  385/704 フレーム
+  420/704 フレーム
+  455/704 フレーム
+  490/704 フレーム
+  525/704 フレーム
+  560/704 フレーム
+  595/704 フレーム
+  630/704 フレーム
+  665/704 フレーム
+  700/704 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261104_054501/features.npz (frames=704, image=(704, 768), hand=(704, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261104_102457
+  0/237 フレーム
+  11/237 フレーム
+  22/237 フレーム
+  33/237 フレーム
+  44/237 フレーム
+  55/237 フレーム
+  66/237 フレーム
+  77/237 フレーム
+  88/237 フレーム
+  99/237 フレーム
+  110/237 フレーム
+  121/237 フレーム
+  132/237 フレーム
+  143/237 フレーム
+  154/237 フレーム
+  165/237 フレーム
+  176/237 フレーム
+  187/237 フレーム
+  198/237 フレーム
+  209/237 フレーム
+  220/237 フレーム
+  231/237 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261104_102457/features.npz (frames=237, image=(237, 768), hand=(237, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261104_230717
+  0/530 フレーム
+  26/530 フレーム
+  52/530 フレーム
+  78/530 フレーム
+  104/530 フレーム
+  130/530 フレーム
+  156/530 フレーム
+  182/530 フレーム
+  208/530 フレーム
+  234/530 フレーム
+  260/530 フレーム
+  286/530 フレーム
+  312/530 フレーム
+  338/530 フレーム
+  364/530 フレーム
+  390/530 フレーム
+  416/530 フレーム
+  442/530 フレーム
+  468/530 フレーム
+  494/530 フレーム
+  520/530 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261104_230717/features.npz (frames=530, image=(530, 768), hand=(530, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261106_173352
+  0/175 フレーム
+  8/175 フレーム
+  16/175 フレーム
+  24/175 フレーム
+  32/175 フレーム
+  40/175 フレーム
+  48/175 フレーム
+  56/175 フレーム
+  64/175 フレーム
+  72/175 フレーム
+  80/175 フレーム
+  88/175 フレーム
+  96/175 フレーム
+  104/175 フレーム
+  112/175 フレーム
+  120/175 フレーム
+  128/175 フレーム
+  136/175 フレーム
+  144/175 フレーム
+  152/175 フレーム
+  160/175 フレーム
+  168/175 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261106_173352/features.npz (frames=175, image=(175, 768), hand=(175, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261111_221323
+  0/155 フレーム
+  7/155 フレーム
+  14/155 フレーム
+  21/155 フレーム
+  28/155 フレーム
+  35/155 フレーム
+  42/155 フレーム
+  49/155 フレーム
+  56/155 フレーム
+  63/155 フレーム
+  70/155 フレーム
+  77/155 フレーム
+  84/155 フレーム
+  91/155 フレーム
+  98/155 フレーム
+  105/155 フレーム
+  112/155 フレーム
+  119/155 フレーム
+  126/155 フレーム
+  133/155 フレーム
+  140/155 フレーム
+  147/155 フレーム
+  154/155 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261111_221323/features.npz (frames=155, image=(155, 768), hand=(155, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261111_223224
+  0/290 フレーム
+  14/290 フレーム
+  28/290 フレーム
+  42/290 フレーム
+  56/290 フレーム
+  70/290 フレーム
+  84/290 フレーム
+  98/290 フレーム
+  112/290 フレーム
+  126/290 フレーム
+  140/290 フレーム
+  154/290 フレーム
+  168/290 フレーム
+  182/290 フレーム
+  196/290 フレーム
+  210/290 フレーム
+  224/290 フレーム
+  238/290 フレーム
+  252/290 フレーム
+  266/290 フレーム
+  280/290 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261111_223224/features.npz (frames=290, image=(290, 768), hand=(290, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261115_171924
+  0/1214 フレーム
+  60/1214 フレーム
+  120/1214 フレーム
+  180/1214 フレーム
+  240/1214 フレーム
+  300/1214 フレーム
+  360/1214 フレーム
+  420/1214 フレーム
+  480/1214 フレーム
+  540/1214 フレーム
+  600/1214 フレーム
+  660/1214 フレーム
+  720/1214 フレーム
+  780/1214 フレーム
+  840/1214 フレーム
+  900/1214 フレーム
+  960/1214 フレーム
+  1020/1214 フレーム
+  1080/1214 フレーム
+  1140/1214 フレーム
+  1200/1214 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261115_171924/features.npz (frames=1214, image=(1214, 768), hand=(1214, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261115_221830
+  0/179 フレーム
+  8/179 フレーム
+  16/179 フレーム
+  24/179 フレーム
+  32/179 フレーム
+  40/179 フレーム
+  48/179 フレーム
+  56/179 フレーム
+  64/179 フレーム
+  72/179 フレーム
+  80/179 フレーム
+  88/179 フレーム
+  96/179 フレーム
+  104/179 フレーム
+  112/179 フレーム
+  120/179 フレーム
+  128/179 フレーム
+  136/179 フレーム
+  144/179 フレーム
+  152/179 フレーム
+  160/179 フレーム
+  168/179 フレーム
+  176/179 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261115_221830/features.npz (frames=179, image=(179, 768), hand=(179, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_055030
+  0/616 フレーム
+  30/616 フレーム
+  60/616 フレーム
+  90/616 フレーム
+  120/616 フレーム
+  150/616 フレーム
+  180/616 フレーム
+  210/616 フレーム
+  240/616 フレーム
+  270/616 フレーム
+  300/616 フレーム
+  330/616 フレーム
+  360/616 フレーム
+  390/616 フレーム
+  420/616 フレーム
+  450/616 フレーム
+  480/616 フレーム
+  510/616 フレーム
+  540/616 フレーム
+  570/616 フレーム
+  600/616 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_055030/features.npz (frames=616, image=(616, 768), hand=(616, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_172834
+  0/335 フレーム
+  16/335 フレーム
+  32/335 フレーム
+  48/335 フレーム
+  64/335 フレーム
+  80/335 フレーム
+  96/335 フレーム
+  112/335 フレーム
+  128/335 フレーム
+  144/335 フレーム
+  160/335 フレーム
+  176/335 フレーム
+  192/335 フレーム
+  208/335 フレーム
+  224/335 フレーム
+  240/335 フレーム
+  256/335 フレーム
+  272/335 フレーム
+  288/335 フレーム
+  304/335 フレーム
+  320/335 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_172834/features.npz (frames=335, image=(335, 768), hand=(335, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_175745
+  0/500 フレーム
+  25/500 フレーム
+  50/500 フレーム
+  75/500 フレーム
+  100/500 フレーム
+  125/500 フレーム
+  150/500 フレーム
+  175/500 フレーム
+  200/500 フレーム
+  225/500 フレーム
+  250/500 フレーム
+  275/500 フレーム
+  300/500 フレーム
+  325/500 フレーム
+  350/500 フレーム
+  375/500 フレーム
+  400/500 フレーム
+  425/500 フレーム
+  450/500 フレーム
+  475/500 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_175745/features.npz (frames=500, image=(500, 768), hand=(500, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_181117
+  0/724 フレーム
+  36/724 フレーム
+  72/724 フレーム
+  108/724 フレーム
+  144/724 フレーム
+  180/724 フレーム
+  216/724 フレーム
+  252/724 フレーム
+  288/724 フレーム
+  324/724 フレーム
+  360/724 フレーム
+  396/724 フレーム
+  432/724 フレーム
+  468/724 フレーム
+  504/724 フレーム
+  540/724 フレーム
+  576/724 フレーム
+  612/724 フレーム
+  648/724 フレーム
+  684/724 フレーム
+  720/724 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_181117/features.npz (frames=724, image=(724, 768), hand=(724, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_190923
+  0/321 フレーム
+  16/321 フレーム
+  32/321 フレーム
+  48/321 フレーム
+  64/321 フレーム
+  80/321 フレーム
+  96/321 フレーム
+  112/321 フレーム
+  128/321 フレーム
+  144/321 フレーム
+  160/321 フレーム
+  176/321 フレーム
+  192/321 フレーム
+  208/321 フレーム
+  224/321 フレーム
+  240/321 フレーム
+  256/321 フレーム
+  272/321 フレーム
+  288/321 フレーム
+  304/321 フレーム
+  320/321 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_190923/features.npz (frames=321, image=(321, 768), hand=(321, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_192939
+  0/386 フレーム
+  19/386 フレーム
+  38/386 フレーム
+  57/386 フレーム
+  76/386 フレーム
+  95/386 フレーム
+  114/386 フレーム
+  133/386 フレーム
+  152/386 フレーム
+  171/386 フレーム
+  190/386 フレーム
+  209/386 フレーム
+  228/386 フレーム
+  247/386 フレーム
+  266/386 フレーム
+  285/386 フレーム
+  304/386 フレーム
+  323/386 フレーム
+  342/386 フレーム
+  361/386 フレーム
+  380/386 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_192939/features.npz (frames=386, image=(386, 768), hand=(386, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_195956
+  0/250 フレーム
+  12/250 フレーム
+  24/250 フレーム
+  36/250 フレーム
+  48/250 フレーム
+  60/250 フレーム
+  72/250 フレーム
+  84/250 フレーム
+  96/250 フレーム
+  108/250 フレーム
+  120/250 フレーム
+  132/250 フレーム
+  144/250 フレーム
+  156/250 フレーム
+  168/250 フレーム
+  180/250 フレーム
+  192/250 フレーム
+  204/250 フレーム
+  216/250 フレーム
+  228/250 フレーム
+  240/250 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261116_195956/features.npz (frames=250, image=(250, 768), hand=(250, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_172339
+  0/234 フレーム
+  11/234 フレーム
+  22/234 フレーム
+  33/234 フレーム
+  44/234 フレーム
+  55/234 フレーム
+  66/234 フレーム
+  77/234 フレーム
+  88/234 フレーム
+  99/234 フレーム
+  110/234 フレーム
+  121/234 フレーム
+  132/234 フレーム
+  143/234 フレーム
+  154/234 フレーム
+  165/234 フレーム
+  176/234 フレーム
+  187/234 フレーム
+  198/234 フレーム
+  209/234 フレーム
+  220/234 フレーム
+  231/234 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_172339/features.npz (frames=234, image=(234, 768), hand=(234, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_184837
+  0/1399 フレーム
+  69/1399 フレーム
+  138/1399 フレーム
+  207/1399 フレーム
+  276/1399 フレーム
+  345/1399 フレーム
+  414/1399 フレーム
+  483/1399 フレーム
+  552/1399 フレーム
+  621/1399 フレーム
+  690/1399 フレーム
+  759/1399 フレーム
+  828/1399 フレーム
+  897/1399 フレーム
+  966/1399 フレーム
+  1035/1399 フレーム
+  1104/1399 フレーム
+  1173/1399 フレーム
+  1242/1399 フレーム
+  1311/1399 フレーム
+  1380/1399 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_184837/features.npz (frames=1399, image=(1399, 768), hand=(1399, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_214640
+  0/150 フレーム
+  7/150 フレーム
+  14/150 フレーム
+  21/150 フレーム
+  28/150 フレーム
+  35/150 フレーム
+  42/150 フレーム
+  49/150 フレーム
+  56/150 フレーム
+  63/150 フレーム
+  70/150 フレーム
+  77/150 フレーム
+  84/150 フレーム
+  91/150 フレーム
+  98/150 フレーム
+  105/150 フレーム
+  112/150 フレーム
+  119/150 フレーム
+  126/150 フレーム
+  133/150 フレーム
+  140/150 フレーム
+  147/150 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_214640/features.npz (frames=150, image=(150, 768), hand=(150, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_220759
+  0/249 フレーム
+  12/249 フレーム
+  24/249 フレーム
+  36/249 フレーム
+  48/249 フレーム
+  60/249 フレーム
+  72/249 フレーム
+  84/249 フレーム
+  96/249 フレーム
+  108/249 フレーム
+  120/249 フレーム
+  132/249 フレーム
+  144/249 フレーム
+  156/249 フレーム
+  168/249 フレーム
+  180/249 フレーム
+  192/249 フレーム
+  204/249 フレーム
+  216/249 フレーム
+  228/249 フレーム
+  240/249 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/train/rec_20261117_220759/features.npz (frames=249, image=(249, 768), hand=(249, 162))
+2026-11-18 05:15:06,224 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-18 05:15:06,401 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-18 05:15:06,418 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-18 05:15:06,599 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-18 05:15:06,774 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-18 05:15:06,788 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-18 05:15:06,982 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-18 05:15:06,996 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fconfig.json=&etag=%2267c1cd1b4a631348c9832b598647796857a49dac%22 "HTTP/1.1 200 OK"
+2026-11-18 05:15:07,187 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-18 05:15:07,364 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-18 05:15:07,544 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+2026-11-18 05:15:07,730 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/180 [00:00<?, ?it/s]Loading weights: 100%|██████████| 180/180 [00:00<00:00, 10635.69it/s]
+[transformers] [1mConvNextModel LOAD REPORT[0m from: facebook/convnext-tiny-224
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.bias   | UNEXPECTED |  | 
+classifier.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+I0000 00:00:1794946507.802499   22654 gl_context_egl.cc:85] Successfully initialized EGL. Major : 1 Minor: 5
+I0000 00:00:1794946507.810211   22800 gl_context.cc:369] GL version: 3.2 (OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3), renderer: llvmpipe (LLVM 21.1.8, 256 bits)
+ConvNeXt device: cuda
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261113_222606
+2026-11-18 05:15:07,906 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224 "HTTP/1.1 200 OK"
+  0/125 フレーム
+2026-11-18 05:15:08,098 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/main "HTTP/1.1 200 OK"
+  6/125 フレーム
+2026-11-18 05:15:08,286 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/discussions?p=0 "HTTP/1.1 200 OK"
+  12/125 フレーム
+2026-11-18 05:15:08,474 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/refs%2Fpr%2F4 "HTTP/1.1 200 OK"
+  18/125 フレーム
+2026-11-18 05:15:08,649 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+  24/125 フレーム
+2026-11-18 05:15:08,830 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors "HTTP/1.1 302 Found"
+  30/125 フレーム
+  36/125 フレーム
+  42/125 フレーム
+  48/125 フレーム
+  54/125 フレーム
+  60/125 フレーム
+  66/125 フレーム
+  72/125 フレーム
+  78/125 フレーム
+  84/125 フレーム
+  90/125 フレーム
+  96/125 フレーム
+  102/125 フレーム
+  108/125 フレーム
+  114/125 フレーム
+  120/125 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261113_222606/features.npz (frames=125, image=(125, 768), hand=(125, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261114_055345
+  0/578 フレーム
+  28/578 フレーム
+  56/578 フレーム
+  84/578 フレーム
+  112/578 フレーム
+  140/578 フレーム
+  168/578 フレーム
+  196/578 フレーム
+  224/578 フレーム
+  252/578 フレーム
+  280/578 フレーム
+  308/578 フレーム
+  336/578 フレーム
+  364/578 フレーム
+  392/578 フレーム
+  420/578 フレーム
+  448/578 フレーム
+  476/578 フレーム
+  504/578 フレーム
+  532/578 フレーム
+  560/578 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261114_055345/features.npz (frames=578, image=(578, 768), hand=(578, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261115_211225
+  0/196 フレーム
+  9/196 フレーム
+  18/196 フレーム
+  27/196 フレーム
+  36/196 フレーム
+  45/196 フレーム
+  54/196 フレーム
+  63/196 フレーム
+  72/196 フレーム
+  81/196 フレーム
+  90/196 フレーム
+  99/196 フレーム
+  108/196 フレーム
+  117/196 フレーム
+  126/196 フレーム
+  135/196 フレーム
+  144/196 フレーム
+  153/196 フレーム
+  162/196 フレーム
+  171/196 フレーム
+  180/196 フレーム
+  189/196 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261115_211225/features.npz (frames=196, image=(196, 768), hand=(196, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261116_172036
+  0/446 フレーム
+  22/446 フレーム
+  44/446 フレーム
+  66/446 フレーム
+  88/446 フレーム
+  110/446 フレーム
+  132/446 フレーム
+  154/446 フレーム
+  176/446 フレーム
+  198/446 フレーム
+  220/446 フレーム
+  242/446 フレーム
+  264/446 フレーム
+  286/446 フレーム
+  308/446 フレーム
+  330/446 フレーム
+  352/446 フレーム
+  374/446 フレーム
+  396/446 フレーム
+  418/446 フレーム
+  440/446 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261116_172036/features.npz (frames=446, image=(446, 768), hand=(446, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261117_174527
+  0/625 フレーム
+  31/625 フレーム
+  62/625 フレーム
+  93/625 フレーム
+  124/625 フレーム
+  155/625 フレーム
+  186/625 フレーム
+  217/625 フレーム
+  248/625 フレーム
+  279/625 フレーム
+  310/625 フレーム
+  341/625 フレーム
+  372/625 フレーム
+  403/625 フレーム
+  434/625 フレーム
+  465/625 フレーム
+  496/625 フレーム
+  527/625 フレーム
+  558/625 フレーム
+  589/625 フレーム
+  620/625 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261117_174527/features.npz (frames=625, image=(625, 768), hand=(625, 162))
+特徴抽出: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261117_185715
+  0/346 フレーム
+  17/346 フレーム
+  34/346 フレーム
+  51/346 フレーム
+  68/346 フレーム
+  85/346 フレーム
+  102/346 フレーム
+  119/346 フレーム
+  136/346 フレーム
+  153/346 フレーム
+  170/346 フレーム
+  187/346 フレーム
+  204/346 フレーム
+  221/346 フレーム
+  238/346 フレーム
+  255/346 フレーム
+  272/346 フレーム
+  289/346 フレーム
+  306/346 フレーム
+  323/346 フレーム
+  340/346 フレーム
+  保存: /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test/rec_20261117_185715/features.npz (frames=346, image=(346, 768), hand=(346, 162))
+25 件の features.npz を書き出しました (image_dim=768, hand_dim=162)

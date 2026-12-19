@@ -1,0 +1,164 @@
+== 1) 正立で切り出し
+Processing datasets/train/IMG_7393/IMG_7393.MOV -> /home/morix/loc_upright/train/IMG_7393 (every 5s)
+Saved 292 images to /home/morix/loc_upright/train/IMG_7393
+Processing datasets/train/IMG_7407/IMG_7407.MOV -> /home/morix/loc_upright/train/IMG_7407 (every 5s)
+Saved 324 images to /home/morix/loc_upright/train/IMG_7407
+Processing datasets/train/IMG_7411/IMG_7411.MOV -> /home/morix/loc_upright/train/IMG_7411 (every 5s)
+Saved 255 images to /home/morix/loc_upright/train/IMG_7411
+Processing datasets/train/IMG_7601/IMG_7601.MOV -> /home/morix/loc_upright/train/IMG_7601 (every 5s)
+Saved 1415 images to /home/morix/loc_upright/train/IMG_7601
+Processing datasets/train/IMG_7630/IMG_7630.MOV -> /home/morix/loc_upright/train/IMG_7630 (every 5s)
+Saved 1872 images to /home/morix/loc_upright/train/IMG_7630
+Processing datasets/train/IMG_7631/IMG_7631.MOV -> /home/morix/loc_upright/train/IMG_7631 (every 5s)
+Saved 1324 images to /home/morix/loc_upright/train/IMG_7631
+Processing datasets/train/IMG_7632/IMG_7632.MOV -> /home/morix/loc_upright/train/IMG_7632 (every 5s)
+Saved 497 images to /home/morix/loc_upright/train/IMG_7632
+Processing datasets/test/IMG_7394/IMG_7394.MOV -> /home/morix/loc_upright/test/IMG_7394 (every 5s)
+Saved 334 images to /home/morix/loc_upright/test/IMG_7394
+Processing datasets/test/IMG_7636/IMG_7636.MOV -> /home/morix/loc_upright/test/IMG_7636 (every 5s)
+Saved 938 images to /home/morix/loc_upright/test/IMG_7636
+== 2) 特徴を作る
+2026-11-21 15:18:25,073 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:18:25,252 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-21 15:18:25,267 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-21 15:18:25,458 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:18:25,635 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-21 15:18:25,651 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-21 15:18:25,853 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-21 15:18:25,869 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fconfig.json=&etag=%2267c1cd1b4a631348c9832b598647796857a49dac%22 "HTTP/1.1 200 OK"
+2026-11-21 15:18:26,062 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-21 15:18:26,249 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:18:26,428 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+2026-11-21 15:18:26,607 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+
+2026-11-21 15:18:26,786 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224 "HTTP/1.1 200 OK"
+2026-11-21 15:18:26,972 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/main "HTTP/1.1 200 OK"
+2026-11-21 15:18:27,170 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/discussions?p=0 "HTTP/1.1 200 OK"
+ConvNeXt device: cuda
+特徴抽出: /home/morix/loc_upright/train/IMG_7393
+2026-11-21 15:18:27,366 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/refs%2Fpr%2F4 "HTTP/1.1 200 OK"
+2026-11-21 15:18:27,557 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:18:27,737 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors "HTTP/1.1 302 Found"
+  保存: /home/morix/loc_upright/train/IMG_7393/features.npz (frames=292, image=(292, 768), hand=(292, 162))
+特徴抽出: /home/morix/loc_upright/train/IMG_7407
+  保存: /home/morix/loc_upright/train/IMG_7407/features.npz (frames=324, image=(324, 768), hand=(324, 162))
+特徴抽出: /home/morix/loc_upright/train/IMG_7411
+  保存: /home/morix/loc_upright/train/IMG_7411/features.npz (frames=255, image=(255, 768), hand=(255, 162))
+特徴抽出: /home/morix/loc_upright/train/IMG_7601
+  保存: /home/morix/loc_upright/train/IMG_7601/features.npz (frames=1415, image=(1415, 768), hand=(1415, 162))
+特徴抽出: /home/morix/loc_upright/train/IMG_7630
+  保存: /home/morix/loc_upright/train/IMG_7630/features.npz (frames=1872, image=(1872, 768), hand=(1872, 162))
+特徴抽出: /home/morix/loc_upright/train/IMG_7631
+  保存: /home/morix/loc_upright/train/IMG_7631/features.npz (frames=1324, image=(1324, 768), hand=(1324, 162))
+特徴抽出: /home/morix/loc_upright/train/IMG_7632
+  保存: /home/morix/loc_upright/train/IMG_7632/features.npz (frames=497, image=(497, 768), hand=(497, 162))
+7 件の features.npz を書き出しました (image_dim=768, hand_dim=162)
+2026-11-21 15:21:13,685 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:21:13,872 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-21 15:21:13,889 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-21 15:21:14,081 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:21:14,262 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-21 15:21:14,281 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/preprocessor_config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fpreprocessor_config.json=&etag=%229a46cca81138ce49069d63f688ae5750882df07e%22 "HTTP/1.1 200 OK"
+2026-11-21 15:21:14,482 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-21 15:21:14,499 INFO: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/convnext-tiny-224/6166b7613034066690a621d8bf25ffdf181a34f0/config.json?%2Ffacebook%2Fconvnext-tiny-224%2Fresolve%2Fmain%2Fconfig.json=&etag=%2267c1cd1b4a631348c9832b598647796857a49dac%22 "HTTP/1.1 200 OK"
+2026-11-21 15:21:14,682 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-21 15:21:14,860 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:21:15,039 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/pytorch_model.bin "HTTP/1.1 302 Found"
+2026-11-21 15:21:15,225 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-21 15:21:15,412 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224 "HTTP/1.1 200 OK"
+
+2026-11-21 15:21:15,611 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/main "HTTP/1.1 200 OK"
+ConvNeXt device: cuda
+特徴抽出: /home/morix/loc_upright/test/IMG_7394
+2026-11-21 15:21:15,797 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/discussions?p=0 "HTTP/1.1 200 OK"
+2026-11-21 15:21:15,983 INFO: HTTP Request: GET https://huggingface.co/api/models/facebook/convnext-tiny-224/commits/refs%2Fpr%2F4 "HTTP/1.1 200 OK"
+2026-11-21 15:21:16,167 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-11-21 15:21:16,351 INFO: HTTP Request: HEAD https://huggingface.co/facebook/convnext-tiny-224/resolve/refs%2Fpr%2F4/model.safetensors "HTTP/1.1 302 Found"
+  保存: /home/morix/loc_upright/test/IMG_7394/features.npz (frames=334, image=(334, 768), hand=(334, 162))
+特徴抽出: /home/morix/loc_upright/test/IMG_7636
+  保存: /home/morix/loc_upright/test/IMG_7636/features.npz (frames=938, image=(938, 768), hand=(938, 162))
+2 件の features.npz を書き出しました (image_dim=768, hand_dim=162)
+== 3) 置き換え
+  train/IMG_7393: 292 フレーム 画像特徴の cos(旧,新) 平均=0.738 手特徴の平均変化=0.4031 → 置き換え
+  train/IMG_7407: 324 フレーム 画像特徴の cos(旧,新) 平均=0.553 手特徴の平均変化=0.1948 → 置き換え
+  train/IMG_7411: 255 フレーム 画像特徴の cos(旧,新) 平均=0.736 手特徴の平均変化=0.2691 → 置き換え
+  train/IMG_7601: 1415 フレーム 画像特徴の cos(旧,新) 平均=0.766 手特徴の平均変化=0.1971 → 置き換え
+  train/IMG_7630: 1872 フレーム 画像特徴の cos(旧,新) 平均=0.803 手特徴の平均変化=0.1070 → 置き換え
+  train/IMG_7631: 1324 フレーム 画像特徴の cos(旧,新) 平均=0.687 手特徴の平均変化=0.2490 → 置き換え
+  train/IMG_7632: 497 フレーム 画像特徴の cos(旧,新) 平均=0.519 手特徴の平均変化=0.4213 → 置き換え
+  test/IMG_7394: 334 フレーム 画像特徴の cos(旧,新) 平均=0.798 手特徴の平均変化=0.3998 → 置き換え
+  test/IMG_7636: 938 フレーム 画像特徴の cos(旧,新) 平均=0.837 手特徴の平均変化=0.1443 → 置き換え
+== 4) 画像キャッシュ
+9 本 → /home/morix/loc_cache/frames
+  train/IMG_7393: 292 フレーム（video）
+  test/IMG_7394: 334 フレーム（video）
+  train/IMG_7407: 324 フレーム（video）
+  train/IMG_7632: 497 フレーム（video）
+  train/IMG_7411: 255 フレーム（video）
+  test/IMG_7636: 938 フレーム（video）
+  train/IMG_7601: 1415 フレーム（video）
+  train/IMG_7631: 1324 フレーム（video）
+  train/IMG_7630: 1872 フレーム（video）
+
+
+検証: キャッシュ → 凍結 ConvNeXt の特徴と features.npz の image のコサイン類似度
+  train/1000006467 - H M: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606092321: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606130958: 平均=1.0000 5%点=1.0000 最小=0.9963
+  train/202606132125: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606141116: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606172229: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606172311: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/2026061810: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606181712: 平均=0.9999 5%点=1.0000 最小=0.9238
+  train/202606202018: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202606211058: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202607120134: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202610142135: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/202610181123: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/46e224a7-17ae-44b3-9711-faba002c2aec-1_all_10938 - H M: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7256: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7296: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7393: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7398: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7407: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7411: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7601: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7630: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7631: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7632: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7643: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/IMG_7657: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261104_054501: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261104_102457: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261104_230717: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261106_173352: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261111_221323: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261111_223224: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261115_171924: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261115_221830: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_055030: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_172834: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_175745: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_181117: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_190923: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_192939: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261116_195956: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261117_172339: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261117_184837: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261117_214640: 平均=1.0000 5%点=1.0000 最小=1.0000
+  train/rec_20261117_220759: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/1000006458 - H M: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/202606091834: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/202606111845: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/202610171708: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/IMG_7394: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/IMG_7636: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/IMG_7655: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/IMG_7656: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/rec_20261113_222606: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/rec_20261114_055345: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/rec_20261115_211225: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/rec_20261116_172036: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/rec_20261117_174527: 平均=1.0000 5%点=1.0000 最小=1.0000
+  test/rec_20261117_185715: 平均=1.0000 5%点=1.0000 最小=1.0000

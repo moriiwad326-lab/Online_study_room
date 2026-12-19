@@ -1,0 +1,26 @@
+loc_model.pt: {'seq_len': 12, 'dropout': 0.2, 'weight_decay': 0.0001, 'split': 'video', 'label_smooth': 5, 'epoch': 48, 'score': 7.816039096859173, 'train_mean': 54.07712807148176}
+== 現行の loc_model.pt を正立の test で評価
+== old run 1
+best score=7.9494 (epoch 42) train_MAE=2.842 val_MAE=11.804 baseline_MAE=14.254
+MAE=14.515  RMSE=21.303  R2=0.219  Pearson=0.599
+ACC(5クラス)=0.529  ACC±10=0.505  macro-F1=0.405
+== upright run 1
+best score=7.6201 (epoch 5) train_MAE=6.370 val_MAE=11.558 baseline_MAE=14.254
+MAE=14.061  RMSE=20.178  R2=0.299  Pearson=0.597
+ACC(5クラス)=0.520  ACC±10=0.531  macro-F1=0.395
+== old run 2
+best score=7.5684 (epoch 23) train_MAE=3.590 val_MAE=11.376 baseline_MAE=14.254
+MAE=13.826  RMSE=19.278  R2=0.360  Pearson=0.643
+ACC(5クラス)=0.504  ACC±10=0.501  macro-F1=0.368
+== upright run 2
+best score=8.2549 (epoch 7) train_MAE=5.856 val_MAE=12.244 baseline_MAE=14.254
+MAE=14.328  RMSE=20.420  R2=0.282  Pearson=0.596
+ACC(5クラス)=0.508  ACC±10=0.524  macro-F1=0.398
+== old run 3
+best score=6.9026 (epoch 41) train_MAE=2.773 val_MAE=10.741 baseline_MAE=14.254
+MAE=13.572  RMSE=19.729  R2=0.330  Pearson=0.637
+ACC(5クラス)=0.524  ACC±10=0.530  macro-F1=0.399
+== upright run 3
+best score=8.5120 (epoch 6) train_MAE=6.028 val_MAE=12.354 baseline_MAE=14.254
+MAE=14.886  RMSE=21.244  R2=0.223  Pearson=0.556
+ACC(5クラス)=0.500  ACC±10=0.499  macro-F1=0.411

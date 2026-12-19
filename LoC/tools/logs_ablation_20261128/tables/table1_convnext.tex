@@ -1,0 +1,30 @@
+% make_tables.py が ablation_table.md から生成。手で直さずスクリプトを直すこと。
+% XeLaTeX でコンパイルする。
+\documentclass[xelatex,a4paper,landscape,ja=standard]{bxjsarticle}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[active,tightpage]{preview}
+\setlength{\PreviewBorder}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6pt}
+\pagestyle{empty}
+\begin{document}
+\begin{preview}
+\small
+\begin{tabular}{llrrr}
+\toprule
+区分 & 条件 & Loss（動画最大 Loss） $\downarrow$ & ACC $\uparrow$ & F1 $\uparrow$ \\
+\midrule
+基準 & フル構成（凍結 ConvNeXt + MediaPipe + LSTM 12枚） & 14.27{\scriptsize\,$\pm$\,0.55}（28.72） & 0.522{\scriptsize\,$\pm$\,0.016} & 0.393{\scriptsize\,$\pm$\,0.017} \\
+\midrule
+除去 & ConvNeXt 除去（MediaPipe + LSTM） & 16.29{\scriptsize\,$\pm$\,0.29}（26.27） & 0.448{\scriptsize\,$\pm$\,0.013} & 0.278{\scriptsize\,$\pm$\,0.042} \\
+除去 & MediaPipe 除去（ConvNeXt + LSTM） & 15.33{\scriptsize\,$\pm$\,0.62}（33.80） & 0.484{\scriptsize\,$\pm$\,0.016} & 0.362{\scriptsize\,$\pm$\,0.022} \\
+除去 & LSTM 過去フレーム除去（seq\_len=1） & 15.37{\scriptsize\,$\pm$\,0.33}（35.14） & 0.474{\scriptsize\,$\pm$\,0.011} & 0.334{\scriptsize\,$\pm$\,0.015} \\
+\midrule
+FT & ConvNeXt をファインチューニング（stage 3・4 のみ） & \textbf{13.51}{\scriptsize\,$\pm$\,0.57}（\textbf{25.47}） & \textbf{0.540}{\scriptsize\,$\pm$\,0.018} & \textbf{0.409}{\scriptsize\,$\pm$\,0.008} \\
+\midrule
+置換 & ConvNeXt → 小型 CNN（スクラッチ学習） & 15.69{\scriptsize\,$\pm$\,0.75}（36.62） & 0.508{\scriptsize\,$\pm$\,0.011} & 0.361{\scriptsize\,$\pm$\,0.010} \\
+\bottomrule
+\end{tabular}
+\end{preview}
+\end{document}

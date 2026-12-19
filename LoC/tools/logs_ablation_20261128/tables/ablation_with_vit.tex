@@ -1,0 +1,119 @@
+% make_tables.py が ablation_table.md から生成。手で直さずスクリプトを直すこと。
+% XeLaTeX でコンパイルする（LuaLaTeX なら documentclass の xelatex を lualatex に替える）。
+\documentclass[xelatex,a4paper,landscape,ja=standard]{bxjsarticle}
+\geometry{margin=15mm}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{amsmath}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\pagestyle{empty}
+\title{LoC アブレーション実験の結果（ViT 系を含む）}
+\date{2026 年 11 月 28 日〜12 月 1 日の実験}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{table}[htbp]
+\centering
+\caption{アブレーション実験の結果（test、シード 10 個の平均 $\pm$ 標準偏差）。ViT 系（DeiT-Small）を含む}
+\label{tab:ablation-vit}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+区分 & 条件 & MAE $\downarrow$ & 基準線との差 $\uparrow$ & ACC$\pm$10 $\uparrow$ & macro-F1 $\uparrow$
+  & 動画最大 MAE $\downarrow$ & RMSE $\downarrow$ & Pearson $\uparrow$ & $\Delta$MAE \\
+\midrule
+基準 & フル構成（凍結 ConvNeXt + MediaPipe + LSTM 12枚） & 14.27{\scriptsize\,$\pm$\,0.55} & 4.37{\scriptsize\,$\pm$\,0.55} & 0.522{\scriptsize\,$\pm$\,0.016} & 0.393{\scriptsize\,$\pm$\,0.017} & 28.72{\scriptsize\,$\pm$\,4.06} & 20.29{\scriptsize\,$\pm$\,0.74} & 0.595{\scriptsize\,$\pm$\,0.033} & --- \\
+\midrule
+除去 & $-$ ConvNeXt（MediaPipe + LSTM） & 16.29{\scriptsize\,$\pm$\,0.29} & 2.36{\scriptsize\,$\pm$\,0.29} & 0.448{\scriptsize\,$\pm$\,0.013} & 0.278{\scriptsize\,$\pm$\,0.042} & 26.27{\scriptsize\,$\pm$\,1.67} & 22.25{\scriptsize\,$\pm$\,0.79} & 0.481{\scriptsize\,$\pm$\,0.009} & +2.01 \\
+除去 & $-$ MediaPipe（ConvNeXt + LSTM） & 15.33{\scriptsize\,$\pm$\,0.62} & 3.32{\scriptsize\,$\pm$\,0.62} & 0.484{\scriptsize\,$\pm$\,0.016} & 0.362{\scriptsize\,$\pm$\,0.022} & 33.80{\scriptsize\,$\pm$\,6.40} & 21.15{\scriptsize\,$\pm$\,1.06} & 0.547{\scriptsize\,$\pm$\,0.029} & +1.06 \\
+除去 & $-$ LSTM 前画像（seq\_len=1） & 15.37{\scriptsize\,$\pm$\,0.33} & 3.28{\scriptsize\,$\pm$\,0.33} & 0.474{\scriptsize\,$\pm$\,0.011} & 0.334{\scriptsize\,$\pm$\,0.015} & 35.14{\scriptsize\,$\pm$\,4.61} & 20.92{\scriptsize\,$\pm$\,0.52} & 0.524{\scriptsize\,$\pm$\,0.028} & +1.09 \\
+\midrule
+追加 & ConvNeXt を FT（stage 3・4） & 13.51{\scriptsize\,$\pm$\,0.57} & 5.14{\scriptsize\,$\pm$\,0.57} & 0.540{\scriptsize\,$\pm$\,0.018} & 0.409{\scriptsize\,$\pm$\,0.008} & 25.47{\scriptsize\,$\pm$\,1.84} & 19.28{\scriptsize\,$\pm$\,0.87} & 0.629{\scriptsize\,$\pm$\,0.035} & $-$0.76 \\
+追加 & ConvNeXt → 小型 CNN（スクラッチ学習） & 15.69{\scriptsize\,$\pm$\,0.75} & 2.96{\scriptsize\,$\pm$\,0.75} & 0.508{\scriptsize\,$\pm$\,0.011} & 0.361{\scriptsize\,$\pm$\,0.010} & 36.62{\scriptsize\,$\pm$\,5.20} & 22.98{\scriptsize\,$\pm$\,1.46} & 0.508{\scriptsize\,$\pm$\,0.032} & +1.42 \\
+\midrule
+置換 & 凍結 ConvNeXt → 凍結 DeiT-Small & 14.03{\scriptsize\,$\pm$\,0.61} & 4.62{\scriptsize\,$\pm$\,0.61} & 0.512{\scriptsize\,$\pm$\,0.020} & 0.398{\scriptsize\,$\pm$\,0.009} & 26.50{\scriptsize\,$\pm$\,2.73} & 19.61{\scriptsize\,$\pm$\,1.00} & 0.641{\scriptsize\,$\pm$\,0.030} & $-$0.25 \\
+置換 & DeiT-Small を FT（後半 6/12 ブロック） & \textbf{12.80}{\scriptsize\,$\pm$\,0.68} & \textbf{5.85}{\scriptsize\,$\pm$\,0.68} & \textbf{0.548}{\scriptsize\,$\pm$\,0.026} & \textbf{0.421}{\scriptsize\,$\pm$\,0.019} & \textbf{22.64}{\scriptsize\,$\pm$\,1.54} & \textbf{18.15}{\scriptsize\,$\pm$\,1.00} & \textbf{0.686}{\scriptsize\,$\pm$\,0.033} & $-$1.48 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+各列の最良値を太字で示す（この表の 8 条件の中で）。
+「基準線との差」は常に平均を出力する基準線の MAE から各条件の MAE を引いた値。
+「動画最大 MAE」は test 14 本のうち最も MAE が大きい動画の値。
+$\Delta$MAE はフル構成との MAE の差（負なら改善）。FT はファインチューニング。
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{動画単位ブートストラップによる 95\% 信頼区間（test 14 本 $\times$ シード 10 個を重複ありで 10{,}000 回選び直し）}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccccc}
+\toprule
+条件 & MAE & $\Delta$MAE（対フル） & 符号が逆になる割合 & ACC$\pm$10 & $\Delta$ACC$\pm$10（対フル） \\
+\midrule
+フル構成（凍結 ConvNeXt + MediaPipe + LSTM 12枚） & [9.90,\ 18.83] & --- & --- & [0.385,\ 0.647] & --- \\
+$-$ ConvNeXt（MediaPipe + LSTM） & [13.05,\ 19.17] & [$-$0.50,\ 4.64] & 0.0522 & [0.389,\ 0.518] & [$-$0.163,\ 0.022] \\
+$-$ MediaPipe（ConvNeXt + LSTM） & [11.02,\ 19.06] & [$-$1.48,\ 4.46] & 0.2341 & [0.371,\ 0.612] & [$-$0.108,\ 0.020] \\
+$-$ LSTM 前画像（seq\_len=1） & [10.72,\ 19.19] & [$-$1.28,\ 3.61] & 0.2132 & [0.370,\ 0.593] & [$-$0.108,\ 0.009] \\
+ConvNeXt を FT（stage 3・4） & [9.49,\ 17.51] & [$-$1.67,\ $-$0.14] & 0.0040 & [0.415,\ 0.661] & [$-$0.002,\ 0.041] \\
+ConvNeXt → 小型 CNN（スクラッチ学習） & [12.14,\ 19.32] & [$-$1.93,\ 5.29] & 0.1920 & [0.429,\ 0.592] & [$-$0.101,\ 0.075] \\
+凍結 ConvNeXt → 凍結 DeiT-Small & [10.26,\ 18.30] & [$-$1.24,\ 0.99] & 0.3513 & [0.381,\ 0.619] & [$-$0.055,\ 0.023] \\
+DeiT-Small を FT（後半 6/12 ブロック） & [9.77,\ 16.14] & [$-$3.18,\ 0.29] & 0.0529 & [0.446,\ 0.638] & [$-$0.029,\ 0.073] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+動画とシードの選び直しは全条件で共通にしているので、$\Delta$ は対応のある比較。
+「符号が逆になる割合」はブートストラップ標本のうち $\Delta$MAE の符号が平均と逆になった割合。
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{対応のある比較（同じブートストラップ標本で「比べる条件 $-$ 基準の条件」）}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccc}
+\toprule
+比べる条件 & 基準の条件 & 平均 $\Delta$MAE & $\Delta$MAE 95\% CI & 符号が逆になる割合 & $\Delta$ACC$\pm$10 95\% CI \\
+\midrule
+凍結 ConvNeXt → 凍結 DeiT-Small & フル構成（凍結 ConvNeXt + MediaPipe + LSTM 12枚） & $-$0.20 & [$-$1.24,\ 0.99] & 0.3513 & [$-$0.055,\ 0.023] \\
+DeiT-Small を FT（後半 6/12 ブロック） & ConvNeXt を FT（stage 3・4） & $-$0.65 & [$-$1.91,\ 0.71] & 0.1612 & [$-$0.037,\ 0.044] \\
+DeiT-Small を FT（後半 6/12 ブロック） & 凍結 ConvNeXt → 凍結 DeiT-Small & $-$1.20 & [$-$2.49,\ $-$0.25] & 0.0037 & [0.002,\ 0.078] \\
+ConvNeXt を FT（stage 3・4） & フル構成（凍結 ConvNeXt + MediaPipe + LSTM 12枚） & $-$0.75 & [$-$1.67,\ $-$0.14] & 0.0040 & [$-$0.002,\ 0.041] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{在席判定器（presence）の test 成績（画像特徴ごと、平均 $\pm$ 標準偏差）}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrr}
+\toprule
+画像特徴 & accuracy $\uparrow$ & 不在の検出率 $\uparrow$ & 在席→不在の誤り $\downarrow$ \\
+\midrule
+凍結 ConvNeXt（現行） & 0.885{\scriptsize\,$\pm$\,0.000} & \textbf{0.887}{\scriptsize\,$\pm$\,0.000} & 0.116{\scriptsize\,$\pm$\,0.000} \\
+FT 後の ConvNeXt & 0.901{\scriptsize\,$\pm$\,0.008} & 0.718{\scriptsize\,$\pm$\,0.049} & 0.065{\scriptsize\,$\pm$\,0.011} \\
+小型 CNN（スクラッチ） & 0.843{\scriptsize\,$\pm$\,0.021} & 0.725{\scriptsize\,$\pm$\,0.103} & 0.135{\scriptsize\,$\pm$\,0.027} \\
+凍結 DeiT-Small（train で再学習） & 0.901{\scriptsize\,$\pm$\,0.000} & 0.688{\scriptsize\,$\pm$\,0.000} & 0.060{\scriptsize\,$\pm$\,0.000} \\
+FT 後の DeiT-Small & \textbf{0.903}{\scriptsize\,$\pm$\,0.011} & 0.630{\scriptsize\,$\pm$\,0.051} & \textbf{0.047}{\scriptsize\,$\pm$\,0.013} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip
+\begin{minipage}{0.6\linewidth}\footnotesize
+凍結特徴の判定器はシードによらないので標準偏差は 0。各列の最良値を太字で示す。
+\end{minipage}
+\end{table}
+
+\end{document}

@@ -1,0 +1,81 @@
+== vit_frozen_s0  2026-12-01 21:20:51
+best score=8.0600 (epoch 2) train_MAE=7.755 val_MAE=12.055 baseline_MAE=14.254
+MAE=13.716  RMSE=20.151  R2=0.301  Pearson=0.646
+ACC(5クラス)=0.540  ACC±10=0.549  macro-F1=0.401
+== vit_frozen_s1  2026-12-01 21:23:10
+best score=8.3836 (epoch 8) train_MAE=5.254 val_MAE=12.365 baseline_MAE=14.254
+MAE=13.931  RMSE=19.346  R2=0.356  Pearson=0.648
+ACC(5クラス)=0.530  ACC±10=0.512  macro-F1=0.404
+== vit_frozen_s2  2026-12-01 21:25:28
+best score=7.6245 (epoch 2) train_MAE=7.674 val_MAE=11.628 baseline_MAE=14.254
+MAE=14.348  RMSE=19.736  R2=0.329  Pearson=0.639
+ACC(5クラス)=0.506  ACC±10=0.506  macro-F1=0.398
+== vit_frozen_s3  2026-12-01 21:27:53
+best score=8.4726 (epoch 38) train_MAE=2.733 val_MAE=12.470 baseline_MAE=14.254
+MAE=15.268  RMSE=21.559  R2=0.200  Pearson=0.569
+ACC(5クラス)=0.496  ACC±10=0.482  macro-F1=0.386
+== vit_frozen_s4  2026-12-01 21:30:18
+best score=8.2698 (epoch 2) train_MAE=7.707 val_MAE=12.363 baseline_MAE=14.254
+MAE=13.426  RMSE=18.038  R2=0.440  Pearson=0.680
+ACC(5クラス)=0.524  ACC±10=0.511  macro-F1=0.406
+== vit_frozen_s5  2026-12-01 21:32:45
+best score=9.4729 (epoch 4) train_MAE=6.756 val_MAE=13.569 baseline_MAE=14.254
+MAE=13.165  RMSE=18.597  R2=0.405  Pearson=0.675
+ACC(5クラス)=0.517  ACC±10=0.536  macro-F1=0.414
+== vit_frozen_s6  2026-12-01 21:35:05
+best score=7.6855 (epoch 2) train_MAE=7.740 val_MAE=11.667 baseline_MAE=14.254
+MAE=14.378  RMSE=20.450  R2=0.280  Pearson=0.643
+ACC(5クラス)=0.512  ACC±10=0.503  macro-F1=0.400
+== vit_frozen_s7  2026-12-01 21:37:29
+best score=7.8686 (epoch 4) train_MAE=6.685 val_MAE=11.941 baseline_MAE=14.254
+MAE=14.291  RMSE=19.465  R2=0.348  Pearson=0.631
+ACC(5クラス)=0.497  ACC±10=0.491  macro-F1=0.393
+== vit_frozen_s8  2026-12-01 21:39:49
+best score=7.5663 (epoch 3) train_MAE=7.070 val_MAE=11.605 baseline_MAE=14.254
+MAE=14.205  RMSE=19.845  R2=0.322  Pearson=0.627
+ACC(5クラス)=0.505  ACC±10=0.507  macro-F1=0.388
+== vit_frozen_s9  2026-12-01 21:42:13
+best score=7.7578 (epoch 1) train_MAE=9.275 val_MAE=11.895 baseline_MAE=14.254
+MAE=13.546  RMSE=18.934  R2=0.383  Pearson=0.655
+ACC(5クラス)=0.529  ACC±10=0.528  macro-F1=0.393
+== vit_finetune_s0  2026-12-01 21:44:37
+best: epoch 2 val_loss=6.6658 val_MAE=10.560 baseline_MAE=14.254
+MAE=12.810  RMSE=18.938  R2=0.383  Pearson=0.673
+ACC(5クラス)=0.554  ACC±10=0.571  macro-F1=0.418
+== vit_finetune_s1  2026-12-01 21:54:34
+best: epoch 1 val_loss=7.3024 val_MAE=11.243 baseline_MAE=14.254
+MAE=13.666  RMSE=19.010  R2=0.378  Pearson=0.664
+ACC(5クラス)=0.516  ACC±10=0.512  macro-F1=0.412
+== vit_finetune_s2  2026-12-01 22:04:31
+best: epoch 1 val_loss=6.3391 val_MAE=10.106 baseline_MAE=14.254
+MAE=13.311  RMSE=18.607  R2=0.404  Pearson=0.682
+ACC(5クラス)=0.536  ACC±10=0.535  macro-F1=0.414
+== vit_finetune_s3  2026-12-01 22:14:27
+best: epoch 6 val_loss=8.3688 val_MAE=12.328 baseline_MAE=14.254
+MAE=12.851  RMSE=18.111  R2=0.435  Pearson=0.687
+ACC(5クラス)=0.528  ACC±10=0.530  macro-F1=0.417
+== vit_finetune_s4  2026-12-01 22:24:36
+best: epoch 3 val_loss=6.6584 val_MAE=10.576 baseline_MAE=14.254
+MAE=13.414  RMSE=18.790  R2=0.392  Pearson=0.633
+ACC(5クラス)=0.541  ACC±10=0.528  macro-F1=0.388
+== vit_finetune_s5  2026-12-01 22:34:36
+best: epoch 4 val_loss=7.1440 val_MAE=10.999 baseline_MAE=14.254
+MAE=11.892  RMSE=16.820  R2=0.513  Pearson=0.730
+ACC(5クラス)=0.563  ACC±10=0.573  macro-F1=0.433
+== vit_finetune_s6  2026-12-01 22:44:33
+best: epoch 3 val_loss=6.5377 val_MAE=10.467 baseline_MAE=14.254
+MAE=12.325  RMSE=17.673  R2=0.462  Pearson=0.708
+ACC(5クラス)=0.573  ACC±10=0.566  macro-F1=0.439
+== vit_finetune_s7  2026-12-01 22:54:29
+best: epoch 2 val_loss=7.1839 val_MAE=11.199 baseline_MAE=14.254
+MAE=11.623  RMSE=16.512  R2=0.531  Pearson=0.734
+ACC(5クラス)=0.577  ACC±10=0.590  macro-F1=0.456
+== vit_finetune_s8  2026-12-01 23:04:24
+best: epoch 2 val_loss=6.7514 val_MAE=10.630 baseline_MAE=14.254
+MAE=13.411  RMSE=19.539  R2=0.343  Pearson=0.650
+ACC(5クラス)=0.545  ACC±10=0.545  macro-F1=0.404
+== vit_finetune_s9  2026-12-01 23:14:20
+best: epoch 2 val_loss=6.7275 val_MAE=10.805 baseline_MAE=14.254
+MAE=12.652  RMSE=17.483  R2=0.474  Pearson=0.699
+ACC(5クラス)=0.554  ACC±10=0.527  macro-F1=0.432
+== all done 2026-12-01 23:24:15

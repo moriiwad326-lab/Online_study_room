@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="226" viewBox="0 0 298 226" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif" font-size="14">
+<rect width="298" height="226" fill="#ffffff"/>
+<line x1="1" y1="2" x2="297" y2="2" stroke="#000" stroke-width="1.6"/>
+<line x1="1" y1="36" x2="297" y2="36" stroke="#000" stroke-width="0.9"/>
+<line x1="1" y1="224" x2="297" y2="224" stroke="#000" stroke-width="1.6"/>
+<text x="8.0" y="24.0" text-anchor="start" fill="#000" font-weight="700">モデル</text>
+<text x="138.2" y="24.0" text-anchor="middle" fill="#000" font-weight="700">MAE差</text>
+<text x="232.0" y="24.0" text-anchor="middle" fill="#000" font-weight="700">95%信頼区間</text>
+<text x="8.0" y="58.0" text-anchor="start" fill="#000">ConvNeXt除去</text>
+<text x="138.2" y="58.0" text-anchor="middle" fill="#000">+2.01</text>
+<text x="232.0" y="58.0" text-anchor="middle" fill="#000">[−0.50, +4.64]</text>
+<text x="8.0" y="92.0" text-anchor="start" fill="#000">Hands除去</text>
+<text x="138.2" y="92.0" text-anchor="middle" fill="#000">+1.06</text>
+<text x="232.0" y="92.0" text-anchor="middle" fill="#000">[−1.48, +4.46]</text>
+<text x="8.0" y="126.0" text-anchor="start" fill="#000">時系列なし</text>
+<text x="138.2" y="126.0" text-anchor="middle" fill="#000">+1.09</text>
+<text x="232.0" y="126.0" text-anchor="middle" fill="#000">[−1.28, +3.61]</text>
+<text x="8.0" y="160.0" text-anchor="start" fill="#000">小型CNN</text>
+<text x="138.2" y="160.0" text-anchor="middle" fill="#000">+1.42</text>
+<text x="232.0" y="160.0" text-anchor="middle" fill="#000">[−1.93, +5.29]</text>
+<text x="8.0" y="194.0" text-anchor="start" fill="#000">ファイン</text>
+<text x="8.0" y="212.0" text-anchor="start" fill="#000">チューニング</text>
+<text x="138.2" y="203.0" text-anchor="middle" fill="#000">−0.76</text>
+<text x="232.0" y="203.0" text-anchor="middle" fill="#000" font-weight="700">[−1.67, −0.14]</text>
+</svg>

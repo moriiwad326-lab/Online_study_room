@@ -1,0 +1,25 @@
+モデル: checkpoints/loc_model.pt
+フレーム: 1185.jpg ... 1240.jpg（12枚）
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+Loading weights:   0%|          | 0/180 [00:00<?, ?it/s]Loading weights: 100%|██████████| 180/180 [00:00<00:00, 17084.35it/s]
+[transformers] [1mConvNextModel LOAD REPORT[0m from: facebook/convnext-tiny-224
+Key               | Status     |  | 
+------------------+------------+--+-
+classifier.weight | UNEXPECTED |  | 
+classifier.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+I0000 00:00:1794946597.470652   22834 gl_context_egl.cc:85] Successfully initialized EGL. Major : 1 Minor: 5
+I0000 00:00:1794946597.484118   22932 gl_context.cc:369] GL version: 3.2 (OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3), renderer: llvmpipe (LLVM 21.1.8, 256 bits)
+手を検出できたフレーム: 10/12
+入力: datasets/train/rec_20261117_220759
+  img_feat  : (1, 12, 768)  (B, T, 768)
+  hand_feat : (1, 12, 162)  (B, T, 162)
+出力 shape  : (1, 1)
+LoC         : 57.750  (0〜100)
+0〜100換算  : 57.7
+OK: 出力の形と値域は設計どおり

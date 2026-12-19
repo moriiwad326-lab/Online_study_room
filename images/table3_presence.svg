@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="176" viewBox="0 0 340 176" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif" font-size="14">
+<rect width="340" height="176" fill="#ffffff"/>
+<line x1="1" y1="2" x2="339" y2="2" stroke="#000" stroke-width="1.6"/>
+<line x1="1" y1="54" x2="339" y2="54" stroke="#000" stroke-width="0.9"/>
+<line x1="1" y1="174" x2="339" y2="174" stroke="#000" stroke-width="1.6"/>
+<text x="8.0" y="33.0" text-anchor="start" fill="#000" font-weight="700">画像特徴</text>
+<text x="180.2" y="24.0" text-anchor="middle" fill="#000" font-weight="700">不在の</text>
+<text x="180.2" y="42.0" text-anchor="middle" fill="#000" font-weight="700">検出率 ↑</text>
+<text x="286.6" y="33.0" text-anchor="middle" fill="#000" font-weight="700">誤不在率 ↓</text>
+<text x="8.0" y="76.0" text-anchor="start" fill="#000">重み固定（提案）</text>
+<text x="180.2" y="76.0" text-anchor="middle" fill="#000">0.887</text>
+<text x="286.6" y="76.0" text-anchor="middle" fill="#000">0.116</text>
+<text x="8.0" y="110.0" text-anchor="start" fill="#000">ファイン</text>
+<text x="8.0" y="128.0" text-anchor="start" fill="#000">チューニング</text>
+<text x="180.2" y="119.0" text-anchor="middle" fill="#000">0.718±0.049</text>
+<text x="286.6" y="119.0" text-anchor="middle" fill="#000">0.065±0.011</text>
+<text x="8.0" y="162.0" text-anchor="start" fill="#000">小型CNN</text>
+<text x="180.2" y="162.0" text-anchor="middle" fill="#000">0.725±0.103</text>
+<text x="286.6" y="162.0" text-anchor="middle" fill="#000">0.135±0.027</text>
+</svg>

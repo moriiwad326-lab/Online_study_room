@@ -1,0 +1,35 @@
+train/1000006467 - H M	meta=90	raw=640x360	縦向き（回転を反映）	
+train/202606092321	meta=0	raw=2160x3838	回転を反映せず	
+train/202606130958	meta=270	raw=3840x2160	縦向き（回転を反映）	
+train/202606132125	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/202606141116	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/202606172229	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/202606172311	meta=180	raw=1280x720	縦向き（回転を反映）	
+train/2026061810	meta=0	raw=1280x720	回転を反映せず	
+train/202606181712	meta=180	raw=1280x720	縦向き（回転を反映）	
+train/202606202018	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/202606211058	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/202607120134	meta=0	raw=640x360	回転を反映せず	
+train/202610142135	meta=90	raw=1280x720	縦向き（回転を反映）	
+train/202610181123	meta=0	raw=1280x720	回転を反映せず	
+train/46e224a7-17ae-44b3-9711-faba002c2aec-1_all_10938 - H M	meta=90	raw=640x360	縦向き（回転を反映）	
+train/IMG_7256	meta=270	raw=1918x1080	縦向き（回転を反映）	
+train/IMG_7296	meta=270	raw=3840x2160	縦向き（回転を反映）	
+train/IMG_7393	meta=270	raw=1280x720	回転を反映せず	要作り直し
+train/IMG_7398	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/IMG_7407	meta=180	raw=1280x720	回転を反映せず	要作り直し
+train/IMG_7411	meta=270	raw=1278x720	回転を反映せず	要作り直し
+train/IMG_7601	meta=270	raw=1280x720	回転を反映せず	要作り直し
+train/IMG_7630	meta=270	raw=1280x720	回転を反映せず	要作り直し
+train/IMG_7631	meta=90	raw=1280x720	回転を反映せず	要作り直し
+train/IMG_7632	meta=180	raw=1280x720	回転を反映せず	要作り直し
+train/IMG_7643	meta=270	raw=1280x720	縦向き（回転を反映）	
+train/IMG_7657	meta=0	raw=1280x720	回転を反映せず	
+test/1000006458 - H M	meta=0	raw=640x360	回転を反映せず	
+test/202606091834	meta=180	raw=3840x2160	縦向き（回転を反映）	
+test/202606111845	meta=90	raw=3840x2160	縦向き（回転を反映）	
+test/202610171708	meta=180	raw=1280x720	縦向き（回転を反映）	
+test/IMG_7394	meta=270	raw=1280x720	回転を反映せず	要作り直し
+test/IMG_7636	meta=180	raw=1280x720	回転を反映せず	要作り直し
+test/IMG_7655	meta=0	raw=1280x720	回転を反映せず	
+test/IMG_7656	meta=0	raw=1280x720	回転を反映せず	

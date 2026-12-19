@@ -1,0 +1,86 @@
+train: 18802 サンプル / val: 4822 サンプル (seq_len=12, split=video, label_smooth=5, device=cuda)
+  学習に使う動画: 38本 / 検証に回す動画: ['IMG_7631', 'IMG_7632', 'IMG_7643', 'IMG_7657', 'rec_20261104_230717', 'rec_20261111_223224', 'rec_20261116_181117', 'rec_20261117_220759']
+  学習ラベル平均=54.077 / 平均を出すだけの baseline_MAE=14.254
+Epoch [1/50] train_loss=5.9093 train_MAE=9.431 val_loss=9.5917 val_MAE=13.586
+Epoch [2/50] train_loss=4.4442 train_MAE=7.676 val_loss=8.5670 val_MAE=12.506
+Epoch [3/50] train_loss=3.9786 train_MAE=7.076 val_loss=9.6758 val_MAE=13.753
+Epoch [4/50] train_loss=3.6370 train_MAE=6.652 val_loss=8.8884 val_MAE=12.750
+Epoch [5/50] train_loss=3.3563 train_MAE=6.311 val_loss=8.2878 val_MAE=12.051
+Epoch [6/50] train_loss=3.1238 train_MAE=6.000 val_loss=9.1065 val_MAE=12.990
+Epoch [7/50] train_loss=2.9618 train_MAE=5.787 val_loss=8.7473 val_MAE=12.557
+Epoch [8/50] train_loss=2.7137 train_MAE=5.483 val_loss=8.9780 val_MAE=12.791
+Epoch [9/50] train_loss=2.5848 train_MAE=5.288 val_loss=9.1317 val_MAE=12.915
+Epoch [10/50] train_loss=2.4108 train_MAE=5.077 val_loss=8.4551 val_MAE=12.197
+Epoch [11/50] train_loss=2.3038 train_MAE=4.894 val_loss=9.2788 val_MAE=13.126
+Epoch [12/50] train_loss=2.1680 train_MAE=4.730 val_loss=8.5866 val_MAE=12.314
+Epoch [13/50] train_loss=2.0602 train_MAE=4.567 val_loss=8.7678 val_MAE=12.533
+Epoch [14/50] train_loss=1.9763 train_MAE=4.442 val_loss=8.5272 val_MAE=12.349
+Epoch [15/50] train_loss=1.8878 train_MAE=4.317 val_loss=8.7417 val_MAE=12.562
+Epoch [16/50] train_loss=1.7651 train_MAE=4.147 val_loss=8.9095 val_MAE=12.677
+Epoch [17/50] train_loss=1.7477 train_MAE=4.100 val_loss=8.5664 val_MAE=12.317
+Epoch [18/50] train_loss=1.6338 train_MAE=3.952 val_loss=8.8001 val_MAE=12.570
+Epoch [19/50] train_loss=1.5724 train_MAE=3.862 val_loss=8.5328 val_MAE=12.295
+Epoch [20/50] train_loss=1.5807 train_MAE=3.846 val_loss=8.6795 val_MAE=12.486
+Epoch [21/50] train_loss=1.4816 train_MAE=3.702 val_loss=8.8837 val_MAE=12.705
+Epoch [22/50] train_loss=1.4101 train_MAE=3.583 val_loss=8.4730 val_MAE=12.236
+Epoch [23/50] train_loss=1.3710 train_MAE=3.535 val_loss=8.4666 val_MAE=12.241
+Epoch [24/50] train_loss=1.3682 train_MAE=3.510 val_loss=8.7455 val_MAE=12.550
+Epoch [25/50] train_loss=1.3415 train_MAE=3.478 val_loss=8.7314 val_MAE=12.550
+Epoch [26/50] train_loss=1.2824 train_MAE=3.383 val_loss=8.5309 val_MAE=12.290
+Epoch [27/50] train_loss=1.2513 train_MAE=3.329 val_loss=9.0701 val_MAE=12.944
+Epoch [28/50] train_loss=1.2324 train_MAE=3.280 val_loss=9.5114 val_MAE=13.360
+Epoch [29/50] train_loss=1.1995 train_MAE=3.216 val_loss=8.0616 val_MAE=11.851
+Epoch [30/50] train_loss=1.1387 train_MAE=3.125 val_loss=8.9579 val_MAE=12.732
+Epoch [31/50] train_loss=1.1547 train_MAE=3.143 val_loss=8.3388 val_MAE=12.163
+Epoch [32/50] train_loss=1.1527 train_MAE=3.143 val_loss=8.7150 val_MAE=12.505
+Epoch [33/50] train_loss=1.0986 train_MAE=3.049 val_loss=8.8427 val_MAE=12.639
+Epoch [34/50] train_loss=1.0714 train_MAE=2.991 val_loss=8.7614 val_MAE=12.569
+Epoch [35/50] train_loss=1.0892 train_MAE=3.005 val_loss=8.9663 val_MAE=12.808
+Epoch [36/50] train_loss=0.9994 train_MAE=2.878 val_loss=8.6353 val_MAE=12.478
+Epoch [37/50] train_loss=0.9713 train_MAE=2.840 val_loss=8.9462 val_MAE=12.782
+Epoch [38/50] train_loss=1.0340 train_MAE=2.915 val_loss=8.5591 val_MAE=12.399
+Epoch [39/50] train_loss=0.9749 train_MAE=2.823 val_loss=9.4807 val_MAE=13.378
+Epoch [40/50] train_loss=0.9274 train_MAE=2.745 val_loss=9.0209 val_MAE=12.866
+Epoch [41/50] train_loss=0.9383 train_MAE=2.759 val_loss=8.7889 val_MAE=12.618
+Epoch [42/50] train_loss=0.9830 train_MAE=2.842 val_loss=7.9494 val_MAE=11.804
+Epoch [43/50] train_loss=0.8899 train_MAE=2.677 val_loss=9.1859 val_MAE=13.031
+Epoch [44/50] train_loss=0.8787 train_MAE=2.640 val_loss=9.0215 val_MAE=12.928
+Epoch [45/50] train_loss=0.8824 train_MAE=2.664 val_loss=8.5251 val_MAE=12.303
+Epoch [46/50] train_loss=0.8410 train_MAE=2.592 val_loss=9.1377 val_MAE=13.001
+Epoch [47/50] train_loss=0.8590 train_MAE=2.623 val_loss=9.5181 val_MAE=13.453
+Epoch [48/50] train_loss=0.9595 train_MAE=2.752 val_loss=9.0002 val_MAE=12.836
+Epoch [49/50] train_loss=0.8332 train_MAE=2.571 val_loss=9.1106 val_MAE=12.960
+Epoch [50/50] train_loss=0.8312 train_MAE=2.557 val_loss=9.2775 val_MAE=13.157
+best score=7.9494 (epoch 42) train_MAE=2.842 val_MAE=11.804 baseline_MAE=14.254
+checkpoint: checkpoints/compare_old_1.pt
+
+=== test (/home/morix/loc_old/test): 6128 サンプル ===
+MAE=14.515  RMSE=21.303  R2=0.219  Pearson=0.599
+ACC(5クラス)=0.529  ACC±10=0.505  macro-F1=0.405
+baseline（学習平均を出すだけ）: MAE=18.649  ACC=0.300  → ○ baseline 超え
+予測平均=51.70 / 正解平均=53.67
+
+混同行列（行=正解, 列=予測）
+            0-20   20-40   40-60   60-80  80-100  recall
+    0-20     594      40      62      37       0   0.810
+   20-40      93      89     318     168       0   0.133
+   40-60     128     152     909     648       1   0.495
+   60-80     121      77     662    1634      44   0.644
+  80-100      53      39      60     185      14   0.040
+
+動画                                      n     MAE    ACC  ACC±10  baseline
+--------------------------------------------------------------------------
+1000006458 - H M                      191  12.767  0.539   0.408    21.795
+202606091834                          221  10.178  0.534   0.557     9.571
+202606111845                          129  13.660  0.597   0.504    19.468
+202610171708                          322  13.943  0.388   0.416    13.507
+IMG_7394                              322   8.706  0.661   0.683    16.372
+IMG_7636                              926  24.906  0.397   0.406    21.869
+IMG_7655                             1201  15.419  0.607   0.518    27.308
+IMG_7656                              572  15.400  0.318   0.365    11.350
+rec_20261113_222606                   113  16.531  0.611   0.513    42.633
+rec_20261114_055345                   566  14.535  0.348   0.428    11.893
+rec_20261115_211225                   184   6.484  0.424   0.793     6.962
+rec_20261116_172036                   434   8.184  0.795   0.707    15.999
+rec_20261117_174527                   613   9.459  0.772   0.573    19.802
+rec_20261117_185715                   334  12.499  0.488   0.488    13.225

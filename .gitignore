@@ -19,3 +19,13 @@ client_secret*.json
 
 # LoC 計測中の録画
 LoC/recordings/
+
+# 学習から外した動画・ツールの出力画像（tools/make_loc_samples.py）
+LoC/tools/trash_data/
+LoC/tools/loc_samples/
+LoC/tools/.venv_tools/
+
+# ラベリングのログ（録画の内容の説明が入る）と、アブレーションの完了マーカー
+LoC/tools/**/*labeling*.log
+LoC/tools/**/*relabel*.log
+LoC/tools/**/runs/*.done

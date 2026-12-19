@@ -1,0 +1,56 @@
+train: 18802 窓 / 4742 チャンク（15 フレーム・窓 4 本） / val: 4822 窓 ['IMG_7631', 'IMG_7632', 'IMG_7643', 'IMG_7657', 'rec_20261104_230717', 'rec_20261111_223224', 'rec_20261116_181117', 'rec_20261117_220759']
+backbone=vit seq_len=12 label_smooth=5 train_stages=6 backbone_lr=2e-05 head_lr=0.0002 epochs=8 batch=8 augment=True device=cuda
+学習ラベル平均=54.077 / 平均を出すだけの baseline_MAE=14.254
+
+学習するパラメータ: backbone 10,647,552 / head 556,353 / 593 step/epoch
+Epoch [0/8]（凍結モデルのまま） val_loss=8.2698 val_MAE=12.363
+Epoch [1/8] train_loss=4.8810 train_MAE=8.165 val_loss=7.7046 val_MAE=11.737 (70s) *
+Epoch [2/8] train_loss=4.3698 train_MAE=7.509 val_loss=7.5684 val_MAE=11.630 (68s) *
+Epoch [3/8] train_loss=4.0045 train_MAE=7.101 val_loss=6.6584 val_MAE=10.576 (67s) *
+Epoch [4/8] train_loss=3.6896 train_MAE=6.685 val_loss=6.9880 val_MAE=10.879 (67s)
+Epoch [5/8] train_loss=3.4367 train_MAE=6.354 val_loss=6.7857 val_MAE=10.679 (68s)
+Epoch [6/8] train_loss=3.1729 train_MAE=6.044 val_loss=7.1513 val_MAE=11.084 (67s)
+Epoch [7/8] train_loss=3.0600 train_MAE=5.893 val_loss=7.4139 val_MAE=11.347 (67s)
+Epoch [8/8] train_loss=3.0785 train_MAE=5.890 val_loss=7.4615 val_MAE=11.401 (67s)
+best: epoch 3 val_loss=6.6584 val_MAE=10.576 baseline_MAE=14.254
+特徴を書き出しました: /home/morix/ablation_20261128/feat_vit_finetune_s4
+
+=== test（ファインチューニング後, /mnt/c/Users/morii/develop/Online_Study_Room/LoC/datasets/test）: 6128 サンプル ===
+MAE=13.414  RMSE=18.790  R2=0.392  Pearson=0.633
+ACC(5クラス)=0.541  ACC±10=0.528  macro-F1=0.388
+baseline（学習平均を出すだけ）: MAE=18.649  ACC=0.300  → ○ baseline 超え
+予測平均=55.12 / 正解平均=53.67
+
+混同行列（行=正解, 列=予測）
+            0-20   20-40   40-60   60-80  80-100  recall
+    0-20     303     223     175      32       0   0.413
+   20-40      30     121     387     130       0   0.181
+   40-60      12      79    1167     580       0   0.635
+   60-80      38      62     716    1722       0   0.678
+  80-100       4       4     169     174       0   0.000
+
+動画                                      n     MAE    ACC  ACC±10  baseline
+--------------------------------------------------------------------------
+1000006458 - H M                      191  10.329  0.665   0.534    21.795
+202606091834                          221   7.904  0.534   0.665     9.571
+202606111845                          129  12.286  0.589   0.558    19.468
+202610171708                          322   9.504  0.543   0.593    13.507
+IMG_7394                              322   6.348  0.780   0.770    16.372
+IMG_7636                              926  22.721  0.308   0.219    21.869
+IMG_7655                             1201  16.542  0.512   0.468    27.308
+IMG_7656                              572  11.731  0.446   0.535    11.350
+rec_20261113_222606                   113  11.088  0.761   0.735    42.633
+rec_20261114_055345                   566  13.256  0.595   0.587    11.893
+rec_20261115_211225                   184   5.388  0.364   0.837     6.962
+rec_20261116_172036                   434   7.685  0.802   0.795    15.999
+rec_20261117_174527                   613   9.694  0.742   0.599    19.802
+rec_20261117_185715                   334  15.410  0.353   0.374    13.225
+
+test の比較              mae           rmse             r2        pearson            acc        acc_tol       macro_f1
+凍結（--init）         13.426         18.038          0.440          0.680          0.524          0.511          0.406
+ファインチューニング         13.414         18.790          0.392          0.633          0.541          0.528          0.388
+
+在席判定器を学習し直しました（46 本）
+  test（ファインチューニング後の特徴）: acc=0.900 不在の検出率=0.574 在席→不在の誤り=0.040 (n=3075, 不在=477)
+
+checkpoint: /home/morix/ablation_20261128/ckpt/vit_finetune_s4.pt

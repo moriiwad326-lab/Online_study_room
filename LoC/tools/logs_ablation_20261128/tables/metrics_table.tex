@@ -1,0 +1,21 @@
+% 表1（table1_*.pdf）の評価指標の説明表。XeLaTeX でコンパイルする。
+\documentclass[xelatex,a4paper,landscape,ja=standard]{bxjsarticle}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[active,tightpage]{preview}
+\setlength{\PreviewBorder}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+\pagestyle{empty}
+\begin{document}
+\begin{preview}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{148mm}}
+\toprule
+Loss & テストデータにおける予測値と正解値の差の絶対値の平均（test MAE）。\newline 常に平均値を出力する予測器（ベースライン）では18.65。 \\
+ACC & 誤差が10点以内に収まったサンプルの割合。 \\
+F1 & LoCを5段階に分け、段階ごとに求めたF1スコアの平均（macro-F1）。誤検出と見逃しの両方を反映する指標。 \\
+\bottomrule
+\end{tabular}
+\end{preview}
+\end{document}

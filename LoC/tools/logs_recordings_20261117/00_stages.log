@@ -1,0 +1,8 @@
+STAGE 2026-11-18 05:09:31 forward start
+STAGE 2026-11-18 05:16:32 forward done (exit 0)
+STAGE 2026-11-18 05:16:32 try_forward start
+STAGE 2026-11-18 05:16:39 try_forward done (exit 0)
+STAGE 2026-11-18 05:16:39 train start
+STAGE 2026-11-18 05:19:03 train done (exit 0)
+STAGE 2026-11-18 07:11:27 train (recomposed, mixed val) start
+STAGE 2026-11-18 07:13:53 train (recomposed, mixed val) done (exit 0)
