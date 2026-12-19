@@ -38,21 +38,22 @@ LoC/
 ├── server.py                   # Onsta 用の推論サーバー（WebSocket。複数接続を同時に計測）
 ├── recorder.py                 # 計測中の映像と推定値を recordings/ に保存
 ├── terminal_monitor.py         # ターミナルでのライブ表示（ASCII プレビュー + ゲージ）
-├── MediaPipe_Hands.sample.py   # MediaPipe Hands の Webカメラ手検出デモ
 ├── requirements.txt
 │
 ├── ConvNeXT/
-│   ├── image_feature_extractor.py # ImageFeatureExtractor（分類ヘッドなし・768次元）、ファインチューニング用の backbone
-│   ├── tiny_model.py           # 1000クラスの生ロジットを出す旧PoC
-│   └── finetune.py             # 料理画像256クラス分類の旧PoC（LoC とは無関係。上の LoC/finetune.py とは別物）
+│   └── image_feature_extractor.py # ImageFeatureExtractor（分類ヘッドなし・768次元）、ファインチューニング用の backbone
 ├── MediaPipe_Hands/
 │   └── hand_feature_extractor.py # HandFeatureExtractor（162次元の手特徴）
 ├── LSTM/
-│   ├── LSTM.py                 # SimpleLSTM（core.py が使う）。サイン波PoCは make_sine_dataset() に隔離
-│   └── LSTM_train.py           # サイン波PoCの学習ループ
+│   └── LSTM.py                 # SimpleLSTM（core.py が使う）。サイン波PoCは make_sine_dataset() に隔離
 ├── MLP/
-│   ├── projection.py           # ProjectionMLP（Linear+LayerNorm+GELU+Dropout。③④）
-│   └── MLP_classifier*.py      # 2値分類の旧PoC
+│   └── projection.py           # ProjectionMLP（Linear+LayerNorm+GELU+Dropout。③④）
+│
+├── poc/                        # 旧PoC（LoC 本体からは使わない）
+│   ├── MediaPipe_Hands.sample.py # MediaPipe Hands の Webカメラ手検出デモ
+│   ├── LSTM_train.py           # サイン波PoCの学習ループ
+│   ├── MLP_classifier*.py      # 2値分類
+│   └── ConvNeXT/               # tiny_model.py（1000クラスの生ロジット）・finetune.py（料理画像256クラス分類）
 │
 ├── tools/                      # データ作成パイプライン
 │   ├── convert_frame_from_video.py # 動画 → 秒間隔のフレーム画像（回転メタデータを反映して正立）
@@ -448,7 +449,7 @@ python LoC/tools/try_forward.py --frames LoC/datasets/test/<動画名> --checkpo
 ```bash
 python LoC/ConvNeXT/image_feature_extractor.py <画像> --output feature.npy        # 768次元
 python LoC/MediaPipe_Hands/hand_feature_extractor.py <画像> --output features.npy  # 162次元（単一画像では速度は0）
-python LoC/MediaPipe_Hands.sample.py                                               # 手検出デモ（q / Esc で終了）
+python LoC/poc/MediaPipe_Hands.sample.py                                           # 手検出デモ（q / Esc で終了）
 ```
 
 ## テスト
@@ -534,7 +535,7 @@ pytest tests
 
 ### 旧PoC
 
-`ConvNeXT/tiny_model.py`・`ConvNeXT/finetune.py`（料理画像の分類）・`LSTM/LSTM_train.py`・`MLP/MLP_classifier*.py` は、参考用に残している旧PoCで、LoC モデルからは使っていません。
+`poc/` の `ConvNeXT/tiny_model.py`・`ConvNeXT/finetune.py`（料理画像の分類）・`LSTM_train.py`・`MLP_classifier*.py`・`MediaPipe_Hands.sample.py` は、参考用に残している旧PoCで、LoC モデルからは使っていません。
 
 ## 技術選定メモ
 

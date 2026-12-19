@@ -1,4 +1,9 @@
-from LSTM import SimpleLSTM, make_sine_dataset, input_size, hidden_size, num_layers, output_size
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # LoC/
+
+from LSTM.LSTM import SimpleLSTM, make_sine_dataset, input_size, hidden_size, num_layers, output_size
 import torch
 import torch.nn as nn
 import numpy as np

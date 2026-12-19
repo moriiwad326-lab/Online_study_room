@@ -1,6 +1,6 @@
 """LoCモデルの枝ごとに置く射影MLP（アーキテクチャ ③④）。
 
-`MLP_classifier.py` は ReLU + 分類出力の単体PoCであり、集中度回帰の枝で必要な
+`poc/MLP_classifier.py` は ReLU + 分類出力の単体PoCであり、集中度回帰の枝で必要な
 「Linear + LayerNorm + GELU (+ Dropout)」の構成とは異なるため、射影専用のブロックを
 ここに分けて定義する。ConvNeXtの768次元と MediaPipe Hands の162次元を、それぞれ
 低次元へ圧縮してから concat することで、両モダリティの寄与を対等にするのが目的。

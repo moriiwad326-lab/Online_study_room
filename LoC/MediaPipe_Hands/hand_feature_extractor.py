@@ -1,6 +1,6 @@
 """MediaPipe Hands から手指の姿勢・位置・運動特徴を抽出する。
 
-`MediaPipe_Hands.sample.py` はWebカメラでの可視化デモのみで特徴ベクトルを
+`poc/MediaPipe_Hands.sample.py` はWebカメラでの可視化デモのみで特徴ベクトルを
 返す関数を持たないため、LoCパイプライン（core.py）から呼び出せる形で
 関数/クラス化したもの。
 
