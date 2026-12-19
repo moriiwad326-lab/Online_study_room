@@ -12,9 +12,9 @@ Web アプリ（`web/`）の一部で、LoC を推定するモデルは別（`..
 - バーコード読み取りに、ブラウザに BarcodeDetector が無いとき（Windows の Chrome など）だけ
   [ZXing](https://github.com/zxing-js/browser) を CDN から読み込む（読み取りを始めたときに初めて読み込む）
 - ハッシュベースの SPA（`#/timeline` など）
-- ログインは Google アカウントのみで、新規登録は招待制（`../main.py`・`../System/` の API）。ユーザーは SQLite に保存
-- 学習記録・フォロー・通知・メッセージ・招待申請もアプリサーバー（SQLite）に保存
-- 記事・目標などはモック JSON、いいねは `localStorage`
+- ログインは Google アカウントで、新規登録は招待制（`../main.py`・`../System/` の API）。審査・発表用に、ID とパスワードで入るデモ用アカウントも作れる。ユーザーは SQLite に保存
+- 学習記録・いいね・返信・フォロー・通知・メッセージ・招待申請もアプリサーバー（SQLite）に保存
+- 記事・目標などはモック JSON
 
 ---
 
@@ -25,7 +25,7 @@ Web アプリ（`web/`）の一部で、LoC を推定するモデルは別（`..
 
 ### はじめに：Google ログインの設定（最初の1回）
 
-ログインは Google アカウントだけです。先に Google Cloud で OAuth クライアントを作ります。
+普段のログインは Google アカウントで行います（例外は[デモ用アカウント](#デモ用アカウント審査発表用)だけ）。先に Google Cloud で OAuth クライアントを作ります。
 
 1. [Google Cloud Console](https://console.cloud.google.com/) でプロジェクトを作り、OAuth 同意画面を設定する。
    スコープは `openid` と `.../auth/userinfo.email` だけで足ります
@@ -88,7 +88,7 @@ python -m System.admin disable-demo onsta-demo          # ID/パスワードで�
 
 ### パスワード認証だった頃のアカウント
 
-以前のログインID＋パスワードは廃止しました。古い DB は次の起動時（`main.py` か `System.admin` の実行時）に
+以前のログインID＋パスワードによる登録・ログインは廃止しました（いまパスワードで入れるのはデモ用アカウントだけです）。古い DB は次の起動時（`main.py` か `System.admin` の実行時）に
 自動で移行され、**パスワードハッシュと全セッションが削除されます**（元に戻せません）。教材・プロフィールは
 ユーザー ID とともに残りますが、Google アカウントと結び付けるまでログインできません。
 
@@ -165,21 +165,23 @@ ngrok http 8000 --url xxxx.ngrok-free.dev
 
 | ルート | 画面 | 内容 |
 | --- | --- | --- |
-| `#/login` | ログイン | 「Google でログイン」のみ。招待されたアカウントは初回ログインで登録される。未ログインで他の画面を開くとここへ移動 |
+| `#/login` | ログイン | 「Google でログイン」と、折りたたみの「デモ用アカウントでログイン」。招待されたアカウントは初回ログインで登録される。未ログインで他の画面を開くとここへ移動 |
 | `#/setup` | マイページの設定 | 初回ログイン時（プロフィール未保存）だけ表示。ニックネームのみ必須、他は任意 |
 | `#/timeline` | タイムライン | 「いま勉強中」（自分とフォロー中の人のうち LoC 計測中の人：今の LoC・直近5分の推移・教材・継続時間。5秒ごとに更新。相互フォローの人がプレビューを共有していれば、その静止画。押すと拡大）と、自分とフォロー中の人の学習記録（平均LoC＋スパークライン）。タブ：フォロー／目標（目標はモック） |
 | `#/record` | LoC計測 | カテゴリごとの自分の教材一覧（最初は空で追加の案内）、教材を追加、右下に「記録の入力」ボタン。ストップウォッチが動いていれば一番上にその入口 |
 | `#/record/add` | 教材を追加 | バーコード（カメラ読み取り／13桁の手入力 → 書名・表紙を検索）か、独自教材（教材名・画像・カテゴリ）で追加 |
 | `#/input/<教材ID>?tab=manual\|stopwatch` | 記録の入力 | 全画面。手動入力（教材・日時〔現時刻〕・学習時間・メモ → 右上の「記録」）とストップウォッチ（スタート／一時停止／再開・リセット → 右上の「完了」で計った時間を手動入力へ）。ストップウォッチは localStorage に持つので画面を移っても計り続ける |
 | `#/record/<教材ID>` | LoC計測 | カメラプレビューの上に継続時間・現在のLoC・リアルタイム折れ線（区間ごとにLoCの色）を重ねて表示、一時停止／再開／終了、プレビューの共有（相互フォローの人へ静止画）、教材の削除。LoCが0のまま1分（または15未満のまま5分）続くと継続時間を0に戻して止め、30より上に戻ると0から数え直す |
+| `#/posts/<記録ID>` | 投稿 | 学習記録1件の詳細と返信欄。返信は木の形で並び、返信への返信もできる。`?reply=<返信ID>` 付き（通知から）ならその返信まで移動する |
 | `#/report` | レポート | サマリー、週間の積み上げ棒、教材別の円、日別の平均LoC。タブ：記録／自分 |
 | `#/search` | さがす | 検索バー（ニックネームでユーザー検索＋フォロー、自分の教材、記事）、記事一覧 |
 | `#/profile` | プロフィール | 登録教材数、フォロー数、登録した教材（押すと LoC計測。教材を追加）、基本情報、自己紹介、タグ、友だちを招待（申請と結果）、保存データの初期化、ログアウト |
 | `#/users/<ID>` | ユーザー | 公開プロフィール、フォロー／解除、相互フォローならメッセージへ。タブ：記録／教材（押すと自分の教材に登録）／フォロワー／フォロー中 |
-| `#/notifications` | 通知 | フォローされた／招待申請が届いた（管理者）／紹介した申請の結果。開くと既読になる |
+| `#/notifications` | 通知 | フォローされた／いいね・返信が付いた／招待申請が届いた（管理者）／紹介した申請の結果／Onsta の更新のお知らせ。開くと既読になる |
 | `#/messages` | メッセージ | やりとりのある相手（最新メッセージ・未読数）と、メッセージを送れる相互フォローの相手 |
 | `#/messages/<ID>` | メッセージ | 1対1のやりとり。5秒ごとに新着を取得。相互フォローの相手にだけ送れる |
 | `#/admin` | 管理 | 管理者だけ。招待申請の承認・却下。タブ：承認待ち／すべての申請 |
+| `#/help?tab=loc\|updates` | LoC とは？ | LoC の説明と AI の仕組み。タブ：LoC のしくみ／更新情報（`js/version.js` の内容） |
 | `#/profile/edit` | プロフィール編集 | 初回設定と同じフォームで、あとから変更する |
 
 スマホ幅（〜400px）では、左サイドバーが画面下部のタブバーに切り替わります。
@@ -204,6 +206,7 @@ static/
     locClient.js          LoC 取得クライアント（WebSocket）
     cropper.js            画像を正方形に切り抜くモーダル（プロフィール画像）
     charts.js             Chart.js のラッパー＋自前のゲージ・スパークライン
+    version.js            Onsta の版と更新内容（サーバー側の `APP_VERSION` と揃える）
     utils.js              DOM・時刻整形・LoC の色分けなどの小道具
     icons.js              アイコン（すべてインラインSVGで自作）
     pages/
@@ -211,6 +214,7 @@ static/
       login.js  setup.js  profileForm.js（初回設定と編集で共用）
       materialAdd.js（教材の追加。record.js から呼ぶ）
       user.js  notifications.js  messages.js  admin.js
+      post.js（投稿の詳細と返信）  help.js（LoC の説明と更新情報）
       people.js（ユーザーの1行とフォローボタン。さがす・ユーザー・メッセージで共用）
       materialSheet.js（ほかの人の教材の詳細と、自分の教材への登録）
   data/
@@ -223,8 +227,8 @@ static/
 
 - `data/mock.json` … 記事・目標など「サーバーから来るはずのもの」
 - アプリサーバー（`web/System/data/onsta.db`）… アカウント（Google の ID とメールアドレス、管理者フラグ）、招待、招待申請、
-  ログインセッション、プロフィール、カテゴリと教材（画像も）、学習記録、フォロー、通知、メッセージ
-- `localStorage`（キー `onsta.v1.u<ユーザーID>`）… いいね（ユーザーごと。相手には届かない）
+  ログインセッション、プロフィール、カテゴリと教材（画像も）、プロフィール画像、学習記録、いいね、返信、フォロー、通知、メッセージ
+- `localStorage`（キー `onsta.v1.u<ユーザーID>`）… 以前の版の学習記録が残っていれば移行に使う。ストップウォッチの状態と、選んだカメラの向きも `localStorage` に持つ
 
 学習記録は以前 `localStorage` に保存していました。ログインしたときに残っていればサーバーへ一度だけ移し、移せたら
 `localStorage` からは消します（ブラウザ側の ID で重複を弾くので、何度送っても増えません）。
@@ -258,10 +262,12 @@ static/
 | `GET` | `/api/auth/me` | ログイン中のユーザー。未ログインなら 401 |
 | `GET` | `/api/auth/google/start` | Google の同意画面へリダイレクトする |
 | `GET` | `/api/auth/google/callback` | Google からの戻り先。成功すると `/` へ、失敗すると `/#/login?error=<コード>` へリダイレクトする |
+| `POST` | `/api/auth/demo-login` | `{loginId, password}` デモ用アカウントでログインする |
 | `POST` | `/api/auth/logout` | ログアウト（Google 自体からはログアウトしない） |
 | `PUT` | `/api/me/profile` | `{profile}` を保存（初回設定・編集とも）。保存すると `profileCompleted` が true になる |
+| `PUT` / `DELETE` | `/api/me/avatar` | `{image}`（data URL）でプロフィール画像を変える／やめる（色の丸に戻す） |
 
-- ユーザーは `{ id, email, profileCompleted, profile }` の形で返る。`email` は本人にだけ見せる
+- ユーザーは `{ id, email, profileCompleted, isAdmin, profile }` の形で返る。`email` は本人にだけ見せる
 - エラーは `{ "error": "画面に出せるメッセージ", "field": "nickname" など | null }`
 - `error` のコード：`cancelled`（同意画面でキャンセル）／`expired`（期限切れ・別のブラウザからの戻り）／
   `unverified`（メール未確認の Google アカウント）／`not_invited`（招待なし）／`failed`（その他。詳細はサーバーのログ）
@@ -270,13 +276,13 @@ static/
 
 セキュリティまわり：
 
-- パスワードは持たない。本人確認は Google に任せ、OpenID Connect の認可コードフロー（PKCE・state・nonce つき）を
+- 普通のユーザーのパスワードは持たない（デモ用アカウントだけは、scrypt でハッシュしたものを DB に持つ）。本人確認は Google に任せ、OpenID Connect の認可コードフロー（PKCE・state・nonce つき）を
   サーバー側で行う。要求するスコープは `openid email` だけで、アクセストークンは保存しない
 - state は1回限り（10分で失効）で、ログインを始めたブラウザの Cookie とも照合する（他人のコードを踏ませる攻撃を防ぐ）
 - ID トークンは iss・aud・exp・nonce・`email_verified` を検証する。署名の検証は、TLS 越しにトークンエンドポイントから
   直接受け取るので省略している（OpenID Connect Core 3.1.3.7）
 - 本人の識別はメールアドレスではなく Google の `sub` で行う（メールアドレスは変わったり再利用されたりする）
-- 招待は1回使うと消える。招待の操作は CLI からだけで、Web に管理用の API は無い
+- 招待は1回使うと消える。直接の招待と管理者の任命は CLI からだけ。Web では、管理者が招待申請を承認・却下できる
 - セッションは `HttpOnly; SameSite=Lax` の Cookie（30日）。DB にはトークンの SHA-256 だけを保存。ログインのたびに作り直す
 - 書き込み系は `Content-Type: application/json` 必須（他サイトのフォームから送らせない）
 - 公開 URL が `https` なら Cookie に `Secure` を付ける（`--public-url` か環境変数 `ONSTA_PUBLIC_URL`）。
@@ -304,7 +310,7 @@ static/
   使うときは `python main.py --google-books-key <キー>` か環境変数 `GOOGLE_BOOKS_API_KEY` でキーを渡す
 - openBD は書名は取れても表紙が無い本が多い。そのときは追加画面で画像を選んでもらう
 
-### 学習記録・フォロー・通知・メッセージ・招待申請
+### 学習記録・いいね・返信・フォロー・通知・メッセージ・招待申請
 
 | メソッド | パス | 内容 |
 | --- | --- | --- |
@@ -312,6 +318,11 @@ static/
 | `POST` | `/api/records` | `{materialId, durationMin, memo?, locSeries?, source?, createdAt?}` で記録を追加（自分の教材だけ。source は camera / stopwatch / manual、createdAt は勉強した日時で未来は不可） |
 | `POST` | `/api/records/import` | `{records}` localStorage に残っていた記録を取り込む → `{imported, skipped}` |
 | `DELETE` | `/api/records` | 自分の学習記録をすべて消す |
+| `GET` / `DELETE` | `/api/records/<id>` | 記録（投稿）1件を取得／自分の記録を1件消す |
+| `PUT` / `DELETE` | `/api/records/<id>/like` | いいねする／やめる → `{likeCount, liked}` |
+| `GET` | `/api/records/<id>/replies` | 投稿への返信（古い順。`parentId` で木になる） |
+| `POST` | `/api/records/<id>/replies` | `{body, parentId?}`（500文字まで）で返信する |
+| `DELETE` | `/api/replies/<id>` | 返信を消す（書いた本人か投稿者） |
 | `GET` | `/api/timeline` | 自分とフォロー中の人の学習記録（最大100件） |
 | `GET` | `/api/live` | 自分とフォロー中の人の、いま続いている LoC 計測 |
 | `PUT` | `/api/live` | `{materialId, status, elapsedSec, loc, recent, preview?}` 計測中の今の状態（計測画面が約5秒ごとに送る）。`preview` は共有するカメラの静止画（JPEG の data URL、200KB まで）。無ければ共有をやめたことになる |
@@ -319,6 +330,8 @@ static/
 | `GET` | `/api/live/<ID>/preview` | 共有中のプレビューの静止画（JPEG そのもの）。本人と相互フォローの人だけ（それ以外は 404）。`GET /api/live` の各計測の `previewAt`（見られるときだけ時刻、なければ null）を URL に付けて取る |
 | `GET` | `/api/users?q=<文字>` | ニックネームの部分一致でユーザーを探す（自分・初回設定前の人は出ない） |
 | `GET` | `/api/users/<id>` | 公開プロフィール＋`followerCount`/`followingCount`＋`isMe`/`isFollowing`/`followsMe`/`canMessage` |
+| `GET` | `/api/users/<id>/avatar` | プロフィール画像（画像そのもの） |
+| `GET` | `/api/featured-users` | 初回設定でフォローを勧める運営アカウント |
 | `GET` | `/api/users/<id>/records` | その人の学習記録（最大50件） |
 | `GET` | `/api/users/<id>/materials` | その人の教材（カテゴリ名・色・ISBN つき。画像はフォロー中の人の教材だけ） |
 | `GET` | `/api/users/<id>/followers`・`/following` | フォロワー・フォロー中 |
@@ -337,7 +350,7 @@ static/
 - 本人の申請の引換券：招待されていない Google アカウントでログインの戻りに来たとき、Google が確認したメールアドレスを
   DB に30分だけ置き、そのトークンを `onsta_apply` Cookie（`Path=/api/apply`・HttpOnly）で渡す。申請に使うと消える
 - 同じメールアドレスの承認待ちの申請は1つだけ。登録済み・招待済みのアドレスは申請できない
-- 通知の種類：`follow`／`invite_request`（管理者あて）／`invite_approved`・`invite_rejected`（紹介した人あて）
+- 通知の種類：`follow`／`like`／`reply`／`announcement`（更新のお知らせ）／`invite_request`（管理者あて）／`invite_approved`・`invite_rejected`（紹介した人あて）
 
 テスト（`web/` で）：`python -m pytest System/tests`
 
@@ -362,7 +375,7 @@ static/
 ```
 
 - `image` は `data:image/jpeg;base64,` のヘッダを除いた本体のみ
-- 既定では横幅 320px・品質 0.6 の JPEG に縮小して送る
+- 既定では横幅 640px・品質 0.8 の JPEG に縮小して送る
 
 **サーバー → フロント**
 
@@ -371,7 +384,7 @@ static/
 ```
 
 ```json
-{ "type": "warmup", "timestamp": 1758512345900, "remaining": 12, "total": 20, "seconds": 60 }
+{ "type": "warmup", "timestamp": 1758512345900, "remaining": 12, "total": 12, "seconds": 60 }
 ```
 
 - `warmup` … モデルは直近12サンプル（5秒間隔＝約60秒ぶん）がたまるまで LoC を出せないので、その間の進み具合
