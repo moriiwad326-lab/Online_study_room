@@ -21,9 +21,9 @@ Onsta では、勉強中の手元をカメラで写すと、AI がその映像�
 
 ```mermaid
 flowchart LR
-    B["ブラウザ\n(static/ のフロント)"]
-    A["アプリサーバー\nmain.py + System/\n:8000"]
-    DB[("SQLite\nSystem/data/onsta.db")]
+    B["ブラウザ\n(web/static/ のフロント)"]
+    A["アプリサーバー\nweb/main.py + web/System/\n:8000"]
+    DB[("SQLite\nweb/System/data/onsta.db")]
     G["Google\n(OpenID Connect)"]
     L["推論サーバー\nLoC/server.py\n:8765 (GPU)"]
     R[("録画\nLoC/recordings/")]
@@ -39,40 +39,45 @@ flowchart LR
 
 | 部分 | 場所 | 役割 |
 |---|---|---|
-| フロントエンド | `static/` | HTML / CSS / Vanilla JS のハッシュ SPA（ビルドなし）。カメラ映像を推論サーバーへ送り、LoC を重ねて表示する。詳細は [static/README.md](static/README.md) |
-| アプリサーバー | `main.py`, `System/` | フロントの配信と JSON API。Google ログイン（招待制）、教材・学習記録・フォロー・通知・メッセージ・いいね・返信・「いま勉強中」・招待申請。**Python 標準ライブラリだけ**で動き、データは SQLite に保存する。`/loc` の WebSocket を推論サーバーへ中継するので、公開するのは 8000 番だけでよい |
+| フロントエンド | `web/static/` | HTML / CSS / Vanilla JS のハッシュ SPA（ビルドなし）。カメラ映像を推論サーバーへ送り、LoC を重ねて表示する。詳細は [web/static/README.md](web/static/README.md) |
+| アプリサーバー | `web/main.py`, `web/System/` | フロントの配信と JSON API。Google ログイン（招待制）、教材・学習記録・フォロー・通知・メッセージ・いいね・返信・「いま勉強中」・招待申請。**Python 標準ライブラリだけ**で動き、データは SQLite に保存する。`/loc` の WebSocket を推論サーバーへ中継するので、公開するのは 8000 番だけでよい |
 | LoC モデル | `LoC/` | ConvNeXt-Tiny + MediaPipe Hands + LSTM の集中度回帰モデル、VLM（qwen3.5）による学習データの自動ラベリング、学習・評価、推論サーバー。詳細は [LoC/README.md](LoC/README.md) |
 
 推論サーバーが動いていなくても、アプリは「推論サーバーに接続できませんでした」と表示して、LoC なしで学習時間だけを計ります。
 
 ## リポジトリ構成
 
+`web/`（アプリ）と `LoC/`（推論）は互いのコードを import せず、`/loc` の WebSocket だけでつながります。
+
 ```
 Online_Study_Room/
-├── main.py                 # アプリサーバーの起動スクリプト（http://localhost:8000/）
-├── System/                 # アプリサーバー本体
-│   ├── server.py           # HTTP サーバー・API のルーティング・/loc の中継
-│   ├── auth.py             # アカウントとセッション（Cookie。DB には SHA-256 のみ保存）
-│   ├── google_oauth.py     # Google ログイン（認可コードフロー + PKCE）
-│   ├── invites.py          # 招待申請（本人の申請・紹介）
-│   ├── admin.py            # 招待・管理者を操作する CLI（python -m System.admin）
-│   ├── materials.py        # 教材とカテゴリ（画像は BLOB）
-│   ├── books.py            # バーコード（ISBN）から書名・表紙を検索（openBD → Google Books）
-│   ├── records.py          # 学習記録（LoC計測・ストップウォッチ・手動入力）
-│   ├── posts.py            # いいね・返信
-│   ├── social.py           # フォロー・通知・メッセージ
-│   ├── live.py             # 「いま勉強中」とプレビューの共有
-│   ├── announcements.py    # 版（APP_VERSION）と更新のお知らせ
-│   ├── db.py               # SQLite の接続
-│   ├── tests/              # pytest
-│   └── data/               # (git 管理外) onsta.db
-├── static/                 # フロントエンド（index.html, css/, js/, js/pages/）
-└── LoC/                    # 集中度推定モデル（構成は LoC/README.md）
+├── web/                    # Web アプリ（画面・API。標準ライブラリだけで動く）
+│   ├── main.py             # 起動スクリプト（http://localhost:8000/）
+│   ├── System/             # アプリサーバー本体
+│   │   ├── server.py           # HTTP サーバー・API のルーティング・/loc の中継
+│   │   ├── auth.py             # アカウントとセッション（Cookie。DB には SHA-256 のみ保存）
+│   │   ├── google_oauth.py     # Google ログイン（認可コードフロー + PKCE）
+│   │   ├── invites.py          # 招待申請（本人の申請・紹介）
+│   │   ├── admin.py            # 招待・管理者を操作する CLI（python -m System.admin）
+│   │   ├── materials.py        # 教材とカテゴリ（画像は BLOB）
+│   │   ├── books.py            # バーコード（ISBN）から書名・表紙を検索（openBD → Google Books）
+│   │   ├── records.py          # 学習記録（LoC計測・ストップウォッチ・手動入力）
+│   │   ├── posts.py            # いいね・返信
+│   │   ├── social.py           # フォロー・通知・メッセージ
+│   │   ├── live.py             # 「いま勉強中」とプレビューの共有
+│   │   ├── announcements.py    # 版（APP_VERSION）と更新のお知らせ
+│   │   ├── db.py               # SQLite の接続
+│   │   ├── tests/              # pytest
+│   │   └── data/               # (git 管理外) onsta.db
+│   └── static/             # フロントエンド（index.html, css/, js/, js/pages/）
+├── LoC/                    # 集中度推定モデルと推論サーバー（構成は LoC/README.md）
+├── docs/images/            # 図
+└── main.py                 # web/main.py を呼ぶだけの入口（本番の systemd が使う）
 ```
 
 ## 主な機能
 
-画面ごとの詳細は [static/README.md の画面一覧](static/README.md#画面一覧) を参照してください。
+画面ごとの詳細は [web/static/README.md の画面一覧](web/static/README.md#画面一覧) を参照してください。
 
 - **LoC計測**: 教材を選んでカメラを向けると、継続時間・現在の LoC・推移の折れ線をプレビューに重ねて表示します。最初の LoC が出るまで約60秒。前面・背面（超広角も）のカメラを選べます。カメラは**机の真上〜斜め上から手元を写す**向きにします（学習データと同じ画角）。
 - **ほかの記録の仕方**: ストップウォッチと手動入力（日時を選べる）。
@@ -84,11 +89,12 @@ Online_Study_Room/
 
 ## 起動方法
 
-手順の詳細（Google Cloud での OAuth クライアントの作り方、招待、ngrok でのスマホからの利用）は [static/README.md](static/README.md#起動方法windows--powershell) にあります。ここでは最小限だけ書きます。
+手順の詳細（Google Cloud での OAuth クライアントの作り方、招待、ngrok でのスマホからの利用）は [web/static/README.md](web/static/README.md#起動方法windows--powershell) にあります。ここでは最小限だけ書きます。
 
 ### 1. アプリサーバー
 
 ```powershell
+cd web
 $env:GOOGLE_CLIENT_ID = "xxxx.apps.googleusercontent.com"
 $env:GOOGLE_CLIENT_SECRET = "GOCSPX-xxxx"
 
@@ -105,10 +111,11 @@ python -m System.admin grant-admin 1          # 管理者にする（Web で招�
 ### 2. 推論サーバー（LoC を出す場合）
 
 ```powershell
+# 別のターミナルで、リポジトリ直下から
 cd LoC
 pip install -r requirements.txt      # torch / transformers / mediapipe / websockets など（Python 3.11 系）
 cd ..
-LoC\.venv\Scripts\python.exe LoC\server.py --no-static
+LoC\.venv\Scripts\python.exe LoC\server.py
 ```
 
 - 学習済みの重み `LoC/checkpoints/loc_model.pt` と在席判定器 `LoC/checkpoints/presence.pt` が必要です（git 管理外）。作り方は [LoC/README.md](LoC/README.md#使い方)。
@@ -123,15 +130,15 @@ LoC\.venv\Scripts\python.exe LoC\server.py --no-static
 
 本番は2台に分かれ、どちらも systemd のサービスとして常駐しています（手で起動しない）。
 
-- **アプリサーバー**: クラウドの Linux サーバーで `main.py` を動かし、前段の Caddy が HTTPS を終端して `127.0.0.1:8000` へリバースプロキシします。Google のクライアント情報と公開 URL は環境ファイルで渡します。デプロイは `git pull` → サービスの再起動。
-- **推論サーバー**: GPU のある PC（WSL）で `LoC/server.py --no-static` を動かします。アプリサーバーとは VPN（Tailscale）でつなぎ、`main.py --loc-upstream <推論サーバーのホスト>:8765` で中継先を指定します。
+- **アプリサーバー**: クラウドの Linux サーバーで直下の `main.py`（`web/main.py` を呼ぶだけの入口）を動かし、前段の Caddy が HTTPS を終端して `127.0.0.1:8000` へリバースプロキシします。Google のクライアント情報と公開 URL は環境ファイルで渡します。デプロイは `git pull` → サービスの再起動。
+- **推論サーバー**: GPU のある PC（WSL）で `LoC/server.py` を動かします。アプリサーバーとは VPN（Tailscale）でつなぎ、`main.py --loc-upstream <推論サーバーのホスト>:8765` で中継先を指定します。
 - 重み（`.pt`）は git 管理外なので、新しい重みは推論サーバーの `LoC/checkpoints/` に直接置き換えてからサービスを再起動します。
 
 ## テスト
 
 ```bash
-python -m pytest System     # アプリサーバー（194件）
-cd LoC && pytest tests      # LoC（119件。LoC/ では tests を指定する）
+(cd web && python -m pytest System)   # アプリサーバー
+(cd LoC && pytest tests)              # LoC（LoC/ では tests を指定する）
 ```
 
 アプリサーバーのテストは、認証・Google ログイン・招待・教材・記録・いいね/返信・フォロー/通知/メッセージ・「いま勉強中」・`/loc` の中継・ver1.2 / 1.3 の機能を、実際に HTTP サーバーを立てて検証します。LoC のテストの内訳は [LoC/README.md](LoC/README.md#テスト) を参照してください。
@@ -140,7 +147,7 @@ cd LoC && pytest tests      # LoC（119件。LoC/ では tests を指定する�
 
 2026-11-28 時点。
 
-- **アプリ**: ver1.3 を本番で運用中。記事・目標の画面はまだモック（`static/data/mock.json`）です。
+- **アプリ**: ver1.3 を本番で運用中。記事・目標の画面はまだモック（`web/static/data/mock.json`）です。
 - **LoC の精度**: test 14本で MAE **13.46**（学習ラベルの平均を出すだけの baseline は 18.65）、5段階の正解率 0.538。ver1.3 で、サーバーに録画された約15時間ぶんの計測映像を学習に加えました。
 - **アブレーション**（11/28, 各条件3シード）: test MAE はフル構成で 14.02 でした。ConvNeXt の画像特徴を外すと +2.1、手の特徴を外すと +1.2、過去のフレームを使わないと +1.2、ConvNeXt を小型 CNN に置き換えると +1.9 悪化します。どの要素も効いていて、最も大きいのは事前学習済みの画像特徴です。
 - **LoC の実験中の作業**（未コミット）: ConvNeXt の後半ステージまで含めたファインチューニング（`LoC/training/finetune.py`）。3シードすべてで凍結モデルより良くなりました（平均 −0.62 ± 0.48）。ただし在席判定の不在の検出率が下がるため、本番には入れていません。
@@ -156,4 +163,4 @@ cd LoC && pytest tests      # LoC（119件。LoC/ では tests を指定する�
 | 1.1 | プロフィール画像、返信、いいねの通知、投稿の削除、「？」ページでの LoC の説明 |
 | 1.0 | 公開（Google ログイン・招待制、教材、LoC計測、タイムライン、フォロー・通知・メッセージ） |
 
-アプリ内の更新情報は `static/js/version.js`、サーバー側の版は `System/announcements.py` の `APP_VERSION` にあり、版を上げるときは両方を変えます。
+アプリ内の更新情報は `web/static/js/version.js`、サーバー側の版は `web/System/announcements.py` の `APP_VERSION` にあり、版を上げるときは両方を変えます。

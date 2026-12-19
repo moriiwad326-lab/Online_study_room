@@ -12,7 +12,9 @@ LoC/checkpoints/
 LoC/cache/
 
 # アプリのユーザーDB
-System/data/
+web/System/data/
+# web/ に分ける前の置き場所（移していない環境に残っている DB を守る）
+/System/data/
 
 # Google Cloud からダウンロードした OAuth クライアントの設定（シークレット入り）
 client_secret*.json

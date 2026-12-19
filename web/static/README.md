@@ -4,8 +4,8 @@
 
 Onsta の特徴は、勉強中の手の動きをカメラでとらえて
 **LoC（Level of Concentration：集中度、0〜100）** を推定し、リアルタイムに表示すること。
-このリポジトリはフロントエンドだけで、LoC を推定するモデルは別（`../LoC/`）で動かす想定です。
-`../LoC/server.py` を起動すると学習済みモデルの LoC が表示されます。起動していなければ「推論サーバーに接続できませんでした」と表示し、LoC なしで学習時間だけを計ります（モックの LoC は ver1.2 で廃止）。
+Web アプリ（`web/`）の一部で、LoC を推定するモデルは別（`../../LoC/`）で動かします。
+`../../LoC/server.py` を起動すると学習済みモデルの LoC が表示されます。起動していなければ「推論サーバーに接続できませんでした」と表示し、LoC なしで学習時間だけを計ります（モックの LoC は ver1.2 で廃止）。
 
 - HTML / CSS / Vanilla JavaScript のみ（React などのフレームワーク・ビルドツールなし）
 - グラフ描画のみ [Chart.js](https://www.chartjs.org/) を CDN から読み込み
@@ -59,6 +59,8 @@ Onsta の特徴は、勉強中の手の動きをカメラでとらえて
 
 承認してもメールは送られません。申請した人（紹介なら紹介した人に通知が届きます）に伝えてください。
 
+`python -m System.admin` は `web/` で実行します。
+
 ```powershell
 python -m System.admin invite someone@gmail.com   # 招待する（1回使うと消える）
 python -m System.admin uninvite someone@gmail.com # 未使用の招待を取り消す
@@ -104,19 +106,18 @@ python -m System.admin invite someone@gmail.com --user 2   # ID 2 の旧アカ�
 **アプリサーバー**（フロントの配信＋ログイン API）を起動します。ログインに必要なので必ず起動してください。
 
 ```powershell
-cd C:\Users\morii\develop\Online_Study_Room
+cd C:\Users\morii\develop\Online_Study_Room\web
 python main.py
 ```
 
 ブラウザで <http://localhost:8000/> を開き、「Google でログイン」を押します。
-ユーザー情報は `System/data/onsta.db`（git 管理外）に保存されます。
+ユーザー情報は `web/System/data/onsta.db`（git 管理外）に保存されます。
 
-**学習済みモデルで LoC も出す場合**は、もう1つのターミナルで推論サーバーを
-フロント配信なし（`--no-static`。8000番はアプリサーバーが使うため）で起動します。
+**学習済みモデルで LoC も出す場合**は、もう1つのターミナルで推論サーバーを起動します。
 
 ```powershell
 cd C:\Users\morii\develop\Online_Study_Room
-LoC\.venv\Scripts\python.exe LoC\server.py --no-static
+LoC\.venv\Scripts\python.exe LoC\server.py
 ```
 
 「記録する」→（最初は「教材を追加」）→ 教材 → 「LoC計測を開始」。最初の LoC が出るまで約60秒かかります（その間は「準備中 n/12」と表示）。
@@ -138,11 +139,12 @@ Google ログインの戻り先は事前登録が必要なので、URL が変わ
 Google Cloud の「承認済みのリダイレクト URI」に `https://xxxx.ngrok-free.dev/api/auth/google/callback` も追加します。
 
 ```powershell
+# すべてリポジトリ直下で実行する
 # ターミナル1：アプリサーバー（https の公開 URL を渡すと Cookie に Secure も付く）
-.\.venv\Scripts\python.exe main.py --public-url https://xxxx.ngrok-free.dev
+.\.venv\Scripts\python.exe web\main.py --public-url https://xxxx.ngrok-free.dev
 
 # ターミナル2：推論サーバー（LoC を出す場合）
-.\.venv\Scripts\python.exe LoC\server.py --no-static
+.\.venv\Scripts\python.exe LoC\server.py
 
 # ターミナル3：公開
 ngrok http 8000 --url xxxx.ngrok-free.dev
@@ -220,7 +222,7 @@ static/
 ### データの持ち方
 
 - `data/mock.json` … 記事・目標など「サーバーから来るはずのもの」
-- アプリサーバー（`System/data/onsta.db`）… アカウント（Google の ID とメールアドレス、管理者フラグ）、招待、招待申請、
+- アプリサーバー（`web/System/data/onsta.db`）… アカウント（Google の ID とメールアドレス、管理者フラグ）、招待、招待申請、
   ログインセッション、プロフィール、カテゴリと教材（画像も）、学習記録、フォロー、通知、メッセージ
 - `localStorage`（キー `onsta.v1.u<ユーザーID>`）… いいね（ユーザーごと。相手には届かない）
 
@@ -337,7 +339,7 @@ static/
 - 同じメールアドレスの承認待ちの申請は1つだけ。登録済み・招待済みのアドレスは申請できない
 - 通知の種類：`follow`／`invite_request`（管理者あて）／`invite_approved`・`invite_rejected`（紹介した人あて）
 
-テスト：`python -m pytest System/tests`
+テスト（`web/` で）：`python -m pytest System/tests`
 
 ---
 
@@ -377,7 +379,7 @@ static/
 - `loc` は 0〜100 の数値
 - `type` が `loc` 以外のメッセージ、JSON でないメッセージは無視される
 
-> サーバーは `../LoC/server.py`。モデルはフロントと同じ 0〜100 の LoC を出すので、そのまま（小数第1位に丸めて）返します。
+> サーバーは `../../LoC/server.py`。モデルはフロントと同じ 0〜100 の LoC を出すので、そのまま（小数第1位に丸めて）返します。
 > 送られてきたフレームのうち推論に使うのは、`timestamp` で5秒（学習時の `--rate`）おきの1枚だけです。
 > そのため `LOC_CONFIG.fps` は 0.2 以上なら何でもよく、LoC が届くのも5秒ごとです。
 

@@ -57,7 +57,7 @@ function serverNotice() {
   if (store.isAuthAvailable()) return "";
   return `
     <div class="notice notice--warn" style="margin-bottom:14px">
-      ログイン用のサーバーに接続できません。プロジェクトのフォルダで
+      ログイン用のサーバーに接続できません。プロジェクトの web フォルダで
       <code>python main.py</code> を起動し、<code>http://localhost:8000/</code> を開いてください。
     </div>`;
 }

@@ -9,7 +9,6 @@ from __future__ import annotations
 from pathlib import Path
 
 LOC_ROOT = Path(__file__).resolve().parent
-REPO_ROOT = LOC_ROOT.parent
 
 CHECKPOINTS_DIR = LOC_ROOT / "checkpoints"
 DEFAULT_CHECKPOINT = CHECKPOINTS_DIR / "loc_model.pt"
@@ -23,4 +22,3 @@ DEFAULT_TEST_DIR = DATASETS_ROOT / "test"
 
 DEFAULT_EXPORT_DIR = LOC_ROOT / "cache" / "features_ft"
 DEFAULT_RECORD_ROOT = LOC_ROOT / "recordings"
-DEFAULT_STATIC_DIR = REPO_ROOT / "static"

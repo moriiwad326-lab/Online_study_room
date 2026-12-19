@@ -426,14 +426,13 @@ python LoC/training/finetune.py --cache-dir ~/loc_cache/frames --export-dir ~/lo
 **Onsta から使う（推論サーバー）**
 
 ```bash
-python LoC/server.py --no-static    # ws://localhost:8765/loc。アプリサーバー（main.py）が /loc を中継する
-python LoC/server.py                # フロントも http://localhost:8000/ で配信（ログインなしの単体確認用）
+python LoC/server.py    # ws://localhost:8765/loc。画面の配信と /loc の中継は Web アプリ（web/main.py）が行う
 ```
 
 - フロントは約5fpsでフレームを送り、サーバーは撮影時刻で `--interval` 秒（既定5。学習時の `--rate` と揃える）ごとに1枚を推論に使います。最初の LoC が出るまで約60秒（`warmup` メッセージで残りを返す）。
 - 複数の接続を同時に計測できます。モデルは全接続で共有し、窓・手の速度・在席の履歴は接続ごとの `LoCSession` に分けます。
 - 計測中のフレームは `LoC/recordings/<yyyymmdd>/<HHMMSS>.mp4` に、推定値は同名の `.csv` に保存します（`--record-dir` で変更）。
-- プロトコルは [`static/README.md`](../static/README.md) の「LoC API の仕様」を参照。
+- プロトコルは [`web/static/README.md`](../web/static/README.md) の「LoC API の仕様」を参照。
 
 **手元で試す**
 
