@@ -31,3 +31,7 @@ LoC/tools/.venv_tools/
 LoC/tools/**/*labeling*.log
 LoC/tools/**/*relabel*.log
 LoC/tools/**/runs/*.done
+
+# 録画から切り出した写真と、それを埋め込んだ図（公開リポジトリに載せない）
+docs/images/loc_arch/figure/art/
+docs/images/**/loc_architecture_tf*
