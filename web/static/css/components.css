@@ -355,6 +355,8 @@
   background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .72) 40%);
   padding-top: 32px;
 }
+/* プレビュー非表示中は、現在の LoC とグラフも隠す（裏で描き続けるので、大きさは保つ） */
+.stage.is-hidden .stage__bottom { visibility: hidden; }
 .stage__label { font-size: 12px; font-weight: 700; opacity: .85; }
 .stage__sub   { font-size: 12px; opacity: .8; }
 .stage__timer {

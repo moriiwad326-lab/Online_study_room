@@ -300,7 +300,7 @@ function renderMeasure(ctx) {
 
         <div class="stage" data-camera>
           <video playsinline webkit-playsinline muted autoplay data-video></video>
-          <div class="stage__off u-hidden" data-camera-off>プレビュー非表示中</div>
+          <div class="stage__off u-hidden" data-camera-off>プレビュー・LoC 非表示中</div>
           <button class="stage__tap u-hidden" type="button" data-tap-play>
             ${icon("play", 28)}<span>タップして映像を表示</span>
           </button>
@@ -338,7 +338,7 @@ function renderMeasure(ctx) {
               ${icon("camera", 16)}<span>外カメラに切替</span>
             </button>
             <button class="btn btn--ghost btn--sm" type="button" data-act="toggle-preview">
-              ${icon("eyeOff", 16)}<span>プレビューを隠す</span>
+              ${icon("eyeOff", 16)}<span>プレビューとLoCを隠す</span>
             </button>
           </div>
         </div>
@@ -756,12 +756,12 @@ function renderMeasure(ctx) {
   /* ---- プレビューの表示切り替え ---- */
   const previewBtn = q('[data-act="toggle-preview"]');
   previewBtn.addEventListener("click", () => {
-    // 映像自体は止めない（止めると LoC が取れなくなるため）。見た目だけ隠す。
-    const off = q("[data-camera-off]");
-    const hidden = off.classList.toggle("u-hidden") === false;
+    // 映像自体は止めない（止めると LoC が取れなくなるため）。映像・現在の LoC・グラフの見た目だけ隠す。
+    const hidden = q("[data-camera]").classList.toggle("is-hidden");
+    q("[data-camera-off]").classList.toggle("u-hidden", !hidden);
     previewBtn.innerHTML = hidden
-      ? `${icon("eye", 16)}<span>プレビューを表示</span>`
-      : `${icon("eyeOff", 16)}<span>プレビューを隠す</span>`;
+      ? `${icon("eye", 16)}<span>プレビューとLoCを表示</span>`
+      : `${icon("eyeOff", 16)}<span>プレビューとLoCを隠す</span>`;
   });
 
   /* ---- 終了して記録 ---- */
